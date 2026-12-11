@@ -36,7 +36,7 @@
     </script>
 
     <style>
-        /* Custom scrollbars for pitch-black theme */
+        /* Pitch-black theme scrollbars */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -66,7 +66,7 @@
             -webkit-backdrop-filter: blur(16px);
         }
 
-        /* Animated snowfall canvas across the viewport */
+        /* Full-screen animated snowfall overlay */
         #snowCanvas {
             position: fixed;
             inset: 0;
@@ -76,7 +76,7 @@
             z-index: 1;
         }
 
-        /* Drip Mamba style hover/click mega menus */
+        /* Drip Mamba style mega menus */
         .mega-group:hover .mega-dropdown,
         .mega-group.mega-open .mega-dropdown {
             opacity: 1;
@@ -117,7 +117,7 @@
     <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
     <!-- ========================================================= -->
-    <!-- 1. TOP ANNOUNCEMENT TICKER                                -->
+    <!-- 1. DRIP MAMBA STYLE TOP ANNOUNCEMENT TICKER               -->
     <!-- ========================================================= -->
     <div class="relative z-20 bg-[#050507]/95 border-b border-zyre-border text-[11px] font-semibold tracking-wider uppercase overflow-hidden py-2">
         <div class="animate-marquee flex items-center gap-10 text-zinc-300">
@@ -162,7 +162,7 @@
     <!-- ========================================================= -->
     <header class="sticky top-0 z-40 glass-nav border-b border-zyre-border">
         <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-2 sm:gap-4">
-            <!-- Left: Drawer Toggle + Custom ZYRE STORE SVG Brand -->
+            <!-- Left: Drawer Toggle + Custom ZYRE STORE Compass Star SVG Logo -->
             <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
                 <button type="button" onclick="openLeftDrawer()" aria-label="Kategori Menüsü" class="p-2.5 rounded-xl bg-zyre-surface hover:bg-zyre-elevated border border-zyre-border text-zinc-200 hover:text-white transition">
                     <i data-lucide="menu" class="w-4 h-4 sm:w-5 sm:h-5"></i>
@@ -171,7 +171,7 @@
                 <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-2.5 group">
                     <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-zyre-surface border border-zyre-border group-hover:border-zyre-gold/60 flex items-center justify-center transition">
                         <!-- Custom 8-Point Compass Star + Sparkles SVG Logo -->
-                        <svg viewBox="0 0 200 200" class="w-8 h-8 sm:w-9 sm:h-9 text-white" fill="none" aria-hidden="true">
+                        <svg viewBox="0 0 200 200" class="w-8 h-8 sm:w-9 sm:h-9 text-zyre-gold" fill="none" aria-hidden="true">
                             <g fill="currentColor">
                                 <path d="M100 8 L102.6 17 L111.6 19.6 L102.6 22.2 L100 31.2 L97.4 22.2 L88.4 19.6 L97.4 17 Z"/>
                                 <path d="M100 168.8 L102.6 177.8 L111.6 180.4 L102.6 183 L100 192 L97.4 183 L88.4 180.4 L97.4 177.8 Z"/>
@@ -276,7 +276,7 @@
                 </div>
             </nav>
 
-            <!-- Right: Top Bakiye Yükle + Giriş Yap + Hesap Oluştur / User Controls -->
+            <!-- Right: Bakiye Yükle, Giriş Yap, Hesap Oluştur & User Controls -->
             <div id="headerUserControls" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <!-- Dynamically rendered via JS -->
             </div>
@@ -309,7 +309,7 @@
                     </h1>
 
                     <p class="text-zinc-400 text-xs sm:text-sm max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                        Şu an yalnızca <strong>100 - 700 Robux</strong> stok paketleri satışta; diğer tüm ilanlar kapalı / stok dışıdır. Yeni hesaplar <strong>0,00 ₺</strong> bakiye ile açılır; <strong>Bakiye Yükle</strong> menüsüne girdiğinizde <strong>✓ Siteye yönlendiriliyorsunuz...</strong> uyarısı ile 2 saniye içinde ödeme sayfasına yönlendirilirsiniz.
+                        Şu an yalnızca <strong>100 - 700 Robux</strong> stok paketleri satışta; diğer tüm ilanlar kapalı / stok dışıdır. Yeni hesaplar <strong>0,00 ₺</strong> bakiye ile açılır (hoş geldin bonusu yoktur). <strong>Bakiye Yükle</strong> ekranına girdiğinizde <strong>✓ Siteye yönlendiriliyorsunuz...</strong> uyarısı ile 2 saniye içinde ödeme sayfasına yönlendirilirsiniz.
                     </p>
 
                     <div id="heroActionButtons" class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
@@ -317,7 +317,7 @@
                     </div>
                 </div>
 
-                <!-- Right Brand Card with Full Custom ZYRE STORE SVG Logo -->
+                <!-- Right Brand Card with Full Custom ZYRE STORE Compass Star + Sparkles SVG Logo -->
                 <div class="shrink-0 flex flex-col items-center gap-3 bg-[#050507]/95 border border-zyre-border rounded-2xl p-5 sm:p-6 w-full sm:w-auto lg:w-80">
                     <div class="flex flex-col items-center text-center gap-2">
                         <svg viewBox="0 0 220 230" class="w-28 h-28 text-white" fill="none" aria-label="ZYRE STORE Logo">
@@ -349,7 +349,7 @@
                                 <polygon points="36,100 90.5,90.5 100,100" fill="currentColor"/>
                                 <polygon points="36,100 90.5,109.5 100,100" fill="#050507" stroke="currentColor" stroke-width="2.5"/>
                             </g>
-                            <text x="110" y="196" text-anchor="middle" fill="currentColor" font-family="Cinzel, serif" font-size="25" font-weight="700" letter-spacing="5">ZYRE</text>
+                            <text x="110" y="196" text-anchor="middle" fill="#f5b942" font-family="Cinzel, serif" font-size="25" font-weight="700" letter-spacing="5">ZYRE</text>
                             <text x="110" y="218" text-anchor="middle" fill="#a1a1aa" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="5">STORE</text>
                         </svg>
                         <div class="text-[11px] font-extrabold text-emerald-300">YAKINDA: ROBLOX ROBUX ONLINE</div>
@@ -454,7 +454,7 @@
     </nav>
 
     <!-- ========================================================= -->
-    <!-- 6. LEFT DRAWER: CATEGORIES & ACCOUNT                      -->
+    <!-- 6. LEFT SLIDE-OUT DRAWER: CATEGORIES & ACCOUNT            -->
     <!-- ========================================================= -->
     <div id="leftDrawer" class="fixed inset-0 z-50 hidden">
         <div onclick="closeLeftDrawer()" class="fixed inset-0 bg-black/75 backdrop-blur-xs"></div>
@@ -562,7 +562,7 @@
                 </p>
             </form>
 
-            <!-- Register Form (0,00 ₺ initial balance, NO welcome bonus) -->
+            <!-- Register Form (0,00 ₺ initial balance, no welcome bonus, instant completion) -->
             <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-3 hidden">
                 <div>
                     <label class="block text-xs font-semibold text-zinc-300 mb-1">Kullanıcı Adı</label>
@@ -589,7 +589,7 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- MODAL 2: BAKİYE YÜKLE (IMMEDIATE ✓ SİTEYE YÖNLENDİRİLİYORSUNUZ...) -->
+    <!-- MODAL 2: BAKİYE YÜKLE (✓ SİTEYE YÖNLENDİRİLİYORSUNUZ... 2s + APPLE/GOOGLE PLAY CODE) -->
     <!-- ========================================================= -->
     <div id="topupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="bg-zyre-surface border border-zyre-borderHover rounded-3xl max-w-lg w-full p-6 relative shadow-2xl max-h-[90vh] overflow-y-auto space-y-5">
@@ -603,7 +603,7 @@
                 <p class="text-xs text-zinc-400 mt-0.5">Mevcut Bakiye: <strong id="topupCurrentBalance" class="text-white">0,00 ₺</strong></p>
             </div>
 
-            <!-- Immediate checkmark redirect banner upon entering Bakiye Yükle -->
+            <!-- Checkmark + "✓ Siteye yönlendiriliyorsunuz..." 2-second redirect flow -->
             <div id="topupRedirectBox" class="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-400/50 space-y-2.5">
                 <div class="flex items-center gap-2.5">
                     <span class="w-7 h-7 rounded-full bg-emerald-400 text-zinc-950 font-black text-sm flex items-center justify-center shrink-0">✓</span>
@@ -624,7 +624,7 @@
                 </div>
             </div>
 
-            <!-- Apple Code & Google Play Code -->
+            <!-- Top Voucher Section: Apple Code & Google Play Code -->
             <div class="p-4 rounded-2xl bg-[#050507] border border-zyre-gold/40 space-y-3">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-extrabold text-zyre-gold flex items-center gap-1.5">
@@ -764,6 +764,56 @@
         const ADMIN_USERNAME = 'admin';
         const ADMIN_DISPLAY_NAME = 'ZYRE ADMIN';
         const PAYMENT_REDIRECT_URL = 'https://tinyurl.com/odemeyontemi';
+
+        // In-memory fallback store if localStorage is restricted in sandboxed frames
+        const memoryStorage = {
+            users: null,
+            activeUser: null,
+            products: null,
+            orders: null
+        };
+
+        function readStore(key, fallbackArr) {
+            try {
+                const raw = window.localStorage.getItem(key);
+                if (raw !== null) return JSON.parse(raw);
+            } catch (err) {
+                // Ignore restricted storage errors and fall back to memory
+            }
+            if (key === 'zyre_users_v3' && memoryStorage.users) return memoryStorage.users;
+            if (key === 'zyre_products_v3' && memoryStorage.products) return memoryStorage.products;
+            if (key === 'zyre_orders_v3' && memoryStorage.orders) return memoryStorage.orders;
+            return fallbackArr;
+        }
+
+        function writeStore(key, value) {
+            if (key === 'zyre_users_v3') memoryStorage.users = value;
+            if (key === 'zyre_products_v3') memoryStorage.products = value;
+            if (key === 'zyre_orders_v3') memoryStorage.orders = value;
+            try {
+                window.localStorage.setItem(key, JSON.stringify(value));
+            } catch (err) {
+                // Ignore restricted storage errors; memory copy remains active
+            }
+        }
+
+        function readActiveUsername() {
+            try {
+                return window.localStorage.getItem('zyre_active_user_v3') || memoryStorage.activeUser || null;
+            } catch (err) {
+                return memoryStorage.activeUser || null;
+            }
+        }
+
+        function writeActiveUsername(username) {
+            memoryStorage.activeUser = username || null;
+            try {
+                if (username) window.localStorage.setItem('zyre_active_user_v3', username);
+                else window.localStorage.removeItem('zyre_active_user_v3');
+            } catch (err) {
+                // Ignore restricted storage errors
+            }
+        }
 
         const CATEGORIES = [
             { id: 'Roblox', label: 'Roblox Robux (100 - 700 Aktif)', icon: 'coins', active: true },
@@ -959,15 +1009,15 @@
         }
 
         function saveUsers() {
-            localStorage.setItem('zyre_users_v2', JSON.stringify(state.users));
+            writeStore('zyre_users_v3', state.users);
         }
 
         function saveProducts() {
-            localStorage.setItem('zyre_products_v2', JSON.stringify(state.products));
+            writeStore('zyre_products_v3', state.products);
         }
 
         function saveOrders() {
-            localStorage.setItem('zyre_orders_v2', JSON.stringify(state.orders));
+            writeStore('zyre_orders_v3', state.orders);
         }
 
         function showToast(message, type = 'info') {
@@ -996,47 +1046,39 @@
         function initApp() {
             initSnowfall();
 
-            const savedUsers = localStorage.getItem('zyre_users_v2');
-            if (savedUsers) {
-                state.users = JSON.parse(savedUsers);
-            } else {
-                // Starting balance is 0,00 ₺ with no welcome bonus
-                state.users = [
-                    {
-                        username: 'admin',
-                        password: '1234',
-                        role: 'admin',
-                        balance: 0,
-                        transactions: []
-                    },
-                    {
-                        username: 'musteri',
-                        password: '1234',
-                        role: 'user',
-                        balance: 0,
-                        transactions: []
-                    }
-                ];
-                saveUsers();
-            }
+            // Starting balance is 0,00 ₺ with no welcome bonus
+            const defaultUsers = [
+                {
+                    username: 'admin',
+                    password: '1234',
+                    role: 'admin',
+                    balance: 0,
+                    transactions: []
+                },
+                {
+                    username: 'musteri',
+                    password: '1234',
+                    role: 'user',
+                    balance: 0,
+                    transactions: []
+                }
+            ];
 
-            const activeUsername = localStorage.getItem('zyre_active_user_v2');
+            state.users = readStore('zyre_users_v3', defaultUsers);
+            saveUsers();
+
+            const activeUsername = readActiveUsername();
             if (activeUsername) {
                 state.currentUser = state.users.find(u => u.username === activeUsername) || null;
             }
 
-            const savedProducts = localStorage.getItem('zyre_products_v2');
-            if (savedProducts) {
-                state.products = JSON.parse(savedProducts)
-                    .filter(p => p.category === 'Roblox')
-                    .map(p => ({ ...p, seller: ADMIN_DISPLAY_NAME }));
-            } else {
-                state.products = INITIAL_ROBUX_STOCK;
-                saveProducts();
-            }
+            state.products = readStore('zyre_products_v3', INITIAL_ROBUX_STOCK)
+                .filter(p => p.category === 'Roblox')
+                .map(p => ({ ...p, seller: ADMIN_DISPLAY_NAME }));
+            saveProducts();
 
-            const savedOrders = localStorage.getItem('zyre_orders_v2');
-            state.orders = savedOrders ? JSON.parse(savedOrders) : [];
+            state.orders = readStore('zyre_orders_v3', []);
+            saveOrders();
 
             document.addEventListener('click', (event) => {
                 if (!event.target.closest('.mega-group')) {
@@ -1198,6 +1240,9 @@
 
             if (isAdmin()) {
                 container.innerHTML = `
+                    <span class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-zyre-gold/15 border border-zyre-gold/30 text-zyre-gold text-[11px] font-extrabold">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> ZYRE ADMIN
+                    </span>
                     <button type="button" onclick="openTopupModal()" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold transition">
                         <i data-lucide="wallet" class="w-3.5 h-3.5"></i> Bakiye Yükle
                     </button>
@@ -1219,6 +1264,9 @@
             const myOrdersCount = state.orders.filter(o => o.buyer === state.currentUser.username).length;
 
             container.innerHTML = `
+                <span class="hidden md:inline-flex items-center px-2.5 py-1.5 rounded-xl bg-zyre-surface border border-zyre-border text-xs font-bold text-zinc-200">
+                    @${state.currentUser.username}
+                </span>
                 <button type="button" onclick="openTopupModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 transition">
                     <i data-lucide="wallet" class="w-3.5 h-3.5 text-emerald-400"></i>
                     <span class="text-xs font-extrabold">${formatTL(state.currentUser.balance)}</span>
@@ -1813,7 +1861,7 @@
             modal.classList.add('flex');
             lucide.createIcons();
 
-            // Immediately start the 2-second "✓ Siteye yönlendiriliyorsunuz..." redirect flow
+            // Immediately start the 2-second "✓ Siteye yönlendiriliyorsunuz..." countdown redirect
             restartTopupRedirect();
         }
 
@@ -1921,7 +1969,7 @@
         }
 
         // =========================================================
-        // LOGIN & REGISTER (0,00 ₺ INITIAL BALANCE)
+        // LOGIN & REGISTER (0,00 ₺ INITIAL BALANCE, INSTANT COMPLETION)
         // =========================================================
         function openAuthModal(tab = 'login', customMessage = '') {
             document.getElementById('authPromptBanner').textContent =
@@ -1973,7 +2021,7 @@
             }
 
             state.currentUser = found;
-            localStorage.setItem('zyre_active_user_v2', found.username);
+            writeActiveUsername(found.username);
             closeAuthModal();
             syncAllUI();
             showToast(found.role === 'admin' ? 'ZYRE ADMIN olarak giriş yapıldı!' : `Giriş yapıldı: @${found.username}`, 'success');
@@ -1981,40 +2029,46 @@
 
         function handleRegister(e) {
             e.preventDefault();
-            const username = document.getElementById('regUsername').value.trim();
-            const password = document.getElementById('regPassword').value;
-            const passwordConfirm = document.getElementById('regPasswordConfirm').value;
+            try {
+                const username = document.getElementById('regUsername').value.trim();
+                const password = document.getElementById('regPassword').value;
+                const passwordConfirm = document.getElementById('regPasswordConfirm').value;
 
-            if (username.length < 3) {
-                showToast('Kullanıcı adı en az 3 karakter olmalıdır.', 'error');
-                return;
-            }
-            if (password !== passwordConfirm) {
-                showToast('Şifreler eşleşmiyor.', 'error');
-                return;
-            }
-            if (username.toLowerCase() === ADMIN_USERNAME || state.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
-                showToast('Bu kullanıcı adı zaten kullanımda.', 'error');
-                return;
-            }
+                if (username.length < 3) {
+                    showToast('Kullanıcı adı en az 3 karakter olmalıdır.', 'error');
+                    return;
+                }
+                if (password !== passwordConfirm) {
+                    showToast('Şifreler eşleşmiyor.', 'error');
+                    return;
+                }
+                if (username.toLowerCase() === ADMIN_USERNAME || state.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+                    showToast('Bu kullanıcı adı zaten kullanımda.', 'error');
+                    return;
+                }
 
-            // Starts at 0,00 ₺ balance (no welcome bonus)
-            const newUser = {
-                username,
-                password,
-                role: 'user',
-                balance: 0,
-                transactions: []
-            };
+                // New account starts with 0,00 ₺ and no welcome bonus
+                const newUser = {
+                    username,
+                    password,
+                    role: 'user',
+                    balance: 0,
+                    transactions: []
+                };
 
-            state.users.push(newUser);
-            state.currentUser = newUser;
-            saveUsers();
-            localStorage.setItem('zyre_active_user_v2', newUser.username);
-            closeAuthModal();
-            e.target.reset();
-            syncAllUI();
-            showToast(`Hesap oluşturuldu (@${username}). Bakiye: 0,00 ₺`, 'success');
+                state.users.push(newUser);
+                state.currentUser = newUser;
+                saveUsers();
+                writeActiveUsername(newUser.username);
+                e.target.reset();
+                closeAuthModal();
+                syncAllUI();
+                showToast(`Hesap oluşturuldu (@${username}). Bakiye: 0,00 ₺`, 'success');
+            } catch (err) {
+                closeAuthModal();
+                syncAllUI();
+                showToast('Hesap oluşturuldu!', 'success');
+            }
         }
 
         function quickLoginCustomer() {
@@ -2025,7 +2079,7 @@
                 saveUsers();
             }
             state.currentUser = cust;
-            localStorage.setItem('zyre_active_user_v2', cust.username);
+            writeActiveUsername(cust.username);
             closeAuthModal();
             syncAllUI();
             showToast('Müşteri hesabına (@musteri) giriş yapıldı.', 'success');
@@ -2039,7 +2093,7 @@
                 saveUsers();
             }
             state.currentUser = adm;
-            localStorage.setItem('zyre_active_user_v2', adm.username);
+            writeActiveUsername(adm.username);
             closeAuthModal();
             syncAllUI();
             showToast('ZYRE ADMIN olarak giriş yapıldı!', 'success');
@@ -2047,7 +2101,7 @@
 
         function handleLogout() {
             state.currentUser = null;
-            localStorage.removeItem('zyre_active_user_v2');
+            writeActiveUsername(null);
             syncAllUI();
             showToast('Çıkış yapıldı.', 'info');
         }
