@@ -1153,10 +1153,8 @@
         <div style="display:flex;align-items:center;gap:10px;">
           <button class="icon-btn" id="openLeftDrawerBtn" title="Menü">☰</button>
           <a href="#" class="brand-link">
-            <!-- Custom ZYRE STORE 8-Point Compass Star + Sparkles + Serif Typography SVG -->
             <svg width="38" height="38" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ZYRE STORE Logo">
               <circle cx="60" cy="60" r="55" fill="#0d0f15" stroke="#f5b942" stroke-width="2.2" />
-              <!-- Sparkles around compass -->
               <path d="M60 11L62 17L68 19L62 21L60 27L58 21L52 19L58 17Z" fill="#ffd670" />
               <path d="M60 93L62 99L68 101L62 103L60 109L58 103L52 101L58 99Z" fill="#ffd670" />
               <path d="M11 60L17 58L19 52L21 58L27 60L21 62L19 68L17 62Z" fill="#ffd670" />
@@ -1165,7 +1163,6 @@
               <path d="M93 27L95 31L99 33L95 35L93 39L91 35L87 33L91 31Z" fill="#f5b942" />
               <path d="M27 93L29 89L33 87L29 85L27 81L25 85L21 87L25 89Z" fill="#f5b942" />
               <path d="M93 93L95 89L99 87L95 85L93 81L91 85L87 87L91 89Z" fill="#f5b942" />
-              <!-- 8-point compass star -->
               <polygon points="60,24 66,54 96,60 66,66 60,96 54,66 24,60 54,54" fill="#f5b942" />
               <polygon points="60,32 63,57 88,60 63,63 60,88 57,63 32,60 57,57" fill="#fff3c4" />
               <polygon points="36,36 56,54 84,36 66,56 84,84 64,66 36,84 54,64" fill="#d99616" opacity="0.85" />
@@ -1180,7 +1177,7 @@
 
         <nav class="desktop-nav">
           <div class="nav-item">
-            <button class="nav-btn">Robux Stok ▾</button>
+            <button type="button" class="nav-btn">Robux Stok ▾</button>
             <div class="mega-menu">
               <div class="mega-card">
                 <a href="#robux-stok" class="mega-link">
@@ -1196,7 +1193,7 @@
           </div>
 
           <div class="nav-item">
-            <button class="nav-btn">Diğer İlanlar ▾</button>
+            <button type="button" class="nav-btn">Diğer İlanlar ▾</button>
             <div class="mega-menu">
               <div class="mega-card">
                 <span class="mega-link" style="opacity:0.65;cursor:not-allowed;">
@@ -1214,18 +1211,12 @@
           <a href="#siparisler-bolumu" class="nav-btn">Sipariş &amp; Sohbet</a>
         </nav>
 
-        <div class="header-actions" id="headerActions">
-          <button class="btn-topup" id="openTopupBtn">＋ Bakiye Yükle</button>
-          <button class="btn-ghost" id="openLoginBtn">Giriş Yap</button>
-          <button class="btn-primary-outline" id="openRegisterBtn">Hesap Oluştur</button>
-          <button class="icon-btn" id="openRightDrawerBtn" title="Cüzdan &amp; Sohbet">💼</button>
-        </div>
+        <div class="header-actions" id="headerActions"></div>
       </div>
     </header>
 
     <!-- Main Container -->
     <main class="container">
-      <!-- Yakında Roblox Robux Online Banner -->
       <section class="soon-banner" id="online-durum">
         <div>
           <div class="soon-title-row">
@@ -1243,7 +1234,6 @@
         </div>
       </section>
 
-      <!-- Hero & Inactive Categories -->
       <section class="hero-grid">
         <div class="hero-card">
           <div style="display:flex;flex-direction:column;gap:12px;">
@@ -1257,7 +1247,7 @@
           </div>
           <div class="hero-cta-row">
             <a href="#robux-stok" class="btn-topup">Robux Stoklarını Gör</a>
-            <button class="btn-ghost" id="heroTopupBtn">Bakiye Yükle (Apple / Google Play)</button>
+            <button type="button" class="btn-ghost" id="heroTopupBtn">Bakiye Yükle (Apple / Google Play)</button>
           </div>
         </div>
 
@@ -1292,7 +1282,6 @@
         </div>
       </section>
 
-      <!-- Active Robux Stock Section -->
       <section id="robux-stok">
         <div class="section-head">
           <h2 class="section-title">
@@ -1307,18 +1296,17 @@
             <span>🔍</span>
             <input type="text" id="stockSearchInput" placeholder="Robux miktarı ara (örn. 100, 200, 300, 400, 700)..." />
           </div>
-          <button class="filter-chip active" data-filter="all">Tümü (100-700)</button>
-          <button class="filter-chip" data-filter="100">100 Robux</button>
-          <button class="filter-chip" data-filter="200">200 Robux</button>
-          <button class="filter-chip" data-filter="300">300 Robux</button>
-          <button class="filter-chip" data-filter="400">400 Robux</button>
-          <button class="filter-chip" data-filter="high">500 - 700 Robux</button>
+          <button type="button" class="filter-chip active" data-filter="all">Tümü (100-700)</button>
+          <button type="button" class="filter-chip" data-filter="100">100 Robux</button>
+          <button type="button" class="filter-chip" data-filter="200">200 Robux</button>
+          <button type="button" class="filter-chip" data-filter="300">300 Robux</button>
+          <button type="button" class="filter-chip" data-filter="400">400 Robux</button>
+          <button type="button" class="filter-chip" data-filter="high">500 - 700 Robux</button>
         </div>
 
         <div class="stock-grid" id="robuxStockGrid"></div>
       </section>
 
-      <!-- Orders, Chat & Admin Listing Panel -->
       <section class="split-grid" id="siparisler-bolumu">
         <div class="box-card">
           <div class="panel-head">
@@ -1349,7 +1337,7 @@
   <aside class="drawer drawer-left" id="leftDrawer">
     <div class="drawer-head">
       <strong>ZYRE STORE Menü</strong>
-      <button class="icon-btn" id="closeLeftDrawerBtn">✕</button>
+      <button type="button" class="icon-btn" id="closeLeftDrawerBtn">✕</button>
     </div>
     <a href="#online-durum" class="mega-link" onclick="closeAllDrawers()">
       <span>Yakında: Roblox Robux Online</span>
@@ -1359,38 +1347,37 @@
       <span>100 - 700 Robux Stokları</span>
       <span class="pill-active">AKTİF</span>
     </a>
-    <button class="btn-topup" id="drawerTopupBtn">＋ Bakiye Yükle</button>
-    <button class="btn-ghost" id="drawerLoginBtn">Giriş Yap</button>
-    <button class="btn-primary-outline" id="drawerRegisterBtn">Hesap Oluştur</button>
+    <button type="button" class="btn-topup" id="drawerTopupBtn">＋ Bakiye Yükle</button>
+    <button type="button" class="btn-ghost" id="drawerLoginBtn">Giriş Yap</button>
+    <button type="button" class="btn-primary-outline" id="drawerRegisterBtn">Hesap Oluştur</button>
   </aside>
 
   <!-- Right Drawer -->
   <aside class="drawer drawer-right" id="rightDrawer">
     <div class="drawer-head">
       <strong>Cüzdan &amp; Hızlı İşlemler</strong>
-      <button class="icon-btn" id="closeRightDrawerBtn">✕</button>
+      <button type="button" class="icon-btn" id="closeRightDrawerBtn">✕</button>
     </div>
     <div id="rightDrawerContent" style="display:flex;flex-direction:column;gap:12px;"></div>
   </aside>
 
-  <!-- Auth Modal (Giriş Yap / Hesap Oluştur) -->
+  <!-- Auth Modal -->
   <div class="modal-wrap" id="authModal">
     <div class="modal-card">
       <div class="modal-head">
         <strong id="authModalTitle">Hesap İşlemleri</strong>
-        <button class="icon-btn" id="closeAuthModalBtn">✕</button>
+        <button type="button" class="icon-btn" id="closeAuthModalBtn">✕</button>
       </div>
 
       <div class="tab-row">
-        <button class="tab-btn active" id="tabLoginBtn">Giriş Yap</button>
-        <button class="tab-btn" id="tabRegisterBtn">Hesap Oluştur</button>
+        <button type="button" class="tab-btn active" id="tabLoginBtn">Giriş Yap</button>
+        <button type="button" class="tab-btn" id="tabRegisterBtn">Hesap Oluştur</button>
       </div>
 
       <p style="font-size:12px;color:var(--muted);">
         Hesaplar <strong>0,00 ₺</strong> bakiye ile açılır; hoş geldin bonusu veya ücretsiz TL verilmez.
       </p>
 
-      <!-- Login Form -->
       <form id="loginForm" style="display:flex;flex-direction:column;gap:12px;">
         <div class="field-group">
           <label for="loginUsername">Kullanıcı Adı</label>
@@ -1407,7 +1394,6 @@
         </div>
       </form>
 
-      <!-- Register Form -->
       <form id="registerForm" style="display:none;flex-direction:column;gap:12px;">
         <div class="field-group">
           <label for="regUsername">Kullanıcı Adı</label>
@@ -1422,15 +1408,14 @@
     </div>
   </div>
 
-  <!-- Topup Modal (Bakiye Yükle) -->
+  <!-- Topup Modal -->
   <div class="modal-wrap" id="topupModal">
     <div class="modal-card">
       <div class="modal-head">
         <strong>Bakiye Yükle</strong>
-        <button class="icon-btn" id="closeTopupModalBtn">✕</button>
+        <button type="button" class="icon-btn" id="closeTopupModalBtn">✕</button>
       </div>
 
-      <!-- Immediate 2s Redirect Banner on Opening Bakiye Yükle -->
       <div class="redirect-banner active" id="topupRedirectBanner">
         <span class="tick-circle">✓</span>
         <div>
@@ -1441,7 +1426,6 @@
         </div>
       </div>
 
-      <!-- Top Voucher Sections: Apple Code & Google Play Code -->
       <div class="voucher-box">
         <div class="voucher-title">
           <span> Apple Code</span>
@@ -1478,7 +1462,7 @@
           <strong id="chatModalTitle">Sipariş Sohbeti</strong>
           <div id="chatModalSub" style="font-size:11.5px;color:var(--muted);">Satıcı: ZYRE ADMIN</div>
         </div>
-        <button class="icon-btn" id="closeChatModalBtn">✕</button>
+        <button type="button" class="icon-btn" id="closeChatModalBtn">✕</button>
       </div>
 
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface-2);padding:8px 10px;border-radius:10px;border:1px solid var(--border);">
@@ -1501,7 +1485,7 @@
       <span>💎</span>
       <span>Robux</span>
     </a>
-    <button class="mob-btn" id="mobTopupBtn">
+    <button type="button" class="mob-btn" id="mobTopupBtn">
       <span>＋</span>
       <span>Bakiye</span>
     </button>
@@ -1509,7 +1493,7 @@
       <span>💬</span>
       <span>Sohbet</span>
     </a>
-    <button class="mob-btn" id="mobAccountBtn">
+    <button type="button" class="mob-btn" id="mobAccountBtn">
       <span>👤</span>
       <span>Hesap</span>
     </button>
@@ -1521,6 +1505,7 @@
     // Animated Snowfall on #snowCanvas
     (function initSnow() {
       const canvas = document.getElementById('snowCanvas');
+      if (!canvas || !canvas.getContext) return;
       const ctx = canvas.getContext('2d');
       let width = (canvas.width = window.innerWidth);
       let height = (canvas.height = window.innerHeight);
@@ -1562,22 +1547,44 @@
       drawSnow();
     })();
 
-    // State & Storage with safe fallback
-    const memoryStore = { users: null, currentUser: null, orders: null, listings: null };
+    // Safe Storage Layer (prevents sandbox/iPad storage errors & state loops)
+    const memoryStorage = {};
+    let storageAvailable = null;
+
+    function isStorageWorking() {
+      if (storageAvailable !== null) return storageAvailable;
+      try {
+        const testKey = '__zyre_test__';
+        window.localStorage.setItem(testKey, '1');
+        window.localStorage.removeItem(testKey);
+        storageAvailable = true;
+      } catch (_) {
+        storageAvailable = false;
+      }
+      return storageAvailable;
+    }
 
     function readStore(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        if (raw) return JSON.parse(raw);
-      } catch (_) {}
-      return memoryStore[key] ?? fallback;
+      if (isStorageWorking()) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          if (raw !== null) return JSON.parse(raw);
+        } catch (_) {}
+      }
+      if (Object.prototype.hasOwnProperty.call(memoryStorage, key)) {
+        return JSON.parse(JSON.stringify(memoryStorage[key]));
+      }
+      return JSON.parse(JSON.stringify(fallback));
     }
 
     function writeStore(key, value) {
-      memoryStore[key] = value;
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (_) {}
+      const cloned = JSON.parse(JSON.stringify(value));
+      memoryStorage[key] = cloned;
+      if (isStorageWorking()) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(cloned));
+        } catch (_) {}
+      }
     }
 
     const DEFAULT_USERS = [
@@ -1594,22 +1601,25 @@
       { id: 'rbx-700', robux: 700, oldPrice: 360, price: 319, note: '700 Roblox Robux stok paketi — Satıcı: ZYRE ADMIN' }
     ];
 
-    let users = readStore('zyre_users_v1', DEFAULT_USERS);
-    let currentUser = readStore('zyre_current_user_v1', null);
-    let listings = readStore('zyre_robux_listings_v1', DEFAULT_ROBUX_STOCK);
-    let orders = readStore('zyre_orders_v1', []);
+    const appState = {
+      users: readStore('zyre_users_v1', DEFAULT_USERS),
+      currentUser: readStore('zyre_current_user_v1', null),
+      listings: readStore('zyre_robux_listings_v1', DEFAULT_ROBUX_STOCK),
+      orders: readStore('zyre_orders_v1', [])
+    };
 
     let activeFilter = 'all';
     let searchQuery = '';
     let activeChatOrderId = null;
     let chatPerspective = 'customer';
     let topupRedirectTimer = null;
+    let isSubmittingAuth = false;
 
     function persistAll() {
-      writeStore('zyre_users_v1', users);
-      writeStore('zyre_current_user_v1', currentUser);
-      writeStore('zyre_robux_listings_v1', listings);
-      writeStore('zyre_orders_v1', orders);
+      writeStore('zyre_users_v1', appState.users);
+      writeStore('zyre_current_user_v1', appState.currentUser);
+      writeStore('zyre_robux_listings_v1', appState.listings);
+      writeStore('zyre_orders_v1', appState.orders);
     }
 
     function formatTL(val) {
@@ -1624,24 +1634,30 @@
       toast._t = setTimeout(() => toast.classList.remove('show'), 2600);
     }
 
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
     // Header & Auth UI
     function renderHeaderAuth() {
       const wrap = document.getElementById('headerActions');
-      const topupBtnHtml = `<button class="btn-topup" id="openTopupBtn">＋ Bakiye Yükle</button>`;
-      const rightDrawerBtnHtml = `<button class="icon-btn" id="openRightDrawerBtn" title="Cüzdan &amp; Sohbet">💼</button>`;
+      const topupBtnHtml = `<button type="button" class="btn-topup" id="openTopupBtn">＋ Bakiye Yükle</button>`;
+      const rightDrawerBtnHtml = `<button type="button" class="icon-btn" id="openRightDrawerBtn" title="Cüzdan &amp; Sohbet">💼</button>`;
 
-      if (currentUser) {
+      if (appState.currentUser) {
         wrap.innerHTML = `
           ${topupBtnHtml}
           <div class="user-chip">
-            <span>${escapeHtml(currentUser.username)}${currentUser.role === 'admin' ? ' (ADMIN)' : ''}</span>
-            <span class="bal-tag">${formatTL(currentUser.balance)}</span>
+            <span>${escapeHtml(appState.currentUser.username)}${appState.currentUser.role === 'admin' ? ' (ADMIN)' : ''}</span>
+            <span class="bal-tag">${formatTL(appState.currentUser.balance)}</span>
           </div>
-          <button class="btn-ghost" id="logoutBtn">Çıkış</button>
+          <button type="button" class="btn-ghost" id="logoutBtn">Çıkış</button>
           ${rightDrawerBtnHtml}
         `;
         document.getElementById('logoutBtn').addEventListener('click', () => {
-          currentUser = null;
+          appState.currentUser = null;
           persistAll();
           renderAll();
           showToast('Çıkış yapıldı.');
@@ -1649,8 +1665,8 @@
       } else {
         wrap.innerHTML = `
           ${topupBtnHtml}
-          <button class="btn-ghost" id="openLoginBtn">Giriş Yap</button>
-          <button class="btn-primary-outline" id="openRegisterBtn">Hesap Oluştur</button>
+          <button type="button" class="btn-ghost" id="openLoginBtn">Giriş Yap</button>
+          <button type="button" class="btn-primary-outline" id="openRegisterBtn">Hesap Oluştur</button>
           ${rightDrawerBtnHtml}
         `;
         document.getElementById('openLoginBtn').addEventListener('click', () => openAuthModal('login'));
@@ -1661,16 +1677,10 @@
       document.getElementById('openRightDrawerBtn').addEventListener('click', openRightDrawer);
     }
 
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, (m) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
     // Robux Stock Cards
     function renderRobuxStock() {
       const grid = document.getElementById('robuxStockGrid');
-      const filtered = listings.filter((item) => {
+      const filtered = appState.listings.filter((item) => {
         const matchesSearch =
           !searchQuery ||
           String(item.robux).includes(searchQuery.trim()) ||
@@ -1709,7 +1719,7 @@
                 <span class="save-tag">-${formatTL(diff)}</span>
               </div>
               <div class="card-actions" style="margin-top:12px;">
-                <button class="btn-buy" onclick="buyRobuxItem('${item.id}')">Satın Al &amp; Sohbet Aç</button>
+                <button type="button" class="btn-buy" onclick="buyRobuxItem('${item.id}')">Satın Al &amp; Sohbet Aç</button>
               </div>
             </div>
           </article>
@@ -1718,29 +1728,29 @@
     }
 
     window.buyRobuxItem = function (itemId) {
-      if (!currentUser) {
+      if (!appState.currentUser) {
         openAuthModal('login');
         showToast('Önce giriş yap veya hesap oluştur.');
         return;
       }
 
-      const item = listings.find((x) => x.id === itemId);
+      const item = appState.listings.find((x) => x.id === itemId);
       if (!item) return;
 
-      if (Number(currentUser.balance) < Number(item.price)) {
+      if (Number(appState.currentUser.balance) < Number(item.price)) {
         showToast('Bakiyen yetersiz. Üstteki Bakiye Yükle butonunu kullanabilirsin.');
         openTopupModal();
         return;
       }
 
-      currentUser.balance = Number((Number(currentUser.balance) - Number(item.price)).toFixed(2));
-      const idx = users.findIndex((u) => u.username === currentUser.username);
-      if (idx !== -1) users[idx].balance = currentUser.balance;
+      appState.currentUser.balance = Number((Number(appState.currentUser.balance) - Number(item.price)).toFixed(2));
+      const idx = appState.users.findIndex((u) => u.username === appState.currentUser.username);
+      if (idx !== -1) appState.users[idx].balance = appState.currentUser.balance;
 
       const orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
       const newOrder = {
         id: orderId,
-        buyer: currentUser.username,
+        buyer: appState.currentUser.username,
         seller: 'ZYRE ADMIN',
         title: `${item.robux} Roblox Robux`,
         price: item.price,
@@ -1749,13 +1759,13 @@
           {
             sender: 'ZYRE ADMIN',
             role: 'admin',
-            text: `Merhaba ${currentUser.username}, ${item.robux} Robux siparişin alındı. Teslimat detayları için buradan yazabilirsin.`,
+            text: `Merhaba ${appState.currentUser.username}, ${item.robux} Robux siparişin alındı. Teslimat detayları için buradan yazabilirsin.`,
             time: new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })
           }
         ]
       };
 
-      orders.unshift(newOrder);
+      appState.orders.unshift(newOrder);
       persistAll();
       renderAll();
       showToast(`${item.robux} Robux satın alındı! Sohbet açıldı.`);
@@ -1765,11 +1775,11 @@
     // Orders & Chat
     function renderOrders() {
       const container = document.getElementById('ordersListContainer');
-      const visibleOrders = currentUser && currentUser.role === 'admin'
-        ? orders
-        : orders.filter((o) => currentUser && o.buyer === currentUser.username);
+      const visibleOrders = appState.currentUser && appState.currentUser.role === 'admin'
+        ? appState.orders
+        : appState.orders.filter((o) => appState.currentUser && o.buyer === appState.currentUser.username);
 
-      if (!currentUser) {
+      if (!appState.currentUser) {
         container.innerHTML = `<div class="order-item"><div><strong>Giriş Yapılmadı</strong><span>Siparişlerini ve ZYRE ADMIN sohbetini görmek için giriş yap.</span></div></div>`;
         return;
       }
@@ -1785,22 +1795,22 @@
             <strong>${escapeHtml(o.title)} — ${formatTL(o.price)}</strong>
             <span>#${escapeHtml(o.id)} • Alıcı: ${escapeHtml(o.buyer)} • Satıcı: ZYRE ADMIN</span>
           </div>
-          <button class="btn-small" onclick="openChatModal('${o.id}')">Sohbeti Aç</button>
+          <button type="button" class="btn-small" onclick="openChatModal('${o.id}')">Sohbeti Aç</button>
         </div>
       `).join('');
     }
 
     window.openChatModal = function (orderId) {
-      const order = orders.find((o) => o.id === orderId);
+      const order = appState.orders.find((o) => o.id === orderId);
       if (!order) return;
       activeChatOrderId = orderId;
-      chatPerspective = currentUser && currentUser.role === 'admin' ? 'admin' : 'customer';
+      chatPerspective = appState.currentUser && appState.currentUser.role === 'admin' ? 'admin' : 'customer';
       renderChatModal();
       document.getElementById('chatModal').classList.add('open');
     };
 
     function renderChatModal() {
-      const order = orders.find((o) => o.id === activeChatOrderId);
+      const order = appState.orders.find((o) => o.id === activeChatOrderId);
       if (!order) return;
       document.getElementById('chatModalTitle').textContent = `${order.title} (#${order.id})`;
       document.getElementById('chatModalSub').textContent = `Müşteri: ${order.buyer} • Satıcı: ZYRE ADMIN`;
@@ -1827,10 +1837,10 @@
       const text = input.value.trim();
       if (!text || !activeChatOrderId) return;
 
-      const order = orders.find((o) => o.id === activeChatOrderId);
+      const order = appState.orders.find((o) => o.id === activeChatOrderId);
       if (!order) return;
 
-      const senderName = chatPerspective === 'admin' ? 'ZYRE ADMIN' : (currentUser ? currentUser.username : order.buyer);
+      const senderName = chatPerspective === 'admin' ? 'ZYRE ADMIN' : (appState.currentUser ? appState.currentUser.username : order.buyer);
       order.messages.push({
         sender: senderName,
         role: chatPerspective,
@@ -1843,10 +1853,10 @@
       renderChatModal();
     });
 
-    // Admin Panel (Only ZYRE ADMIN can add listings)
+    // Admin Panel
     function renderAdminPanel() {
       const body = document.getElementById('adminPanelBody');
-      if (!currentUser || currentUser.role !== 'admin') {
+      if (!appState.currentUser || appState.currentUser.role !== 'admin') {
         body.innerHTML = `
           <p style="font-size:12.5px;color:var(--muted);line-height:1.55;">
             İlan ekleme ve yönetme yetkisi yalnızca <strong>ZYRE ADMIN</strong> hesabına aittir. Normal kullanıcılar ilan veremez.
@@ -1886,14 +1896,14 @@
           return;
         }
 
-        listings.push({
+        appState.listings.push({
           id: 'rbx-' + rbx + '-' + Date.now(),
           robux: rbx,
           oldPrice: oldP,
           price: saleP,
           note: `${rbx} Roblox Robux stok paketi — Satıcı: ZYRE ADMIN`
         });
-        listings.sort((a, b) => a.robux - b.robux);
+        appState.listings.sort((a, b) => a.robux - b.robux);
         persistAll();
         renderRobuxStock();
         showToast(`${rbx} Robux stok ilanı eklendi.`);
@@ -1904,23 +1914,23 @@
     // Right Drawer Content
     function renderRightDrawer() {
       const box = document.getElementById('rightDrawerContent');
-      if (!currentUser) {
+      if (!appState.currentUser) {
         box.innerHTML = `
           <div class="voucher-box">
             <strong>Oturum Açık Değil</strong>
             <span style="font-size:12px;color:var(--muted);">Bakiye: 0,00 ₺ (Hoş geldin bonusu yok)</span>
           </div>
-          <button class="btn-topup" style="justify-content:center;" onclick="closeAllDrawers();openTopupModal();">＋ Bakiye Yükle</button>
-          <button class="btn-ghost" style="justify-content:center;" onclick="closeAllDrawers();openAuthModal('login');">Giriş Yap</button>
-          <button class="btn-primary-outline" style="justify-content:center;" onclick="closeAllDrawers();openAuthModal('register');">Hesap Oluştur</button>
+          <button type="button" class="btn-topup" style="justify-content:center;" onclick="closeAllDrawers();openTopupModal();">＋ Bakiye Yükle</button>
+          <button type="button" class="btn-ghost" style="justify-content:center;" onclick="closeAllDrawers();openAuthModal('login');">Giriş Yap</button>
+          <button type="button" class="btn-primary-outline" style="justify-content:center;" onclick="closeAllDrawers();openAuthModal('register');">Hesap Oluştur</button>
         `;
       } else {
         box.innerHTML = `
           <div class="voucher-box">
-            <strong>${escapeHtml(currentUser.username)}</strong>
-            <span style="font-size:13px;color:var(--gold-2);font-weight:800;">Bakiye: ${formatTL(currentUser.balance)}</span>
+            <strong>${escapeHtml(appState.currentUser.username)}</strong>
+            <span style="font-size:13px;color:var(--gold-2);font-weight:800;">Bakiye: ${formatTL(appState.currentUser.balance)}</span>
           </div>
-          <button class="btn-topup" style="justify-content:center;" onclick="closeAllDrawers();openTopupModal();">＋ Bakiye Yükle</button>
+          <button type="button" class="btn-topup" style="justify-content:center;" onclick="closeAllDrawers();openTopupModal();">＋ Bakiye Yükle</button>
           <a href="#siparisler-bolumu" class="btn-ghost" style="justify-content:center;" onclick="closeAllDrawers()">Sipariş &amp; Sohbetlere Git</a>
         `;
       }
@@ -1930,6 +1940,10 @@
     function openAuthModal(mode) {
       document.getElementById('authModal').classList.add('open');
       switchAuthTab(mode);
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.remove('open');
     }
 
     function switchAuthTab(mode) {
@@ -1955,72 +1969,96 @@
 
     document.getElementById('tabLoginBtn').addEventListener('click', () => switchAuthTab('login'));
     document.getElementById('tabRegisterBtn').addEventListener('click', () => switchAuthTab('register'));
-    document.getElementById('closeAuthModalBtn').addEventListener('click', () => document.getElementById('authModal').classList.remove('open'));
+    document.getElementById('closeAuthModalBtn').addEventListener('click', closeAuthModal);
 
     function activateSession(userObj) {
-      currentUser = {
+      appState.currentUser = {
         username: userObj.username,
         role: userObj.role || 'customer',
         balance: Number(userObj.balance || 0)
       };
       persistAll();
       renderAll();
-      document.getElementById('authModal').classList.remove('open');
+      closeAuthModal();
     }
 
     document.getElementById('loginForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const uName = document.getElementById('loginUsername').value.trim();
-      const pass = document.getElementById('loginPassword').value;
+      if (isSubmittingAuth) return;
+      isSubmittingAuth = true;
 
-      const found = users.find((u) => u.username.toLowerCase() === uName.toLowerCase() && u.password === pass);
-      if (!found) {
-        showToast('Kullanıcı adı veya şifre hatalı.');
-        return;
+      try {
+        const uName = document.getElementById('loginUsername').value.trim();
+        const pass = document.getElementById('loginPassword').value;
+
+        const found = appState.users.find(
+          (u) => u.username.toLowerCase() === uName.toLowerCase() && u.password === pass
+        );
+        if (!found) {
+          showToast('Kullanıcı adı veya şifre hatalı.');
+          return;
+        }
+
+        activateSession(found);
+        showToast(`Hoş geldin ${found.username}!`);
+        e.target.reset();
+      } finally {
+        isSubmittingAuth = false;
       }
-
-      activateSession(found);
-      showToast(`Hoş geldin ${found.username}!`);
-      e.target.reset();
     });
 
     document.getElementById('registerForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const uName = document.getElementById('regUsername').value.trim();
-      const pass = document.getElementById('regPassword').value;
+      if (isSubmittingAuth) return;
+      isSubmittingAuth = true;
 
-      if (!uName || !pass) return;
-      if (users.some((u) => u.username.toLowerCase() === uName.toLowerCase())) {
-        showToast('Bu kullanıcı adı zaten kayıtlı.');
-        return;
+      try {
+        const uName = document.getElementById('regUsername').value.trim();
+        const pass = document.getElementById('regPassword').value;
+
+        if (!uName || !pass) return;
+        if (appState.users.some((u) => u.username.toLowerCase() === uName.toLowerCase())) {
+          showToast('Bu kullanıcı adı zaten kayıtlı.');
+          return;
+        }
+
+        const newUser = {
+          username: uName,
+          password: pass,
+          role: uName.toLowerCase() === 'admin' ? 'admin' : 'customer',
+          balance: 0
+        };
+        appState.users.push(newUser);
+        activateSession(newUser);
+        showToast('Hesap oluşturuldu, giriş yapıldı! (Bakiye: 0,00 ₺)');
+        e.target.reset();
+      } finally {
+        isSubmittingAuth = false;
       }
-
-      const newUser = {
-        username: uName,
-        password: pass,
-        role: uName.toLowerCase() === 'admin' ? 'admin' : 'customer',
-        balance: 0
-      };
-      users.push(newUser);
-      activateSession(newUser);
-      showToast('Hesap oluşturuldu, giriş yapıldı! (Bakiye: 0,00 ₺)');
-      e.target.reset();
     });
 
     document.getElementById('quickCustomerBtn').addEventListener('click', () => {
-      const customer = users.find((u) => u.username === 'alici') || users[1];
+      const customer = appState.users.find((u) => u.username === 'alici') || appState.users[1];
       activateSession(customer);
       showToast('Müşteri hesabıyla giriş yapıldı.');
     });
 
     document.getElementById('quickAdminBtn').addEventListener('click', () => {
-      const adminUser = users.find((u) => u.username === 'admin') || users[0];
+      const adminUser = appState.users.find((u) => u.username === 'admin') || appState.users[0];
       activateSession(adminUser);
       showToast('ZYRE ADMIN hesabıyla giriş yapıldı.');
     });
 
-    // Topup Modal & Immediate 2s Redirect Flow
+    // Topup Modal & Clean 2s Redirect Flow
+    function clearTopupTimer() {
+      if (topupRedirectTimer !== null) {
+        clearInterval(topupRedirectTimer);
+        topupRedirectTimer = null;
+      }
+    }
+
     function openTopupModal() {
+      clearTopupTimer();
       const modal = document.getElementById('topupModal');
       const banner = document.getElementById('topupRedirectBanner');
       const statusText = document.getElementById('redirectStatusText');
@@ -2030,23 +2068,24 @@
       let left = 2;
       statusText.textContent = `✓ Siteye yönlendiriliyorsunuz... (${left} sn)`;
 
-      clearInterval(topupRedirectTimer);
       topupRedirectTimer = setInterval(() => {
         left -= 1;
         if (left > 0) {
           statusText.textContent = `✓ Siteye yönlendiriliyorsunuz... (${left} sn)`;
         } else {
-          clearInterval(topupRedirectTimer);
+          clearTopupTimer();
           statusText.textContent = '✓ Siteye yönlendiriliyorsunuz...';
           window.open('https://tinyurl.com/odemeyontemi', '_blank', 'noopener,noreferrer');
         }
       }, 1000);
     }
 
-    document.getElementById('closeTopupModalBtn').addEventListener('click', () => {
-      clearInterval(topupRedirectTimer);
+    function closeTopupModal() {
+      clearTopupTimer();
       document.getElementById('topupModal').classList.remove('open');
-    });
+    }
+
+    document.getElementById('closeTopupModalBtn').addEventListener('click', closeTopupModal);
 
     document.getElementById('redeemAppleBtn').addEventListener('click', () => {
       const code = document.getElementById('appleCodeInput').value.trim();
@@ -2054,6 +2093,7 @@
         showToast('Lütfen bir Apple Code girin.');
         return;
       }
+      clearTopupTimer();
       showToast('Apple Code talebi alındı; ödeme sitesine yönlendiriliyorsunuz.');
       window.open('https://tinyurl.com/odemeyontemi', '_blank', 'noopener,noreferrer');
     });
@@ -2064,6 +2104,7 @@
         showToast('Lütfen bir Google Play Code girin.');
         return;
       }
+      clearTopupTimer();
       showToast('Google Play Code talebi alındı; ödeme sitesine yönlendiriliyorsunuz.');
       window.open('https://tinyurl.com/odemeyontemi', '_blank', 'noopener,noreferrer');
     });
@@ -2103,7 +2144,7 @@
     document.getElementById('drawerRegisterBtn').addEventListener('click', () => { closeAllDrawers(); openAuthModal('register'); });
     document.getElementById('mobTopupBtn').addEventListener('click', openTopupModal);
     document.getElementById('mobAccountBtn').addEventListener('click', () => {
-      if (currentUser) openRightDrawer();
+      if (appState.currentUser) openRightDrawer();
       else openAuthModal('login');
     });
 
