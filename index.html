@@ -904,29 +904,6 @@
       padding-bottom: 12px;
     }
 
-    .tab-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--surface-2);
-      padding: 4px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-    }
-
-    .tab-btn {
-      padding: 8px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .tab-btn.active {
-      background: var(--gold);
-      color: #08080a;
-    }
-
     .field-group {
       display: flex;
       flex-direction: column;
@@ -1328,7 +1305,6 @@
       <span class="pill-active">AKTİF</span>
     </a>
     <button type="button" class="btn-topup" id="drawerTopupBtn">＋ Bakiye Yükle</button>
-    <button type="button" class="btn-ghost" id="drawerLoginBtn">Giriş Yap</button>
     <button type="button" class="btn-primary-outline" id="drawerRegisterBtn">Hesap Oluştur</button>
   </aside>
 
@@ -1340,39 +1316,19 @@
     <div id="rightDrawerContent" style="display:flex;flex-direction:column;gap:12px;"></div>
   </aside>
 
+  <!-- Register Only Modal (Hesap Oluştur) -->
   <div class="modal-wrap" id="authModal">
     <div class="modal-card">
       <div class="modal-head">
-        <strong id="authModalTitle">Hesap İşlemleri</strong>
+        <strong>Hesap Oluştur</strong>
         <button type="button" class="icon-btn" id="closeAuthModalBtn">✕</button>
-      </div>
-
-      <div class="tab-row">
-        <button type="button" class="tab-btn active" id="tabLoginBtn">Giriş Yap</button>
-        <button type="button" class="tab-btn" id="tabRegisterBtn">Hesap Oluştur</button>
       </div>
 
       <p style="font-size:12px;color:var(--muted);">
         Hesaplar <strong>0,00 ₺</strong> bakiye ile açılır; hoş geldin bonusu veya ücretsiz TL verilmez.
       </p>
 
-      <form id="loginForm" style="display:flex;flex-direction:column;gap:12px;">
-        <div class="field-group">
-          <label for="loginUsername">Kullanıcı Adı</label>
-          <input type="text" id="loginUsername" class="input-control" placeholder="Kullanıcı adın" />
-        </div>
-        <div class="field-group">
-          <label for="loginPassword">Şifre</label>
-          <input type="password" id="loginPassword" class="input-control" placeholder="Şifren" />
-        </div>
-        <button type="submit" class="btn-topup" style="justify-content:center;">Giriş Yap</button>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn-ghost" style="flex:1;justify-content:center;" id="quickCustomerBtn">Müşteri Demo (alici / 1234)</button>
-          <button type="button" class="btn-primary-outline" style="flex:1;justify-content:center;" id="quickAdminBtn">Admin Girişi (admin / 1234)</button>
-        </div>
-      </form>
-
-      <form id="registerForm" style="display:none;flex-direction:column;gap:12px;">
+      <form id="registerForm" style="display:flex;flex-direction:column;gap:12px;">
         <div class="field-group">
           <label for="regUsername">Kullanıcı Adı</label>
           <input type="text" id="regUsername" class="input-control" placeholder="Yeni kullanıcı adı seç" />
@@ -1386,6 +1342,7 @@
     </div>
   </div>
 
+  <!-- Topup Modal -->
   <div class="modal-wrap" id="topupModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -1431,6 +1388,7 @@
     </div>
   </div>
 
+  <!-- Order Chat Modal -->
   <div class="modal-wrap" id="chatModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -1455,6 +1413,7 @@
     </div>
   </div>
 
+  <!-- Mobile Bottom Bar -->
   <nav class="mobile-bottom-bar">
     <a href="#robux-stok" class="mob-btn active">
       <span>💎</span>
@@ -1561,8 +1520,7 @@
     }
 
     const DEFAULT_USERS = [
-      { username: 'admin', password: '1234', role: 'admin', balance: 0 },
-      { username: 'alici', password: '1234', role: 'customer', balance: 0 }
+      { username: 'admin', password: '1234', role: 'admin', balance: 0 }
     ];
 
     const DEFAULT_ROBUX_STOCK = [
@@ -1638,12 +1596,10 @@
       } else {
         wrap.innerHTML = `
           ${topupBtnHtml}
-          <button type="button" class="btn-ghost" id="openLoginBtn">Giriş Yap</button>
           <button type="button" class="btn-primary-outline" id="openRegisterBtn">Hesap Oluştur</button>
           ${rightDrawerBtnHtml}
         `;
-        document.getElementById('openLoginBtn').addEventListener('click', () => openAuthModal('login'));
-        document.getElementById('openRegisterBtn').addEventListener('click', () => openAuthModal('register'));
+        document.getElementById('openRegisterBtn').addEventListener('click', openAuthModal);
       }
 
       document.getElementById('openTopupBtn').addEventListener('click', openTopupModal);
@@ -1702,8 +1658,8 @@
 
     window.buyRobuxItem = function (itemId) {
       if (!appState.currentUser) {
-        openAuthModal('login');
-        showToast('Önce giriş yap veya hesap oluştur.');
+        openAuthModal();
+        showToast('Önce hesap oluştur.');
         return;
       }
 
@@ -1753,7 +1709,7 @@
         : appState.orders.filter((o) => appState.currentUser && o.buyer === appState.currentUser.username);
 
       if (!appState.currentUser) {
-        container.innerHTML = `<div class="order-item"><div><strong>Giriş Yapılmadı</strong><span>Siparişlerini ve ZYRE ADMIN sohbetini görmek için giriş yap.</span></div></div>`;
+        container.innerHTML = `<div class="order-item"><div><strong>Hesap Oluşturulmadı</strong><span>Siparişlerini ve ZYRE ADMIN sohbetini görmek için hesap oluştur.</span></div></div>`;
         return;
       }
 
@@ -1832,7 +1788,7 @@
       if (!appState.currentUser || appState.currentUser.role !== 'admin') {
         body.innerHTML = `
           <p style="font-size:12.5px;color:var(--muted);line-height:1.55;">
-            İlan ekleme ve yönetme yetkisi yalnızca <strong>ZYRE ADMIN</strong> hesabına aittir. Normal kullanıcılar ilan veremez.
+            İlan ekleme ve yönetme yetkisi yalnızca <strong>ZYRE ADMIN</strong> hesabına aittir. Normal hesaplar ilan veremez.
           </p>
         `;
         return;
@@ -1890,12 +1846,11 @@
       if (!appState.currentUser) {
         box.innerHTML = `
           <div class="voucher-box">
-            <strong>Oturum Açık Değil</strong>
+            <strong>Aktif Hesap Yok</strong>
             <span style="font-size:12px;color:var(--muted);">Bakiye: 0,00 ₺ (Hoş geldin bonusu yok)</span>
           </div>
           <button type="button" class="btn-topup" style="justify-content:center;" onclick="closeAllDrawers();openTopupModal();">＋ Bakiye Yükle</button>
-          <button type="button" class="btn-ghost" style="justify-content:center;" onclick="closeAllDrawers();openAuthModal('login');">Giriş Yap</button>
-          <button type="button" class="btn-primary-outline" style="justify-content:center;" onclick="closeAllDrawers();openAuthModal('register');">Hesap Oluştur</button>
+          <button type="button" class="btn-primary-outline" style="justify-content:center;" onclick="closeAllDrawers();openAuthModal();">Hesap Oluştur</button>
         `;
       } else {
         box.innerHTML = `
@@ -1909,38 +1864,14 @@
       }
     }
 
-    function openAuthModal(mode) {
+    function openAuthModal() {
       document.getElementById('authModal').classList.add('open');
-      switchAuthTab(mode);
     }
 
     function closeAuthModal() {
       document.getElementById('authModal').classList.remove('open');
     }
 
-    function switchAuthTab(mode) {
-      const loginForm = document.getElementById('loginForm');
-      const regForm = document.getElementById('registerForm');
-      const tabL = document.getElementById('tabLoginBtn');
-      const tabR = document.getElementById('tabRegisterBtn');
-
-      if (mode === 'register') {
-        loginForm.style.display = 'none';
-        regForm.style.display = 'flex';
-        tabR.classList.add('active');
-        tabL.classList.remove('active');
-        document.getElementById('authModalTitle').textContent = 'Hesap Oluştur';
-      } else {
-        loginForm.style.display = 'flex';
-        regForm.style.display = 'none';
-        tabL.classList.add('active');
-        tabR.classList.remove('active');
-        document.getElementById('authModalTitle').textContent = 'Giriş Yap';
-      }
-    }
-
-    document.getElementById('tabLoginBtn').addEventListener('click', () => switchAuthTab('login'));
-    document.getElementById('tabRegisterBtn').addEventListener('click', () => switchAuthTab('register'));
     document.getElementById('closeAuthModalBtn').addEventListener('click', closeAuthModal);
 
     function activateSession(userObj) {
@@ -1952,32 +1883,6 @@
       persistAll();
       renderAll();
       closeAuthModal();
-    }
-
-    function handleLoginAction(e) {
-      if (e && e.preventDefault) e.preventDefault();
-      const uInput = document.getElementById('loginUsername');
-      const pInput = document.getElementById('loginPassword');
-      const uName = (uInput ? uInput.value : '').trim();
-      const pass = pInput ? pInput.value : '';
-
-      if (!uName || !pass) {
-        showToast('Kullanıcı adı ve şifre gir.');
-        return;
-      }
-
-      const found = appState.users.find(
-        (u) => u.username.toLowerCase() === uName.toLowerCase() && u.password === pass
-      );
-      if (!found) {
-        showToast('Kullanıcı adı veya şifre hatalı.');
-        return;
-      }
-
-      activateSession(found);
-      showToast(`Hoş geldin ${found.username}!`);
-      if (uInput) uInput.value = '';
-      if (pInput) pInput.value = '';
     }
 
     function handleRegisterAction(e) {
@@ -2004,25 +1909,12 @@
       };
       appState.users.push(newUser);
       activateSession(newUser);
-      showToast('Hesap oluşturuldu, giriş yapıldı! (Bakiye: 0,00 ₺)');
+      showToast('Hesap oluşturuldu! (Bakiye: 0,00 ₺)');
       if (uInput) uInput.value = '';
       if (pInput) pInput.value = '';
     }
 
-    document.getElementById('loginForm').addEventListener('submit', handleLoginAction);
     document.getElementById('registerForm').addEventListener('submit', handleRegisterAction);
-
-    document.getElementById('quickCustomerBtn').addEventListener('click', () => {
-      const customer = appState.users.find((u) => u.username === 'alici') || appState.users[1];
-      activateSession(customer);
-      showToast('Müşteri hesabıyla giriş yapıldı.');
-    });
-
-    document.getElementById('quickAdminBtn').addEventListener('click', () => {
-      const adminUser = appState.users.find((u) => u.username === 'admin') || appState.users[0];
-      activateSession(adminUser);
-      showToast('ZYRE ADMIN hesabıyla giriş yapıldı.');
-    });
 
     function clearTopupTimer() {
       if (topupRedirectTimer !== null) {
@@ -2113,12 +2005,11 @@
 
     document.getElementById('heroTopupBtn').addEventListener('click', openTopupModal);
     document.getElementById('drawerTopupBtn').addEventListener('click', () => { closeAllDrawers(); openTopupModal(); });
-    document.getElementById('drawerLoginBtn').addEventListener('click', () => { closeAllDrawers(); openAuthModal('login'); });
-    document.getElementById('drawerRegisterBtn').addEventListener('click', () => { closeAllDrawers(); openAuthModal('register'); });
+    document.getElementById('drawerRegisterBtn').addEventListener('click', () => { closeAllDrawers(); openAuthModal(); });
     document.getElementById('mobTopupBtn').addEventListener('click', openTopupModal);
     document.getElementById('mobAccountBtn').addEventListener('click', () => {
       if (appState.currentUser) openRightDrawer();
-      else openAuthModal('login');
+      else openAuthModal();
     });
 
     document.getElementById('stockSearchInput').addEventListener('input', (e) => {
