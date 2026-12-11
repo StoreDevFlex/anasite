@@ -91,7 +91,6 @@
       background: none;
     }
 
-    /* Top Announcement Ticker */
     .ticker-bar {
       background: linear-gradient(90deg, #090a0e, #151209, #090a0e);
       border-bottom: 1px solid rgba(245, 185, 66, 0.22);
@@ -121,7 +120,6 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* Main Header */
     .site-header {
       position: sticky;
       top: 0;
@@ -169,7 +167,6 @@
       font-weight: 700;
     }
 
-    /* Desktop Mega Menu */
     .desktop-nav {
       display: none;
       align-items: center;
@@ -264,7 +261,6 @@
       border: 1px solid rgba(34, 197, 94, 0.35);
     }
 
-    /* Header Actions */
     .header-actions {
       display: flex;
       align-items: center;
@@ -368,14 +364,12 @@
       font-size: 11.5px;
     }
 
-    /* Container */
     .container {
       max-width: 1360px;
       margin: 0 auto;
       padding: 20px 18px;
     }
 
-    /* Online Soon Banner */
     .soon-banner {
       background: linear-gradient(120deg, rgba(245, 185, 66, 0.13), rgba(18, 20, 27, 0.92) 48%, rgba(56, 189, 248, 0.08));
       border: 1px solid rgba(245, 185, 66, 0.35);
@@ -440,7 +434,6 @@
       border: 1px solid var(--border-strong);
     }
 
-    /* Hero + Showcase Layout */
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -560,7 +553,6 @@
       font-size: 11px;
     }
 
-    /* Section Header & Filter Bar */
     .section-head {
       display: flex;
       flex-wrap: wrap;
@@ -624,7 +616,6 @@
       color: var(--gold-2);
     }
 
-    /* Robux Stock Grid */
     .stock-grid {
       display: grid;
       grid-template-columns: repeat(1, 1fr);
@@ -759,7 +750,6 @@
       filter: brightness(1.07);
     }
 
-    /* Orders & Admin Section */
     .split-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -819,7 +809,6 @@
       border-color: var(--gold);
     }
 
-    /* Drawers */
     .backdrop {
       display: none;
       position: fixed;
@@ -875,7 +864,6 @@
       border-bottom: 1px solid var(--border);
     }
 
-    /* Modals */
     .modal-wrap {
       display: none;
       position: fixed;
@@ -1019,7 +1007,6 @@
       flex-shrink: 0;
     }
 
-    /* Order Chat */
     .chat-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -1060,7 +1047,6 @@
       font-weight: 700;
     }
 
-    /* Mobile Bottom Bar */
     .mobile-bottom-bar {
       position: fixed;
       bottom: 0;
@@ -1097,7 +1083,6 @@
       color: var(--gold-2);
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 84px;
@@ -1133,7 +1118,6 @@
   <canvas id="snowCanvas"></canvas>
 
   <div class="app-layer">
-    <!-- Top Ticker -->
     <div class="ticker-bar">
       <div class="ticker-track">
         <div class="ticker-item"><span>✦</span><span>YAKINDA: ROBLOX ROBUX ONLINE</span></div>
@@ -1147,11 +1131,10 @@
       </div>
     </div>
 
-    <!-- Header -->
     <header class="site-header">
       <div class="header-inner">
         <div style="display:flex;align-items:center;gap:10px;">
-          <button class="icon-btn" id="openLeftDrawerBtn" title="Menü">☰</button>
+          <button type="button" class="icon-btn" id="openLeftDrawerBtn" title="Menü">☰</button>
           <a href="#" class="brand-link">
             <svg width="38" height="38" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ZYRE STORE Logo">
               <circle cx="60" cy="60" r="55" fill="#0d0f15" stroke="#f5b942" stroke-width="2.2" />
@@ -1215,7 +1198,6 @@
       </div>
     </header>
 
-    <!-- Main Container -->
     <main class="container">
       <section class="soon-banner" id="online-durum">
         <div>
@@ -1330,10 +1312,8 @@
     </main>
   </div>
 
-  <!-- Backdrop -->
   <div class="backdrop" id="backdrop"></div>
 
-  <!-- Left Drawer -->
   <aside class="drawer drawer-left" id="leftDrawer">
     <div class="drawer-head">
       <strong>ZYRE STORE Menü</strong>
@@ -1352,7 +1332,6 @@
     <button type="button" class="btn-primary-outline" id="drawerRegisterBtn">Hesap Oluştur</button>
   </aside>
 
-  <!-- Right Drawer -->
   <aside class="drawer drawer-right" id="rightDrawer">
     <div class="drawer-head">
       <strong>Cüzdan &amp; Hızlı İşlemler</strong>
@@ -1361,7 +1340,6 @@
     <div id="rightDrawerContent" style="display:flex;flex-direction:column;gap:12px;"></div>
   </aside>
 
-  <!-- Auth Modal -->
   <div class="modal-wrap" id="authModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -1381,11 +1359,11 @@
       <form id="loginForm" style="display:flex;flex-direction:column;gap:12px;">
         <div class="field-group">
           <label for="loginUsername">Kullanıcı Adı</label>
-          <input type="text" id="loginUsername" class="input-control" placeholder="Kullanıcı adın" required />
+          <input type="text" id="loginUsername" class="input-control" placeholder="Kullanıcı adın" />
         </div>
         <div class="field-group">
           <label for="loginPassword">Şifre</label>
-          <input type="password" id="loginPassword" class="input-control" placeholder="Şifren" required />
+          <input type="password" id="loginPassword" class="input-control" placeholder="Şifren" />
         </div>
         <button type="submit" class="btn-topup" style="justify-content:center;">Giriş Yap</button>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -1397,18 +1375,17 @@
       <form id="registerForm" style="display:none;flex-direction:column;gap:12px;">
         <div class="field-group">
           <label for="regUsername">Kullanıcı Adı</label>
-          <input type="text" id="regUsername" class="input-control" placeholder="Yeni kullanıcı adı seç" required />
+          <input type="text" id="regUsername" class="input-control" placeholder="Yeni kullanıcı adı seç" />
         </div>
         <div class="field-group">
           <label for="regPassword">Şifre</label>
-          <input type="password" id="regPassword" class="input-control" placeholder="Şifre belirle" required />
+          <input type="password" id="regPassword" class="input-control" placeholder="Şifre belirle" />
         </div>
         <button type="submit" class="btn-topup" style="justify-content:center;">Hesap Oluştur (0,00 ₺)</button>
       </form>
     </div>
   </div>
 
-  <!-- Topup Modal -->
   <div class="modal-wrap" id="topupModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -1454,7 +1431,6 @@
     </div>
   </div>
 
-  <!-- Order Chat Modal -->
   <div class="modal-wrap" id="chatModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -1479,7 +1455,6 @@
     </div>
   </div>
 
-  <!-- Mobile Bottom Bar -->
   <nav class="mobile-bottom-bar">
     <a href="#robux-stok" class="mob-btn active">
       <span>💎</span>
@@ -1502,7 +1477,6 @@
   <div class="toast" id="toastBox"></div>
 
   <script>
-    // Animated Snowfall on #snowCanvas
     (function initSnow() {
       const canvas = document.getElementById('snowCanvas');
       if (!canvas || !canvas.getContext) return;
@@ -1547,7 +1521,6 @@
       drawSnow();
     })();
 
-    // Safe Storage Layer (prevents sandbox/iPad storage errors & state loops)
     const memoryStorage = {};
     let storageAvailable = null;
 
@@ -1613,7 +1586,6 @@
     let activeChatOrderId = null;
     let chatPerspective = 'customer';
     let topupRedirectTimer = null;
-    let isSubmittingAuth = false;
 
     function persistAll() {
       writeStore('zyre_users_v1', appState.users);
@@ -1628,6 +1600,7 @@
 
     function showToast(msg) {
       const toast = document.getElementById('toastBox');
+      if (!toast) return;
       toast.textContent = msg;
       toast.classList.add('show');
       clearTimeout(toast._t);
@@ -1640,9 +1613,9 @@
       }[m]));
     }
 
-    // Header & Auth UI
     function renderHeaderAuth() {
       const wrap = document.getElementById('headerActions');
+      if (!wrap) return;
       const topupBtnHtml = `<button type="button" class="btn-topup" id="openTopupBtn">＋ Bakiye Yükle</button>`;
       const rightDrawerBtnHtml = `<button type="button" class="icon-btn" id="openRightDrawerBtn" title="Cüzdan &amp; Sohbet">💼</button>`;
 
@@ -1677,9 +1650,9 @@
       document.getElementById('openRightDrawerBtn').addEventListener('click', openRightDrawer);
     }
 
-    // Robux Stock Cards
     function renderRobuxStock() {
       const grid = document.getElementById('robuxStockGrid');
+      if (!grid) return;
       const filtered = appState.listings.filter((item) => {
         const matchesSearch =
           !searchQuery ||
@@ -1772,9 +1745,9 @@
       openChatModal(orderId);
     };
 
-    // Orders & Chat
     function renderOrders() {
       const container = document.getElementById('ordersListContainer');
+      if (!container) return;
       const visibleOrders = appState.currentUser && appState.currentUser.role === 'admin'
         ? appState.orders
         : appState.orders.filter((o) => appState.currentUser && o.buyer === appState.currentUser.username);
@@ -1853,9 +1826,9 @@
       renderChatModal();
     });
 
-    // Admin Panel
     function renderAdminPanel() {
       const body = document.getElementById('adminPanelBody');
+      if (!body) return;
       if (!appState.currentUser || appState.currentUser.role !== 'admin') {
         body.innerHTML = `
           <p style="font-size:12.5px;color:var(--muted);line-height:1.55;">
@@ -1911,9 +1884,9 @@
       });
     }
 
-    // Right Drawer Content
     function renderRightDrawer() {
       const box = document.getElementById('rightDrawerContent');
+      if (!box) return;
       if (!appState.currentUser) {
         box.innerHTML = `
           <div class="voucher-box">
@@ -1936,7 +1909,6 @@
       }
     }
 
-    // Modals & Drawers Controllers
     function openAuthModal(mode) {
       document.getElementById('authModal').classList.add('open');
       switchAuthTab(mode);
@@ -1982,60 +1954,63 @@
       closeAuthModal();
     }
 
-    document.getElementById('loginForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (isSubmittingAuth) return;
-      isSubmittingAuth = true;
+    function handleLoginAction(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const uInput = document.getElementById('loginUsername');
+      const pInput = document.getElementById('loginPassword');
+      const uName = (uInput ? uInput.value : '').trim();
+      const pass = pInput ? pInput.value : '';
 
-      try {
-        const uName = document.getElementById('loginUsername').value.trim();
-        const pass = document.getElementById('loginPassword').value;
-
-        const found = appState.users.find(
-          (u) => u.username.toLowerCase() === uName.toLowerCase() && u.password === pass
-        );
-        if (!found) {
-          showToast('Kullanıcı adı veya şifre hatalı.');
-          return;
-        }
-
-        activateSession(found);
-        showToast(`Hoş geldin ${found.username}!`);
-        e.target.reset();
-      } finally {
-        isSubmittingAuth = false;
+      if (!uName || !pass) {
+        showToast('Kullanıcı adı ve şifre gir.');
+        return;
       }
-    });
 
-    document.getElementById('registerForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (isSubmittingAuth) return;
-      isSubmittingAuth = true;
-
-      try {
-        const uName = document.getElementById('regUsername').value.trim();
-        const pass = document.getElementById('regPassword').value;
-
-        if (!uName || !pass) return;
-        if (appState.users.some((u) => u.username.toLowerCase() === uName.toLowerCase())) {
-          showToast('Bu kullanıcı adı zaten kayıtlı.');
-          return;
-        }
-
-        const newUser = {
-          username: uName,
-          password: pass,
-          role: uName.toLowerCase() === 'admin' ? 'admin' : 'customer',
-          balance: 0
-        };
-        appState.users.push(newUser);
-        activateSession(newUser);
-        showToast('Hesap oluşturuldu, giriş yapıldı! (Bakiye: 0,00 ₺)');
-        e.target.reset();
-      } finally {
-        isSubmittingAuth = false;
+      const found = appState.users.find(
+        (u) => u.username.toLowerCase() === uName.toLowerCase() && u.password === pass
+      );
+      if (!found) {
+        showToast('Kullanıcı adı veya şifre hatalı.');
+        return;
       }
-    });
+
+      activateSession(found);
+      showToast(`Hoş geldin ${found.username}!`);
+      if (uInput) uInput.value = '';
+      if (pInput) pInput.value = '';
+    }
+
+    function handleRegisterAction(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const uInput = document.getElementById('regUsername');
+      const pInput = document.getElementById('regPassword');
+      const uName = (uInput ? uInput.value : '').trim();
+      const pass = pInput ? pInput.value : '';
+
+      if (!uName || !pass) {
+        showToast('Kullanıcı adı ve şifre gir.');
+        return;
+      }
+      if (appState.users.some((u) => u.username.toLowerCase() === uName.toLowerCase())) {
+        showToast('Bu kullanıcı adı zaten kayıtlı.');
+        return;
+      }
+
+      const newUser = {
+        username: uName,
+        password: pass,
+        role: uName.toLowerCase() === 'admin' ? 'admin' : 'customer',
+        balance: 0
+      };
+      appState.users.push(newUser);
+      activateSession(newUser);
+      showToast('Hesap oluşturuldu, giriş yapıldı! (Bakiye: 0,00 ₺)');
+      if (uInput) uInput.value = '';
+      if (pInput) pInput.value = '';
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', handleLoginAction);
+    document.getElementById('registerForm').addEventListener('submit', handleRegisterAction);
 
     document.getElementById('quickCustomerBtn').addEventListener('click', () => {
       const customer = appState.users.find((u) => u.username === 'alici') || appState.users[1];
@@ -2049,7 +2024,6 @@
       showToast('ZYRE ADMIN hesabıyla giriş yapıldı.');
     });
 
-    // Topup Modal & Clean 2s Redirect Flow
     function clearTopupTimer() {
       if (topupRedirectTimer !== null) {
         clearInterval(topupRedirectTimer);
@@ -2113,7 +2087,6 @@
       document.getElementById('chatModal').classList.remove('open');
     });
 
-    // Drawers & Navigation
     const backdrop = document.getElementById('backdrop');
     const leftDrawer = document.getElementById('leftDrawer');
     const rightDrawer = document.getElementById('rightDrawer');
