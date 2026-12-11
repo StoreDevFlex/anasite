@@ -1,2175 +1,2135 @@
 <!DOCTYPE html>
-<html lang="tr" class="dark">
+<html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZYRE STORE — Yakında: Roblox Robux Online | Dijital Pazar Yeri</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZYRE STORE — Dijital Pazar Yeri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050507;
+      --surface: #0c0d11;
+      --surface-2: #12141b;
+      --surface-3: #181b24;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f5f7fa;
+      --muted: #98a2b3;
+      --muted-2: #667085;
+      --gold: #f5b942;
+      --gold-2: #ffd670;
+      --gold-soft: rgba(245, 185, 66, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --blue: #38bdf8;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+    }
 
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
-                        serif: ['Cinzel', 'serif'],
-                    },
-                    colors: {
-                        zyre: {
-                            bg: '#050507',
-                            surface: '#0b0b0f',
-                            elevated: '#13131b',
-                            border: '#22222e',
-                            borderHover: '#38384a',
-                            gold: '#f5b942',
-                            goldHover: '#e3a730',
-                        }
-                    }
-                }
-            }
-        };
-    </script>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <style>
-        /* Pitch-black theme scrollbars */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #050507;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #22222e;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #38384a;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      padding-bottom: 76px;
+    }
 
-        .glass-nav {
-            background: rgba(5, 5, 7, 0.88);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        }
+    @media (min-width: 900px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
 
-        /* Full-screen animated snowfall overlay */
-        #snowCanvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
 
-        /* Drip Mamba style mega menus */
-        .mega-group:hover .mega-dropdown,
-        .mega-group.mega-open .mega-dropdown {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-        .mega-dropdown {
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(8px);
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+    .app-layer {
+      position: relative;
+      z-index: 2;
+    }
 
-        /* Slide-out drawers */
-        .drawer-panel-left,
-        .drawer-panel-right {
-            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-        /* Top announcement marquee */
-        @keyframes marquee {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(-50%); }
-        }
-        .animate-marquee {
-            display: flex;
-            width: max-content;
-            animation: marquee 26s linear infinite;
-        }
-        .animate-marquee:hover {
-            animation-play-state: paused;
-        }
-    </style>
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Top Announcement Ticker */
+    .ticker-bar {
+      background: linear-gradient(90deg, #090a0e, #151209, #090a0e);
+      border-bottom: 1px solid rgba(245, 185, 66, 0.22);
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold-2);
+      padding: 8px 0;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 42px;
+      animation: tickerMove 24s linear infinite;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.03em;
+    }
+
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Main Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(5, 5, 7, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-name {
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 9px;
+      letter-spacing: 0.24em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Desktop Mega Menu */
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (min-width: 1024px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-2);
+      color: var(--gold-2);
+    }
+
+    .mega-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 280px;
+      padding-top: 8px;
+      z-index: 60;
+    }
+
+    .nav-item:hover .mega-menu {
+      display: block;
+    }
+
+    .mega-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mega-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+
+    .mega-link:hover {
+      background: var(--surface-2);
+      color: var(--gold-2);
+    }
+
+    .pill-soon {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .pill-active {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    /* Header Actions */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--gold);
+      background: var(--surface-3);
+    }
+
+    .btn-topup {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--gold), #e09f1f);
+      color: #08080a;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      box-shadow: 0 6px 20px rgba(245, 185, 66, 0.25);
+      transition: transform 0.15s, filter 0.15s;
+    }
+
+    .btn-topup:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-3);
+    }
+
+    .btn-primary-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-2);
+      transition: background 0.15s;
+    }
+
+    .btn-primary-outline:hover {
+      background: rgba(245, 185, 66, 0.22);
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .bal-tag {
+      color: var(--gold-2);
+      background: var(--gold-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 18px;
+    }
+
+    /* Online Soon Banner */
+    .soon-banner {
+      background: linear-gradient(120deg, rgba(245, 185, 66, 0.13), rgba(18, 20, 27, 0.92) 48%, rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .soon-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+      animation: pulseDot 1.6s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .soon-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--gold-2);
+    }
+
+    .soon-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .soon-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+    }
+
+    /* Hero + Showcase Layout */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.45fr 1fr;
+      }
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, #0e1017, #07080b);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 185, 66, 0.3);
+      color: var(--gold-2);
+      font-size: 11.5px;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .hero-h1 {
+      font-size: clamp(24px, 3.6vw, 38px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-h1 span {
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.6;
+      max-width: 580px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .showcase-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .inactive-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .inactive-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      opacity: 0.72;
+      font-size: 12.5px;
+    }
+
+    .inactive-row strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .inactive-row span.sub {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* Section Header & Filter Bar */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 210px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 13px;
+    }
+
+    .filter-chip {
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+
+    .filter-chip.active,
+    .filter-chip:hover {
+      background: var(--gold-soft);
+      border-color: rgba(245, 185, 66, 0.5);
+      color: var(--gold-2);
+    }
+
+    /* Robux Stock Grid */
+    .stock-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 600px) {
+      .stock-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .stock-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .stock-card {
+      background: linear-gradient(170deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+    }
+
+    .stock-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245, 185, 66, 0.45);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge-stock {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .badge-seller {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-2);
+      border: 1px solid rgba(245, 185, 66, 0.3);
+    }
+
+    .robux-amount {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .robux-amount span.rbx-accent {
+      color: var(--gold);
+    }
+
+    .card-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .price-box {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .old-price {
+      font-size: 13.5px;
+      color: var(--muted-2);
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+
+    .new-price {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--gold-2);
+    }
+
+    .save-tag {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: rgba(245, 185, 66, 0.12);
+      color: var(--gold);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-buy {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--gold), #e09f1f);
+      color: #070709;
+      font-size: 13px;
+      font-weight: 800;
+      transition: filter 0.15s;
+    }
+
+    .btn-buy:hover {
+      filter: brightness(1.07);
+    }
+
+    /* Orders & Admin Section */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 960px) {
+      .split-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .box-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .order-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .order-item strong {
+      font-size: 13.5px;
+      display: block;
+    }
+
+    .order-item span {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .btn-small {
+      padding: 7px 11px;
+      border-radius: 8px;
+      background: var(--surface-3);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-2);
+      white-space: nowrap;
+    }
+
+    .btn-small:hover {
+      border-color: var(--gold);
+    }
+
+    /* Drawers */
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(5px);
+      z-index: 80;
+    }
+
+    .backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: min(390px, 92vw);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      z-index: 90;
+      padding: 18px;
+      overflow-y: auto;
+      transition: transform 0.24s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .drawer-left {
+      left: 0;
+      transform: translateX(-105%);
+    }
+
+    .drawer-left.open {
+      transform: translateX(0);
+    }
+
+    .drawer-right {
+      right: 0;
+      transform: translateX(105%);
+    }
+
+    .drawer-right.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Modals */
+    .modal-wrap {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-wrap.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 490px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .tab-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #08080a;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .input-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .input-control:focus {
+      border-color: var(--gold);
+    }
+
+    .voucher-box {
+      background: var(--surface-2);
+      border: 1px solid rgba(245, 185, 66, 0.25);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .voucher-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .voucher-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .redirect-banner {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #86efac;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .redirect-banner.active {
+      display: flex;
+    }
+
+    .tick-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #051108;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* Order Chat */
+    .chat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      min-height: 210px;
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .msg-bubble {
+      max-width: 82%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .msg-admin {
+      align-self: flex-start;
+      background: rgba(245, 185, 66, 0.14);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+    }
+
+    .msg-customer {
+      align-self: flex-end;
+      background: var(--surface-3);
+      border: 1px solid var(--border-strong);
+    }
+
+    .msg-meta {
+      font-size: 10px;
+      color: var(--muted);
+      margin-bottom: 3px;
+      font-weight: 700;
+    }
+
+    /* Mobile Bottom Bar */
+    .mobile-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(8, 9, 13, 0.94);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px;
+    }
+
+    @media (min-width: 900px) {
+      .mobile-bottom-bar {
+        display: none;
+      }
+    }
+
+    .mob-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 4px;
+    }
+
+    .mob-btn.active,
+    .mob-btn:hover {
+      color: var(--gold-2);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      right: 18px;
+      z-index: 120;
+      background: var(--surface-3);
+      border: 1px solid var(--gold);
+      color: var(--text);
+      padding: 11px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    @media (min-width: 900px) {
+      .toast {
+        bottom: 20px;
+      }
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
 </head>
-<body class="bg-[#050507] text-zinc-100 font-sans antialiased min-h-screen flex flex-col pb-20 lg:pb-0 selection:bg-zyre-gold selection:text-zinc-950 relative overflow-x-hidden">
+<body>
+  <canvas id="snowCanvas"></canvas>
 
-    <!-- Animated Snowfall Canvas -->
-    <canvas id="snowCanvas" aria-hidden="true"></canvas>
-
-    <!-- ========================================================= -->
-    <!-- 1. DRIP MAMBA STYLE TOP ANNOUNCEMENT TICKER               -->
-    <!-- ========================================================= -->
-    <div class="relative z-20 bg-[#050507]/95 border-b border-zyre-border text-[11px] font-semibold tracking-wider uppercase overflow-hidden py-2">
-        <div class="animate-marquee flex items-center gap-10 text-zinc-300">
-            <span class="flex items-center gap-2 text-zyre-gold font-extrabold">
-                <i data-lucide="radio" class="w-3.5 h-3.5 text-emerald-400"></i> YAKINDA: ROBLOX ROBUX ONLINE — SADECE ROBUX STOĞU AKTİF
-            </span>
-            <span>•</span>
-            <span class="flex items-center gap-2 text-emerald-300 font-bold">
-                <i data-lucide="coins" class="w-3.5 h-3.5 text-zyre-gold"></i> 100 - 700 ROBUX İNDİRİMLİ STOKLAR SATIŞTA • DİĞER İLANLAR KAPALI / STOK DIŞI
-            </span>
-            <span>•</span>
-            <span class="flex items-center gap-2 text-amber-200 font-bold">
-                <i data-lucide="ticket" class="w-3.5 h-3.5 text-zyre-gold"></i> APPLE CODE & GOOGLE PLAY CODE • BAKİYE YÜKLE
-            </span>
-            <span>•</span>
-            <span class="flex items-center gap-2 text-zinc-300">
-                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-sky-400"></i> TEK SATICI: ZYRE ADMIN • SİPARİŞ SONRASI CANLI SOHBET
-            </span>
-            <span>•</span>
-            <!-- Seamless loop duplicate -->
-            <span class="flex items-center gap-2 text-zyre-gold font-extrabold">
-                <i data-lucide="radio" class="w-3.5 h-3.5 text-emerald-400"></i> YAKINDA: ROBLOX ROBUX ONLINE — SADECE ROBUX STOĞU AKTİF
-            </span>
-            <span>•</span>
-            <span class="flex items-center gap-2 text-emerald-300 font-bold">
-                <i data-lucide="coins" class="w-3.5 h-3.5 text-zyre-gold"></i> 100 - 700 ROBUX İNDİRİMLİ STOKLAR SATIŞTA • DİĞER İLANLAR KAPALI / STOK DIŞI
-            </span>
-            <span>•</span>
-            <span class="flex items-center gap-2 text-amber-200 font-bold">
-                <i data-lucide="ticket" class="w-3.5 h-3.5 text-zyre-gold"></i> APPLE CODE & GOOGLE PLAY CODE • BAKİYE YÜKLE
-            </span>
-            <span>•</span>
-            <span class="flex items-center gap-2 text-zinc-300">
-                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-sky-400"></i> TEK SATICI: ZYRE ADMIN • SİPARİŞ SONRASI CANLI SOHBET
-            </span>
-            <span>•</span>
-        </div>
+  <div class="app-layer">
+    <!-- Top Ticker -->
+    <div class="ticker-bar">
+      <div class="ticker-track">
+        <div class="ticker-item"><span>✦</span><span>YAKINDA: ROBLOX ROBUX ONLINE</span></div>
+        <div class="ticker-item"><span>✦</span><span>ŞU AN SADECE 100 - 700 ROBUX STOĞU AKTİF</span></div>
+        <div class="ticker-item"><span>✦</span><span>TEKRAR YETKİLİ SATICI: ZYRE ADMIN</span></div>
+        <div class="ticker-item"><span>✦</span><span>APPLE CODE &amp; GOOGLE PLAY CODE DESTEĞİ</span></div>
+        <div class="ticker-item"><span>✦</span><span>YAKINDA: ROBLOX ROBUX ONLINE</span></div>
+        <div class="ticker-item"><span>✦</span><span>ŞU AN SADECE 100 - 700 ROBUX STOĞU AKTİF</span></div>
+        <div class="ticker-item"><span>✦</span><span>TEKRAR YETKİLİ SATICI: ZYRE ADMIN</span></div>
+        <div class="ticker-item"><span>✦</span><span>APPLE CODE &amp; GOOGLE PLAY CODE DESTEĞİ</span></div>
+      </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- 2. STICKY HEADER & DRIP MAMBA MEGA MENÜ                  -->
-    <!-- ========================================================= -->
-    <header class="sticky top-0 z-40 glass-nav border-b border-zyre-border">
-        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-2 sm:gap-4">
-            <!-- Left: Drawer Toggle + Custom ZYRE STORE Compass Star SVG Logo -->
-            <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
-                <button type="button" onclick="openLeftDrawer()" aria-label="Kategori Menüsü" class="p-2.5 rounded-xl bg-zyre-surface hover:bg-zyre-elevated border border-zyre-border text-zinc-200 hover:text-white transition">
-                    <i data-lucide="menu" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-                </button>
-
-                <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-2.5 group">
-                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-zyre-surface border border-zyre-border group-hover:border-zyre-gold/60 flex items-center justify-center transition">
-                        <!-- Custom 8-Point Compass Star + Sparkles SVG Logo -->
-                        <svg viewBox="0 0 200 200" class="w-8 h-8 sm:w-9 sm:h-9 text-zyre-gold" fill="none" aria-hidden="true">
-                            <g fill="currentColor">
-                                <path d="M100 8 L102.6 17 L111.6 19.6 L102.6 22.2 L100 31.2 L97.4 22.2 L88.4 19.6 L97.4 17 Z"/>
-                                <path d="M100 168.8 L102.6 177.8 L111.6 180.4 L102.6 183 L100 192 L97.4 183 L88.4 180.4 L97.4 177.8 Z"/>
-                                <path d="M19.6 88.4 L22.2 97.4 L31.2 100 L22.2 102.6 L19.6 111.6 L17 102.6 L8 100 L17 97.4 Z"/>
-                                <path d="M180.4 88.4 L183 97.4 L192 100 L183 102.6 L180.4 111.6 L177.8 102.6 L168.8 100 L177.8 97.4 Z"/>
-                                <path d="M156 32 L158 39.5 L165.5 41.5 L158 43.5 L156 51 L154 43.5 L146.5 41.5 L154 39.5 Z"/>
-                                <path d="M44 149 L46 156.5 L53.5 158.5 L46 160.5 L44 168 L42 160.5 L34.5 158.5 L42 156.5 Z"/>
-                                <path d="M156 149 L158 156.5 L165.5 158.5 L158 160.5 L156 168 L154 160.5 L146.5 158.5 L154 156.5 Z"/>
-                                <path d="M44 32 L46 39.5 L53.5 41.5 L46 43.5 L44 51 L42 43.5 L34.5 41.5 L42 39.5 Z"/>
-                                <circle cx="128" cy="22" r="2.2"/>
-                                <circle cx="72" cy="178" r="2.2"/>
-                                <circle cx="178" cy="72" r="2.2"/>
-                                <circle cx="22" cy="128" r="2.2"/>
-                                <circle cx="178" cy="128" r="2"/>
-                                <circle cx="22" cy="72" r="2"/>
-                            </g>
-                            <polygon points="100,100 134,66 107.5,100" fill="currentColor"/>
-                            <polygon points="100,100 134,134 100,107.5" fill="currentColor"/>
-                            <polygon points="100,100 66,134 92.5,100" fill="currentColor"/>
-                            <polygon points="100,100 66,66 100,92.5" fill="currentColor"/>
-                            <polygon points="100,36 109.5,90.5 100,100" fill="currentColor"/>
-                            <polygon points="100,36 90.5,90.5 100,100" fill="#050507" stroke="currentColor" stroke-width="2.5"/>
-                            <polygon points="100,164 90.5,109.5 100,100" fill="currentColor"/>
-                            <polygon points="100,164 109.5,109.5 100,100" fill="#050507" stroke="currentColor" stroke-width="2.5"/>
-                            <polygon points="164,100 109.5,109.5 100,100" fill="currentColor"/>
-                            <polygon points="164,100 109.5,90.5 100,100" fill="#050507" stroke="currentColor" stroke-width="2.5"/>
-                            <polygon points="36,100 90.5,90.5 100,100" fill="currentColor"/>
-                            <polygon points="36,100 90.5,109.5 100,100" fill="#050507" stroke="currentColor" stroke-width="2.5"/>
-                        </svg>
-                    </div>
-                    <div class="flex flex-col leading-none">
-                        <span class="font-serif text-sm sm:text-base font-extrabold tracking-[0.18em] text-white group-hover:text-zyre-gold transition">ZYRE STORE</span>
-                        <span class="text-[9px] font-bold tracking-[0.16em] text-emerald-300 uppercase mt-0.5">YAKINDA: ROBLOX ROBUX ONLINE</span>
-                    </div>
-                </a>
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="icon-btn" id="openLeftDrawerBtn" title="Menü">☰</button>
+          <a href="#" class="brand-link">
+            <!-- Custom ZYRE STORE 8-Point Compass Star + Sparkles + Serif Typography SVG -->
+            <svg width="38" height="38" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ZYRE STORE Logo">
+              <circle cx="60" cy="60" r="55" fill="#0d0f15" stroke="#f5b942" stroke-width="2.2" />
+              <!-- Sparkles around compass -->
+              <path d="M60 11L62 17L68 19L62 21L60 27L58 21L52 19L58 17Z" fill="#ffd670" />
+              <path d="M60 93L62 99L68 101L62 103L60 109L58 103L52 101L58 99Z" fill="#ffd670" />
+              <path d="M11 60L17 58L19 52L21 58L27 60L21 62L19 68L17 62Z" fill="#ffd670" />
+              <path d="M93 60L99 58L101 52L103 58L109 60L103 62L101 68L99 62Z" fill="#ffd670" />
+              <path d="M27 27L29 31L33 33L29 35L27 39L25 35L21 33L25 31Z" fill="#f5b942" />
+              <path d="M93 27L95 31L99 33L95 35L93 39L91 35L87 33L91 31Z" fill="#f5b942" />
+              <path d="M27 93L29 89L33 87L29 85L27 81L25 85L21 87L25 89Z" fill="#f5b942" />
+              <path d="M93 93L95 89L99 87L95 85L93 81L91 85L87 87L91 89Z" fill="#f5b942" />
+              <!-- 8-point compass star -->
+              <polygon points="60,24 66,54 96,60 66,66 60,96 54,66 24,60 54,54" fill="#f5b942" />
+              <polygon points="60,32 63,57 88,60 63,63 60,88 57,63 32,60 57,57" fill="#fff3c4" />
+              <polygon points="36,36 56,54 84,36 66,56 84,84 64,66 36,84 54,64" fill="#d99616" opacity="0.85" />
+              <circle cx="60" cy="60" r="6" fill="#090a0e" stroke="#ffd670" stroke-width="2" />
+            </svg>
+            <div class="brand-text-wrap">
+              <span class="brand-name">ZYRE STORE</span>
+              <span class="brand-sub">MARKETPLACE</span>
             </div>
-
-            <!-- Center: Desktop Drip Mamba Navigation & Mega Menus -->
-            <nav class="hidden lg:flex items-center gap-1.5">
-                <button type="button" onclick="filterByCategory('Roblox'); document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'});" class="px-3.5 py-2 rounded-xl text-xs font-extrabold tracking-wide text-zyre-gold bg-zyre-gold/10 hover:bg-zyre-gold/20 border border-zyre-gold/30 transition flex items-center gap-1.5">
-                    <i data-lucide="coins" class="w-3.5 h-3.5"></i> ROBUX STOK (100-700)
-                </button>
-
-                <!-- Mega Menu 1: Robux Paketleri -->
-                <div class="mega-group relative">
-                    <button type="button" onclick="toggleMegaGroup(this)" class="px-3.5 py-2 rounded-xl text-xs font-bold text-zinc-200 hover:text-white hover:bg-zyre-surface transition flex items-center gap-1">
-                        Robux Paketleri <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-zinc-400"></i>
-                    </button>
-                    <div class="mega-dropdown absolute left-0 top-full pt-2 w-80 z-50">
-                        <div class="bg-zyre-surface border border-zyre-borderHover rounded-2xl p-3 shadow-2xl space-y-1">
-                            <div class="px-2.5 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-zyre-gold">Aktif Robux Stokları (100 - 700)</div>
-                            <button type="button" onclick="closeAllMegaGroups(); openProductModal('rbx-100');" class="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-zyre-elevated text-left transition">
-                                <span class="text-xs font-bold text-white">100 Robux</span>
-                                <span class="text-xs font-extrabold text-zyre-gold"><s class="text-zinc-500 font-normal mr-1.5">110 ₺</s>88 ₺</span>
-                            </button>
-                            <button type="button" onclick="closeAllMegaGroups(); openProductModal('rbx-200');" class="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-zyre-elevated text-left transition">
-                                <span class="text-xs font-bold text-white">200 Robux</span>
-                                <span class="text-xs font-extrabold text-zyre-gold"><s class="text-zinc-500 font-normal mr-1.5">150 ₺</s>134 ₺</span>
-                            </button>
-                            <button type="button" onclick="closeAllMegaGroups(); openProductModal('rbx-300');" class="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-zyre-elevated text-left transition">
-                                <span class="text-xs font-bold text-white">300 Robux</span>
-                                <span class="text-xs font-extrabold text-zyre-gold"><s class="text-zinc-500 font-normal mr-1.5">200 ₺</s>183 ₺</span>
-                            </button>
-                            <button type="button" onclick="closeAllMegaGroups(); openProductModal('rbx-400');" class="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-zyre-elevated text-left transition">
-                                <span class="text-xs font-bold text-white">400 Robux</span>
-                                <span class="text-xs font-extrabold text-zyre-gold"><s class="text-zinc-500 font-normal mr-1.5">200 ₺</s>190 ₺</span>
-                            </button>
-                            <button type="button" onclick="closeAllMegaGroups(); openProductModal('rbx-500');" class="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-zyre-elevated text-left transition">
-                                <span class="text-xs font-bold text-white">500 Robux</span>
-                                <span class="text-xs font-extrabold text-zyre-gold"><s class="text-zinc-500 font-normal mr-1.5">260 ₺</s>235 ₺</span>
-                            </button>
-                            <button type="button" onclick="closeAllMegaGroups(); openProductModal('rbx-700');" class="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-zyre-elevated text-left transition">
-                                <span class="text-xs font-bold text-white">700 Robux</span>
-                                <span class="text-xs font-extrabold text-zyre-gold"><s class="text-zinc-500 font-normal mr-1.5">360 ₺</s>319 ₺</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Mega Menu 2: Diğer Kategoriler (Kapalı / Stok Dışı) -->
-                <div class="mega-group relative">
-                    <button type="button" onclick="toggleMegaGroup(this)" class="px-3.5 py-2 rounded-xl text-xs font-bold text-zinc-400 hover:text-zinc-200 hover:bg-zyre-surface transition flex items-center gap-1.5">
-                        Diğer İlanlar <span class="px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-500 text-[9px] font-extrabold">KAPALI</span> <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-zinc-500"></i>
-                    </button>
-                    <div class="mega-dropdown absolute left-0 top-full pt-2 w-72 z-50">
-                        <div class="bg-zyre-surface border border-zyre-borderHover rounded-2xl p-3 shadow-2xl space-y-1.5">
-                            <div class="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-rose-400">Diğer ilanlar şu an kapalı / stok dışı</div>
-                            <div class="p-2.5 rounded-xl bg-[#050507]/80 border border-zyre-border/70 flex items-center justify-between text-xs text-zinc-500">
-                                <span>Valorant Hesap & VP</span>
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-zinc-900 text-zinc-500">Kapalı</span>
-                            </div>
-                            <div class="p-2.5 rounded-xl bg-[#050507]/80 border border-zyre-border/70 flex items-center justify-between text-xs text-zinc-500">
-                                <span>Brawl Stars & PUBG Mobile</span>
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-zinc-900 text-zinc-500">Stok Dışı</span>
-                            </div>
-                            <div class="p-2.5 rounded-xl bg-[#050507]/80 border border-zyre-border/70 flex items-center justify-between text-xs text-zinc-500">
-                                <span>CS2, LoL & Diğer E-Pin</span>
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-zinc-900 text-zinc-500">Kapalı</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </nav>
-
-            <!-- Right: Bakiye Yükle, Giriş Yap, Hesap Oluştur & User Controls -->
-            <div id="headerUserControls" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <!-- Dynamically rendered via JS -->
-            </div>
+          </a>
         </div>
+
+        <nav class="desktop-nav">
+          <div class="nav-item">
+            <button class="nav-btn">Robux Stok ▾</button>
+            <div class="mega-menu">
+              <div class="mega-card">
+                <a href="#robux-stok" class="mega-link">
+                  <span>100 - 700 Robux Paketleri</span>
+                  <span class="pill-active">AKTİF</span>
+                </a>
+                <a href="#online-durum" class="mega-link">
+                  <span>Yakında: Roblox Robux Online</span>
+                  <span class="pill-soon">YAKINDA</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="nav-item">
+            <button class="nav-btn">Diğer İlanlar ▾</button>
+            <div class="mega-menu">
+              <div class="mega-card">
+                <span class="mega-link" style="opacity:0.65;cursor:not-allowed;">
+                  <span>Oyun Hesapları</span>
+                  <span class="pill-soon">KAPALI</span>
+                </span>
+                <span class="mega-link" style="opacity:0.65;cursor:not-allowed;">
+                  <span>Özel E-Pin &amp; İtemler</span>
+                  <span class="pill-soon">KAPALI</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <a href="#siparisler-bolumu" class="nav-btn">Sipariş &amp; Sohbet</a>
+        </nav>
+
+        <div class="header-actions" id="headerActions">
+          <button class="btn-topup" id="openTopupBtn">＋ Bakiye Yükle</button>
+          <button class="btn-ghost" id="openLoginBtn">Giriş Yap</button>
+          <button class="btn-primary-outline" id="openRegisterBtn">Hesap Oluştur</button>
+          <button class="icon-btn" id="openRightDrawerBtn" title="Cüzdan &amp; Sohbet">💼</button>
+        </div>
+      </div>
     </header>
 
-    <!-- ========================================================= -->
-    <!-- 3. MAIN CONTENT                                           -->
-    <!-- ========================================================= -->
-    <main class="relative z-10 flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+    <!-- Main Container -->
+    <main class="container">
+      <!-- Yakında Roblox Robux Online Banner -->
+      <section class="soon-banner" id="online-durum">
+        <div>
+          <div class="soon-title-row">
+            <span class="live-dot"></span>
+            <span class="soon-title">YAKINDA: ROBLOX ROBUX ONLINE</span>
+            <span class="pill-active">ŞU AN SADECE ROBUX STOĞU AKTİF</span>
+          </div>
+          <p class="soon-desc">
+            Pazar yerinde şu anda yalnızca <strong>100 - 700 Robux</strong> stok paketleri satışta. Diğer ilan kategorileri kapalıdır. Yetkili satıcı: <strong>ZYRE ADMIN</strong>.
+          </p>
+        </div>
+        <div class="soon-badges">
+          <span class="status-pill">Başlangıç Bakiyesi: 0,00 ₺</span>
+          <span class="status-pill">Satıcı: ZYRE ADMIN</span>
+        </div>
+      </section>
 
-        <!-- Hero Section -->
-        <section class="relative overflow-hidden rounded-3xl bg-zyre-surface/90 border border-zyre-border p-6 sm:p-8 lg:p-10">
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(245,185,66,0.14),transparent_45%),radial-gradient(circle_at_15%_90%,rgba(16,185,129,0.09),transparent_45%)] pointer-events-none"></div>
+      <!-- Hero & Inactive Categories -->
+      <section class="hero-grid">
+        <div class="hero-card">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <span class="hero-kicker">✦ YAKINDA: ROBLOX ROBUX ONLINE</span>
+            <h1 class="hero-h1">
+              ZYRE STORE <span>Robux Stok</span> Merkezi
+            </h1>
+            <p class="hero-sub">
+              100 Robux ile 700 Robux arasındaki indirimli stok paketlerini hemen incele, bakiye yükle ve satın alma sonrası açılan özel sohbet ekranından <strong>ZYRE ADMIN</strong> ile doğrudan iletişime geç.
+            </p>
+          </div>
+          <div class="hero-cta-row">
+            <a href="#robux-stok" class="btn-topup">Robux Stoklarını Gör</a>
+            <button class="btn-ghost" id="heroTopupBtn">Bakiye Yükle (Apple / Google Play)</button>
+          </div>
+        </div>
 
-            <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
-                <div class="space-y-4 max-w-2xl text-center lg:text-left">
-                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2">
-                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-[11px] font-extrabold tracking-wider uppercase text-emerald-300">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                            YAKINDA: ROBLOX ROBUX ONLINE
-                        </span>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-zyre-gold/40 text-zyre-gold text-[11px] font-extrabold">
-                            <i data-lucide="coins" class="w-3.5 h-3.5"></i> SADECE 100 - 700 ROBUX STOĞU AKTİF
-                        </span>
-                    </div>
-
-                    <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-white leading-[1.15]">
-                        Yakında <span class="text-zyre-gold">Roblox Robux Online</span> • Aktif İndirimli Stok.
-                    </h1>
-
-                    <p class="text-zinc-400 text-xs sm:text-sm max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                        Şu an yalnızca <strong>100 - 700 Robux</strong> stok paketleri satışta; diğer tüm ilanlar kapalı / stok dışıdır. Yeni hesaplar <strong>0,00 ₺</strong> bakiye ile açılır (hoş geldin bonusu yoktur). <strong>Bakiye Yükle</strong> ekranına girdiğinizde <strong>✓ Siteye yönlendiriliyorsunuz...</strong> uyarısı ile 2 saniye içinde ödeme sayfasına yönlendirilirsiniz.
-                    </p>
-
-                    <div id="heroActionButtons" class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
-                        <!-- Dynamically rendered via JS -->
-                    </div>
-                </div>
-
-                <!-- Right Brand Card with Full Custom ZYRE STORE Compass Star + Sparkles SVG Logo -->
-                <div class="shrink-0 flex flex-col items-center gap-3 bg-[#050507]/95 border border-zyre-border rounded-2xl p-5 sm:p-6 w-full sm:w-auto lg:w-80">
-                    <div class="flex flex-col items-center text-center gap-2">
-                        <svg viewBox="0 0 220 230" class="w-28 h-28 text-white" fill="none" aria-label="ZYRE STORE Logo">
-                            <g fill="currentColor">
-                                <path d="M110 8 L112.8 17.5 L122.3 20.3 L112.8 23.1 L110 32.6 L107.2 23.1 L97.7 20.3 L107.2 17.5 Z"/>
-                                <path d="M110 144 L112.5 152 L120.5 154.5 L112.5 157 L110 165 L107.5 157 L99.5 154.5 L107.5 152 Z"/>
-                                <path d="M26 80 L28.8 89.5 L38.3 92.3 L28.8 95.1 L26 104.6 L23.2 95.1 L13.7 92.3 L23.2 89.5 Z"/>
-                                <path d="M194 80 L196.8 89.5 L206.3 92.3 L196.8 95.1 L194 104.6 L191.2 95.1 L181.7 92.3 L191.2 89.5 Z"/>
-                                <path d="M166 28 L168.2 35.5 L175.7 37.7 L168.2 39.9 L166 47.4 L163.8 39.9 L156.3 37.7 L163.8 35.5 Z"/>
-                                <path d="M54 134 L56.2 141.5 L63.7 143.7 L56.2 145.9 L54 153.4 L51.8 145.9 L44.3 143.7 L51.8 141.5 Z"/>
-                                <path d="M166 134 L168.2 141.5 L175.7 143.7 L168.2 145.9 L166 153.4 L163.8 145.9 L156.3 143.7 L163.8 141.5 Z"/>
-                                <path d="M54 28 L56.2 35.5 L63.7 37.7 L56.2 39.9 L54 47.4 L51.8 39.9 L44.3 37.7 L51.8 35.5 Z"/>
-                                <circle cx="140" cy="20" r="2.2"/>
-                                <circle cx="80" cy="156" r="2.2"/>
-                                <circle cx="188" cy="60" r="2.2"/>
-                                <circle cx="32" cy="118" r="2.2"/>
-                            </g>
-                            <g transform="translate(10, -8)">
-                                <polygon points="100,100 134,66 107.5,100" fill="currentColor"/>
-                                <polygon points="100,100 134,134 100,107.5" fill="currentColor"/>
-                                <polygon points="100,100 66,134 92.5,100" fill="currentColor"/>
-                                <polygon points="100,100 66,66 100,92.5" fill="currentColor"/>
-                                <polygon points="100,36 109.5,90.5 100,100" fill="currentColor"/>
-                                <polygon points="100,36 90.5,90.5 100,100" fill="#050507" stroke="currentColor" stroke-width="2.5"/>
-                                <polygon points="100,164 90.5,109.5 100,100" fill="currentColor"/>
-                                <polygon points="100,164 109.5,109.5 100,100" fill="#050507" stroke="currentColor" stroke-width="2.5"/>
-                                <polygon points="164,100 109.5,109.5 100,100" fill="currentColor"/>
-                                <polygon points="164,100 109.5,90.5 100,100" fill="#050507" stroke="currentColor" stroke-width="2.5"/>
-                                <polygon points="36,100 90.5,90.5 100,100" fill="currentColor"/>
-                                <polygon points="36,100 90.5,109.5 100,100" fill="#050507" stroke="currentColor" stroke-width="2.5"/>
-                            </g>
-                            <text x="110" y="196" text-anchor="middle" fill="#f5b942" font-family="Cinzel, serif" font-size="25" font-weight="700" letter-spacing="5">ZYRE</text>
-                            <text x="110" y="218" text-anchor="middle" fill="#a1a1aa" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="5">STORE</text>
-                        </svg>
-                        <div class="text-[11px] font-extrabold text-emerald-300">YAKINDA: ROBLOX ROBUX ONLINE</div>
-                        <div class="text-[11px] text-zinc-400">Satıcı: <strong class="text-zyre-gold">ZYRE ADMIN</strong></div>
-                    </div>
-                </div>
+        <div class="showcase-panel">
+          <div class="panel-head">
+            <div class="panel-title">⏸ Şu An Pasif / Kapalı Alanlar</div>
+            <span class="pill-soon">SADECE ROBUX AKTİF</span>
+          </div>
+          <div class="inactive-list">
+            <div class="inactive-row">
+              <div>
+                <strong>Oyun Hesapları Vitrini</strong>
+                <span class="sub">Şu an satışta değil — sadece Robux stoğu açık</span>
+              </div>
+              <span class="pill-soon">KAPALI</span>
             </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- 4. ACTIVE ROBUX STOCK CATALOG (100 - 700 ROBUX)           -->
-        <!-- ========================================================= -->
-        <section id="catalogSection" class="space-y-5 scroll-mt-24">
-            <!-- Category Status Pills -->
-            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryPillsContainer">
-                <!-- Dynamically rendered via JS -->
+            <div class="inactive-row">
+              <div>
+                <strong>Diğer İlanlar &amp; Eşyalar</strong>
+                <span class="sub">Yalnızca 100 - 700 Robux paketleri aktif</span>
+              </div>
+              <span class="pill-soon">KAPALI</span>
             </div>
-
-            <!-- Search, Filter & Sort Bar -->
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-zyre-surface/90 border border-zyre-border rounded-2xl p-3.5">
-                <div class="flex flex-wrap items-center gap-2.5 flex-1">
-                    <div class="relative flex-1 min-w-[200px] max-w-sm">
-                        <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <input id="desktopSearchInput" type="text" oninput="handleSearch(this.value)" placeholder="100 - 700 Robux stok ara..." class="w-full bg-[#050507] border border-zyre-border focus:border-zyre-gold rounded-xl py-2 pl-10 pr-4 text-xs text-white placeholder-zinc-500 focus:outline-none">
-                    </div>
-
-                    <button type="button" id="instantFilterBtn" onclick="toggleInstantFilter()" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 bg-[#050507] border-zyre-border text-zinc-300 hover:border-zinc-600">
-                        <i data-lucide="zap" class="w-3.5 h-3.5 text-zyre-gold"></i> Hızlı Teslimat
-                    </button>
-
-                    <span class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-zinc-900/90 border border-zinc-800 text-zinc-400">
-                        Diğer ilanlar şu an kapalı / stok dışı
-                    </span>
-                </div>
-
-                <div class="flex items-center gap-2">
-                    <label for="sortSelect" class="text-xs text-zinc-400 font-medium hidden sm:inline">Sırala:</label>
-                    <select id="sortSelect" onchange="handleSortChange(this.value)" class="bg-[#050507] border border-zyre-border rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-zyre-gold">
-                        <option value="robux-asc">100 → 700 Robux</option>
-                        <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
-                        <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
-                    </select>
-                </div>
+            <div class="inactive-row">
+              <div>
+                <strong>Hoş Geldin Bonusu</strong>
+                <span class="sub">Ücretsiz TL verilmez — hesaplar 0,00 ₺ başlar</span>
+              </div>
+              <span class="pill-soon">YOK</span>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <!-- Section Heading & Admin Add Button Slot -->
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2 flex-wrap">
-                    <h2 id="sectionHeading" class="text-base sm:text-xl font-extrabold text-white tracking-tight">Aktif Robux Stokları (100 - 700 Robux)</h2>
-                    <span id="productCountBadge" class="px-2.5 py-0.5 rounded-full bg-zyre-elevated border border-zyre-border text-[11px] font-bold text-zyre-gold">6</span>
-                </div>
-                <div id="catalogAdminActionSlot" class="flex items-center gap-2"></div>
-            </div>
+      <!-- Active Robux Stock Section -->
+      <section id="robux-stok">
+        <div class="section-head">
+          <h2 class="section-title">
+            <span>Aktif Roblox Robux Stoğu (100 - 700)</span>
+            <span class="badge-stock">STOKTA</span>
+          </h2>
+          <span style="font-size:12.5px;color:var(--muted);">Yetkili Satıcı: <strong style="color:var(--gold-2);">ZYRE ADMIN</strong></span>
+        </div>
 
-            <!-- Active Robux Stock Cards Grid -->
-            <div id="listingsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-                <!-- Dynamically rendered via JS -->
-            </div>
-        </section>
+        <div class="filter-strip">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="stockSearchInput" placeholder="Robux miktarı ara (örn. 100, 200, 300, 400, 700)..." />
+          </div>
+          <button class="filter-chip active" data-filter="all">Tümü (100-700)</button>
+          <button class="filter-chip" data-filter="100">100 Robux</button>
+          <button class="filter-chip" data-filter="200">200 Robux</button>
+          <button class="filter-chip" data-filter="300">300 Robux</button>
+          <button class="filter-chip" data-filter="400">400 Robux</button>
+          <button class="filter-chip" data-filter="high">500 - 700 Robux</button>
+        </div>
+
+        <div class="stock-grid" id="robuxStockGrid"></div>
+      </section>
+
+      <!-- Orders, Chat & Admin Listing Panel -->
+      <section class="split-grid" id="siparisler-bolumu">
+        <div class="box-card">
+          <div class="panel-head">
+            <h3 class="panel-title">💬 Siparişlerim &amp; ZYRE ADMIN Sohbeti</h3>
+            <span class="badge-seller">CANLI SOHBET</span>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);">
+            Bir Robux paketi satın aldığında siparişin burada listelenir; sohbeti açarak müşteri ve <strong>ZYRE ADMIN</strong> görünümü arasında geçiş yapabilirsin.
+          </p>
+          <div id="ordersListContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+
+        <div class="box-card" id="adminPanelCard">
+          <div class="panel-head">
+            <h3 class="panel-title">🛡️ ZYRE ADMIN İlan Yönetimi</h3>
+            <span class="badge-seller">SADECE ADMIN</span>
+          </div>
+          <div id="adminPanelBody"></div>
+        </div>
+      </section>
     </main>
+  </div>
 
-    <!-- ========================================================= -->
-    <!-- FOOTER                                                    -->
-    <!-- ========================================================= -->
-    <footer class="relative z-10 bg-zyre-surface/95 border-t border-zyre-border mt-12">
-        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-2.5">
-                <span class="font-serif text-base font-bold tracking-[0.2em] text-white">ZYRE STORE</span>
-                <span class="text-xs text-emerald-300 font-semibold">• Yakında: Roblox Robux Online</span>
-            </div>
-            <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-zinc-400">
-                <button type="button" onclick="openTopupModal()" class="text-zyre-gold hover:underline font-bold transition">Bakiye Yükle</button>
-                <button type="button" onclick="openRightDrawer()" class="hover:text-white transition">Siparişlerim & Sohbet</button>
-                <button type="button" onclick="quickLoginAdmin()" class="hover:text-zyre-gold transition">Admin Girişi</button>
-            </div>
-            <p class="text-[11px] text-zinc-500">© 2026 ZYRE STORE. Sadece Robux stoğu aktif; diğer ilanlar kapalıdır.</p>
-        </div>
-    </footer>
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
 
-    <!-- ========================================================= -->
-    <!-- 5. MOBILE BOTTOM NAVIGATION BAR                           -->
-    <!-- ========================================================= -->
-    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 glass-nav border-t border-zyre-border px-2 py-1.5">
-        <div class="grid grid-cols-4 gap-1 text-center">
-            <button type="button" onclick="filterByCategory('Roblox'); document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'});" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-zyre-gold">
-                <i data-lucide="coins" class="w-4 h-4"></i>
-                <span class="text-[10px] font-bold mt-0.5">Robux</span>
-            </button>
-            <button type="button" onclick="openTopupModal()" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-emerald-300 hover:text-white">
-                <i data-lucide="wallet" class="w-4 h-4"></i>
-                <span class="text-[10px] font-bold mt-0.5">Bakiye</span>
-            </button>
-            <button type="button" onclick="openRightDrawer()" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-300 hover:text-white">
-                <i data-lucide="message-square" class="w-4 h-4"></i>
-                <span class="text-[10px] font-semibold mt-0.5">Sohbet</span>
-            </button>
-            <button type="button" onclick="handleMobileAccountClick()" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-300 hover:text-white">
-                <i data-lucide="user" class="w-4 h-4"></i>
-                <span id="mobileAccountLabel" class="text-[10px] font-semibold mt-0.5">Giriş</span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- ========================================================= -->
-    <!-- 6. LEFT SLIDE-OUT DRAWER: CATEGORIES & ACCOUNT            -->
-    <!-- ========================================================= -->
-    <div id="leftDrawer" class="fixed inset-0 z-50 hidden">
-        <div onclick="closeLeftDrawer()" class="fixed inset-0 bg-black/75 backdrop-blur-xs"></div>
-        <aside id="leftDrawerPanel" class="drawer-panel-left relative z-10 w-80 max-w-[85vw] h-full bg-zyre-surface border-r border-zyre-border flex flex-col justify-between -translate-x-full">
-            <div class="p-4 border-b border-zyre-border flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <span class="font-serif text-sm font-bold tracking-[0.18em] text-white">ZYRE STORE</span>
-                    <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-bold">ROBUX ONLINE</span>
-                </div>
-                <button type="button" onclick="closeLeftDrawer()" aria-label="Menüyü Kapat" class="p-2 rounded-xl bg-zyre-elevated text-zinc-400 hover:text-white">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-
-            <div class="flex-1 overflow-y-auto p-4 space-y-5">
-                <button type="button" onclick="closeLeftDrawer(); openTopupModal();" class="w-full flex items-center justify-between p-3 rounded-2xl bg-gradient-to-r from-amber-500/20 to-zinc-950 border border-zyre-gold/40 text-zyre-gold font-extrabold text-xs text-left">
-                    <span class="flex items-center gap-2"><i data-lucide="wallet" class="w-4 h-4"></i> BAKİYE YÜKLE</span>
-                    <span class="px-2 py-0.5 rounded bg-zyre-gold text-zinc-950 text-[10px] font-black">✓ YÖNLENDİR</span>
-                </button>
-
-                <div class="space-y-1">
-                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-500 px-2 mb-2">Kategoriler</div>
-                    <div id="leftDrawerCategories" class="space-y-1"></div>
-                </div>
-            </div>
-
-            <div id="leftDrawerFooter" class="p-4 border-t border-zyre-border bg-[#050507]"></div>
-        </aside>
+  <!-- Left Drawer -->
+  <aside class="drawer drawer-left" id="leftDrawer">
+    <div class="drawer-head">
+      <strong>ZYRE STORE Menü</strong>
+      <button class="icon-btn" id="closeLeftDrawerBtn">✕</button>
     </div>
+    <a href="#online-durum" class="mega-link" onclick="closeAllDrawers()">
+      <span>Yakında: Roblox Robux Online</span>
+      <span class="pill-soon">YAKINDA</span>
+    </a>
+    <a href="#robux-stok" class="mega-link" onclick="closeAllDrawers()">
+      <span>100 - 700 Robux Stokları</span>
+      <span class="pill-active">AKTİF</span>
+    </a>
+    <button class="btn-topup" id="drawerTopupBtn">＋ Bakiye Yükle</button>
+    <button class="btn-ghost" id="drawerLoginBtn">Giriş Yap</button>
+    <button class="btn-primary-outline" id="drawerRegisterBtn">Hesap Oluştur</button>
+  </aside>
 
-    <!-- ========================================================= -->
-    <!-- 7. RIGHT DRAWER: WALLET, ORDERS & LIVE CHAT               -->
-    <!-- ========================================================= -->
-    <div id="rightDrawer" class="fixed inset-0 z-50 hidden justify-end">
-        <div onclick="closeRightDrawer()" class="fixed inset-0 bg-black/75 backdrop-blur-xs"></div>
-        <aside id="rightDrawerPanel" class="drawer-panel-right relative z-10 w-full max-w-md h-full bg-zyre-surface border-l border-zyre-border flex flex-col translate-x-full">
-            <div class="p-4 border-b border-zyre-border flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="wallet" class="w-4 h-4 text-zyre-gold"></i>
-                    <span class="text-sm font-extrabold text-white">Cüzdan, Siparişler & Sohbet</span>
-                </div>
-                <button type="button" onclick="closeRightDrawer()" aria-label="Paneli Kapat" class="p-2 rounded-xl bg-zyre-elevated text-zinc-400 hover:text-white">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-
-            <div id="rightDrawerBody" class="flex-1 overflow-y-auto p-4 space-y-5">
-                <!-- Dynamically rendered via JS -->
-            </div>
-        </aside>
+  <!-- Right Drawer -->
+  <aside class="drawer drawer-right" id="rightDrawer">
+    <div class="drawer-head">
+      <strong>Cüzdan &amp; Hızlı İşlemler</strong>
+      <button class="icon-btn" id="closeRightDrawerBtn">✕</button>
     </div>
+    <div id="rightDrawerContent" style="display:flex;flex-direction:column;gap:12px;"></div>
+  </aside>
 
-    <!-- ========================================================= -->
-    <!-- MODAL 1: GİRİŞ YAP & HESAP OLUŞTUR (0,00 ₺ START)         -->
-    <!-- ========================================================= -->
-    <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="bg-zyre-surface border border-zyre-borderHover rounded-3xl max-w-md w-full p-6 relative shadow-2xl">
-            <button type="button" onclick="closeAuthModal()" aria-label="Kapat" class="absolute top-4 right-4 p-2 rounded-xl bg-zyre-elevated text-zinc-400 hover:text-white">
-                <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
+  <!-- Auth Modal (Giriş Yap / Hesap Oluştur) -->
+  <div class="modal-wrap" id="authModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong id="authModalTitle">Hesap İşlemleri</strong>
+        <button class="icon-btn" id="closeAuthModalBtn">✕</button>
+      </div>
 
-            <div class="flex flex-col items-center text-center mb-5">
-                <div class="w-12 h-12 rounded-2xl bg-[#050507] border border-zyre-gold/40 flex items-center justify-center mb-2">
-                    <svg viewBox="0 0 200 200" class="w-9 h-9 text-zyre-gold" fill="none">
-                        <polygon points="100,20 112,88 180,100 112,112 100,180 88,112 20,100 88,88" fill="currentColor"/>
-                    </svg>
-                </div>
-                <span class="font-serif text-lg font-bold tracking-[0.2em] text-white">ZYRE STORE</span>
-                <p id="authPromptBanner" class="text-xs text-zinc-400 mt-1">Kullanıcı adı ve şifre ile giriş yapın veya yeni hesap oluşturun.</p>
-            </div>
+      <div class="tab-row">
+        <button class="tab-btn active" id="tabLoginBtn">Giriş Yap</button>
+        <button class="tab-btn" id="tabRegisterBtn">Hesap Oluştur</button>
+      </div>
 
-            <div class="grid grid-cols-2 gap-1 bg-[#050507] p-1 rounded-xl border border-zyre-border mb-4">
-                <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')" class="py-2 text-xs font-extrabold rounded-lg transition bg-zyre-gold text-zinc-950">
-                    Giriş Yap
-                </button>
-                <button type="button" id="tabRegisterBtn" onclick="switchAuthTab('register')" class="py-2 text-xs font-extrabold rounded-lg transition text-zinc-400 hover:text-white">
-                    Hesap Oluştur
-                </button>
-            </div>
+      <p style="font-size:12px;color:var(--muted);">
+        Hesaplar <strong>0,00 ₺</strong> bakiye ile açılır; hoş geldin bonusu veya ücretsiz TL verilmez.
+      </p>
 
-            <!-- Login Form -->
-            <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Kullanıcı Adı</label>
-                    <input type="text" id="loginUsername" required placeholder="Örn: musteri veya admin" class="w-full bg-[#050507] border border-zyre-border focus:border-zyre-gold rounded-xl py-2.5 px-3.5 text-sm text-white focus:outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Şifre</label>
-                    <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full bg-[#050507] border border-zyre-border focus:border-zyre-gold rounded-xl py-2.5 px-3.5 text-sm text-white focus:outline-none">
-                </div>
-                <button type="submit" class="w-full py-3 rounded-xl bg-zyre-gold hover:bg-zyre-goldHover text-zinc-950 font-extrabold text-sm transition">
-                    Giriş Yap
-                </button>
-
-                <div class="grid grid-cols-2 gap-2 pt-1">
-                    <button type="button" onclick="quickLoginCustomer()" class="py-2.5 px-2 rounded-xl bg-zyre-elevated hover:bg-zinc-800 border border-zyre-border text-zinc-200 font-bold text-[11px] transition flex items-center justify-center gap-1.5">
-                        <i data-lucide="user" class="w-3.5 h-3.5 text-sky-400"></i> Müşteri Demo
-                    </button>
-                    <button type="button" onclick="quickLoginAdmin()" class="py-2.5 px-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-zyre-gold/40 text-zyre-gold font-extrabold text-[11px] transition flex items-center justify-center gap-1.5">
-                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Admin Girişi
-                    </button>
-                </div>
-                <p class="text-[11px] text-center text-zinc-500">
-                    Admin: <span class="text-zinc-300 font-mono">admin</span> / <span class="text-zinc-300 font-mono">1234</span> • Müşteri: <span class="text-zinc-300 font-mono">musteri</span> / <span class="text-zinc-300 font-mono">1234</span>
-                </p>
-            </form>
-
-            <!-- Register Form (0,00 ₺ initial balance, no welcome bonus, instant completion) -->
-            <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-3 hidden">
-                <div>
-                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Kullanıcı Adı</label>
-                    <input type="text" id="regUsername" required minlength="3" placeholder="Örn: zyre_oyuncu" class="w-full bg-[#050507] border border-zyre-border focus:border-zyre-gold rounded-xl py-2.5 px-3.5 text-sm text-white focus:outline-none">
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <div>
-                        <label class="block text-xs font-semibold text-zinc-300 mb-1">Şifre</label>
-                        <input type="password" id="regPassword" required minlength="4" placeholder="En az 4 karakter" class="w-full bg-[#050507] border border-zyre-border focus:border-zyre-gold rounded-xl py-2.5 px-3.5 text-sm text-white focus:outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-zinc-300 mb-1">Şifre Tekrar</label>
-                        <input type="password" id="regPasswordConfirm" required minlength="4" placeholder="Şifreyi doğrula" class="w-full bg-[#050507] border border-zyre-border focus:border-zyre-gold rounded-xl py-2.5 px-3.5 text-sm text-white focus:outline-none">
-                    </div>
-                </div>
-                <div class="p-2.5 rounded-xl bg-[#050507] border border-zyre-border text-[11px] text-zinc-400">
-                    Başlangıç bakiyesi: <strong class="text-white">0,00 ₺</strong>. Hoş geldin bonusu verilmez.
-                </div>
-                <button type="submit" class="w-full py-3 rounded-xl bg-zyre-gold hover:bg-zyre-goldHover text-zinc-950 font-extrabold text-sm transition">
-                    Hesap Oluştur
-                </button>
-            </form>
+      <!-- Login Form -->
+      <form id="loginForm" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="field-group">
+          <label for="loginUsername">Kullanıcı Adı</label>
+          <input type="text" id="loginUsername" class="input-control" placeholder="Kullanıcı adın" required />
         </div>
+        <div class="field-group">
+          <label for="loginPassword">Şifre</label>
+          <input type="password" id="loginPassword" class="input-control" placeholder="Şifren" required />
+        </div>
+        <button type="submit" class="btn-topup" style="justify-content:center;">Giriş Yap</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-ghost" style="flex:1;justify-content:center;" id="quickCustomerBtn">Müşteri Demo (alici / 1234)</button>
+          <button type="button" class="btn-primary-outline" style="flex:1;justify-content:center;" id="quickAdminBtn">Admin Girişi (admin / 1234)</button>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" style="display:none;flex-direction:column;gap:12px;">
+        <div class="field-group">
+          <label for="regUsername">Kullanıcı Adı</label>
+          <input type="text" id="regUsername" class="input-control" placeholder="Yeni kullanıcı adı seç" required />
+        </div>
+        <div class="field-group">
+          <label for="regPassword">Şifre</label>
+          <input type="password" id="regPassword" class="input-control" placeholder="Şifre belirle" required />
+        </div>
+        <button type="submit" class="btn-topup" style="justify-content:center;">Hesap Oluştur (0,00 ₺)</button>
+      </form>
     </div>
+  </div>
 
-    <!-- ========================================================= -->
-    <!-- MODAL 2: BAKİYE YÜKLE (✓ SİTEYE YÖNLENDİRİLİYORSUNUZ... 2s + APPLE/GOOGLE PLAY CODE) -->
-    <!-- ========================================================= -->
-    <div id="topupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="bg-zyre-surface border border-zyre-borderHover rounded-3xl max-w-lg w-full p-6 relative shadow-2xl max-h-[90vh] overflow-y-auto space-y-5">
-            <button type="button" onclick="closeTopupModal()" aria-label="Kapat" class="absolute top-4 right-4 p-2 rounded-xl bg-zyre-elevated text-zinc-400 hover:text-white">
-                <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
+  <!-- Topup Modal (Bakiye Yükle) -->
+  <div class="modal-wrap" id="topupModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>Bakiye Yükle</strong>
+        <button class="icon-btn" id="closeTopupModalBtn">✕</button>
+      </div>
 
+      <!-- Immediate 2s Redirect Banner on Opening Bakiye Yükle -->
+      <div class="redirect-banner active" id="topupRedirectBanner">
+        <span class="tick-circle">✓</span>
+        <div>
+          <div id="redirectStatusText">✓ Siteye yönlendiriliyorsunuz... (2 sn)</div>
+          <a href="https://tinyurl.com/odemeyontemi" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;text-decoration:underline;color:#bbf7d0;">
+            https://tinyurl.com/odemeyontemi
+          </a>
+        </div>
+      </div>
+
+      <!-- Top Voucher Sections: Apple Code & Google Play Code -->
+      <div class="voucher-box">
+        <div class="voucher-title">
+          <span> Apple Code</span>
+          <span class="pill-active">EN ÜSTTE</span>
+        </div>
+        <div class="voucher-row">
+          <input type="text" id="appleCodeInput" class="input-control" placeholder="Apple Code kodunu girin..." />
+          <button type="button" class="btn-small" id="redeemAppleBtn">Onayla</button>
+        </div>
+      </div>
+
+      <div class="voucher-box">
+        <div class="voucher-title">
+          <span>▶ Google Play Code</span>
+          <span class="pill-active">EN ÜSTTE</span>
+        </div>
+        <div class="voucher-row">
+          <input type="text" id="gplayCodeInput" class="input-control" placeholder="Google Play Code kodunu girin..." />
+          <button type="button" class="btn-small" id="redeemGplayBtn">Onayla</button>
+        </div>
+      </div>
+
+      <div style="font-size:12px;color:var(--muted);">
+        Ödeme adresi: <strong style="color:var(--gold-2);">https://tinyurl.com/odemeyontemi</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Chat Modal -->
+  <div class="modal-wrap" id="chatModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <strong id="chatModalTitle">Sipariş Sohbeti</strong>
+          <div id="chatModalSub" style="font-size:11.5px;color:var(--muted);">Satıcı: ZYRE ADMIN</div>
+        </div>
+        <button class="icon-btn" id="closeChatModalBtn">✕</button>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface-2);padding:8px 10px;border-radius:10px;border:1px solid var(--border);">
+        <span style="font-size:12px;color:var(--muted);">Görünüm: <strong id="chatPerspectiveLabel" style="color:var(--gold-2);">Müşteri</strong></span>
+        <button type="button" class="btn-small" id="toggleChatPerspectiveBtn">Admin / Müşteri Gözüne Geç</button>
+      </div>
+
+      <div class="chat-box" id="chatMessagesBox"></div>
+
+      <form id="chatSendForm" style="display:flex;gap:8px;">
+        <input type="text" id="chatMessageInput" class="input-control" placeholder="Mesaj yaz..." required />
+        <button type="submit" class="btn-topup">Gönder</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Bar -->
+  <nav class="mobile-bottom-bar">
+    <a href="#robux-stok" class="mob-btn active">
+      <span>💎</span>
+      <span>Robux</span>
+    </a>
+    <button class="mob-btn" id="mobTopupBtn">
+      <span>＋</span>
+      <span>Bakiye</span>
+    </button>
+    <a href="#siparisler-bolumu" class="mob-btn">
+      <span>💬</span>
+      <span>Sohbet</span>
+    </a>
+    <button class="mob-btn" id="mobAccountBtn">
+      <span>👤</span>
+      <span>Hesap</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    // Animated Snowfall on #snowCanvas
+    (function initSnow() {
+      const canvas = document.getElementById('snowCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const flakes = Array.from({ length: 85 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.4 + 0.8,
+        speedY: Math.random() * 1.1 + 0.45,
+        driftX: (Math.random() - 0.5) * 0.55,
+        alpha: Math.random() * 0.65 + 0.25
+      }));
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, width, height);
+        for (const f of flakes) {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+          ctx.fill();
+
+          f.y += f.speedY;
+          f.x += f.driftX + Math.sin(f.y * 0.01) * 0.25;
+
+          if (f.y > height + 6) {
+            f.y = -6;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 6) f.x = -6;
+          if (f.x < -6) f.x = width + 6;
+        }
+        requestAnimationFrame(drawSnow);
+      }
+      drawSnow();
+    })();
+
+    // State & Storage with safe fallback
+    const memoryStore = { users: null, currentUser: null, orders: null, listings: null };
+
+    function readStore(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return memoryStore[key] ?? fallback;
+    }
+
+    function writeStore(key, value) {
+      memoryStore[key] = value;
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) {}
+    }
+
+    const DEFAULT_USERS = [
+      { username: 'admin', password: '1234', role: 'admin', balance: 0 },
+      { username: 'alici', password: '1234', role: 'customer', balance: 0 }
+    ];
+
+    const DEFAULT_ROBUX_STOCK = [
+      { id: 'rbx-100', robux: 100, oldPrice: 110, price: 88, note: '100 Roblox Robux stok paketi — Satıcı: ZYRE ADMIN' },
+      { id: 'rbx-200', robux: 200, oldPrice: 150, price: 134, note: '200 Roblox Robux stok paketi — Satıcı: ZYRE ADMIN' },
+      { id: 'rbx-300', robux: 300, oldPrice: 200, price: 183, note: '300 Roblox Robux stok paketi — Satıcı: ZYRE ADMIN' },
+      { id: 'rbx-400', robux: 400, oldPrice: 200, price: 190, note: '400 Roblox Robux stok paketi — Satıcı: ZYRE ADMIN' },
+      { id: 'rbx-500', robux: 500, oldPrice: 260, price: 235, note: '500 Roblox Robux stok paketi — Satıcı: ZYRE ADMIN' },
+      { id: 'rbx-700', robux: 700, oldPrice: 360, price: 319, note: '700 Roblox Robux stok paketi — Satıcı: ZYRE ADMIN' }
+    ];
+
+    let users = readStore('zyre_users_v1', DEFAULT_USERS);
+    let currentUser = readStore('zyre_current_user_v1', null);
+    let listings = readStore('zyre_robux_listings_v1', DEFAULT_ROBUX_STOCK);
+    let orders = readStore('zyre_orders_v1', []);
+
+    let activeFilter = 'all';
+    let searchQuery = '';
+    let activeChatOrderId = null;
+    let chatPerspective = 'customer';
+    let topupRedirectTimer = null;
+
+    function persistAll() {
+      writeStore('zyre_users_v1', users);
+      writeStore('zyre_current_user_v1', currentUser);
+      writeStore('zyre_robux_listings_v1', listings);
+      writeStore('zyre_orders_v1', orders);
+    }
+
+    function formatTL(val) {
+      return Number(val || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastBox');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    // Header & Auth UI
+    function renderHeaderAuth() {
+      const wrap = document.getElementById('headerActions');
+      const topupBtnHtml = `<button class="btn-topup" id="openTopupBtn">＋ Bakiye Yükle</button>`;
+      const rightDrawerBtnHtml = `<button class="icon-btn" id="openRightDrawerBtn" title="Cüzdan &amp; Sohbet">💼</button>`;
+
+      if (currentUser) {
+        wrap.innerHTML = `
+          ${topupBtnHtml}
+          <div class="user-chip">
+            <span>${escapeHtml(currentUser.username)}${currentUser.role === 'admin' ? ' (ADMIN)' : ''}</span>
+            <span class="bal-tag">${formatTL(currentUser.balance)}</span>
+          </div>
+          <button class="btn-ghost" id="logoutBtn">Çıkış</button>
+          ${rightDrawerBtnHtml}
+        `;
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+          currentUser = null;
+          persistAll();
+          renderAll();
+          showToast('Çıkış yapıldı.');
+        });
+      } else {
+        wrap.innerHTML = `
+          ${topupBtnHtml}
+          <button class="btn-ghost" id="openLoginBtn">Giriş Yap</button>
+          <button class="btn-primary-outline" id="openRegisterBtn">Hesap Oluştur</button>
+          ${rightDrawerBtnHtml}
+        `;
+        document.getElementById('openLoginBtn').addEventListener('click', () => openAuthModal('login'));
+        document.getElementById('openRegisterBtn').addEventListener('click', () => openAuthModal('register'));
+      }
+
+      document.getElementById('openTopupBtn').addEventListener('click', openTopupModal);
+      document.getElementById('openRightDrawerBtn').addEventListener('click', openRightDrawer);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // Robux Stock Cards
+    function renderRobuxStock() {
+      const grid = document.getElementById('robuxStockGrid');
+      const filtered = listings.filter((item) => {
+        const matchesSearch =
+          !searchQuery ||
+          String(item.robux).includes(searchQuery.trim()) ||
+          item.note.toLowerCase().includes(searchQuery.trim().toLowerCase());
+
+        if (!matchesSearch) return false;
+        if (activeFilter === 'all') return true;
+        if (activeFilter === 'high') return item.robux >= 500;
+        return Number(item.robux) === Number(activeFilter);
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="box-card" style="grid-column:1/-1;"><p style="color:var(--muted);">Aradığın kriterde Robux stok paketi bulunamadı.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item) => {
+        const diff = Math.max(0, item.oldPrice - item.price);
+        return `
+          <article class="stock-card">
             <div>
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-zyre-gold">ZYRE CÜZDAN</span>
-                <h3 class="text-lg font-extrabold text-white mt-0.5">Bakiye Yükle</h3>
-                <p class="text-xs text-zinc-400 mt-0.5">Mevcut Bakiye: <strong id="topupCurrentBalance" class="text-white">0,00 ₺</strong></p>
+              <div class="card-top">
+                <span class="badge-stock">● STOKTA</span>
+                <span class="badge-seller">ZYRE ADMIN</span>
+              </div>
+              <div class="robux-amount" style="margin-top:12px;">
+                <span>💎</span>
+                <span><span class="rbx-accent">${item.robux}</span> Robux</span>
+              </div>
+              <p class="card-note" style="margin-top:8px;">${escapeHtml(item.note)}</p>
             </div>
-
-            <!-- Checkmark + "✓ Siteye yönlendiriliyorsunuz..." 2-second redirect flow -->
-            <div id="topupRedirectBox" class="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-400/50 space-y-2.5">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-7 h-7 rounded-full bg-emerald-400 text-zinc-950 font-black text-sm flex items-center justify-center shrink-0">✓</span>
-                    <div class="text-sm font-extrabold text-emerald-300" id="topupRedirectMessage">
-                        ✓ Siteye yönlendiriliyorsunuz... (2 sn)
-                    </div>
-                </div>
-                <div class="flex items-center justify-between gap-2 text-[11px] pt-1">
-                    <span class="text-zinc-300 truncate">https://tinyurl.com/odemeyontemi</span>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="restartTopupRedirect()" class="px-2.5 py-1 rounded-lg bg-zyre-elevated hover:bg-zinc-800 border border-zyre-border text-zinc-200 font-bold">
-                            Tekrar Başlat
-                        </button>
-                        <a href="https://tinyurl.com/odemeyontemi" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-400 text-zinc-950 font-black">
-                            Hemen Aç
-                        </a>
-                    </div>
-                </div>
+            <div>
+              <div class="price-box">
+                <span class="old-price">${formatTL(item.oldPrice)}</span>
+                <span class="new-price">${formatTL(item.price)}</span>
+                <span class="save-tag">-${formatTL(diff)}</span>
+              </div>
+              <div class="card-actions" style="margin-top:12px;">
+                <button class="btn-buy" onclick="buyRobuxItem('${item.id}')">Satın Al &amp; Sohbet Aç</button>
+              </div>
             </div>
+          </article>
+        `;
+      }).join('');
+    }
 
-            <!-- Top Voucher Section: Apple Code & Google Play Code -->
-            <div class="p-4 rounded-2xl bg-[#050507] border border-zyre-gold/40 space-y-3">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-extrabold text-zyre-gold flex items-center gap-1.5">
-                        <i data-lucide="ticket" class="w-4 h-4"></i> Apple Code & Google Play Code
-                    </span>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-zyre-gold/15 text-zyre-gold">KOD İLE YÜKLE</span>
-                </div>
+    window.buyRobuxItem = function (itemId) {
+      if (!currentUser) {
+        openAuthModal('login');
+        showToast('Önce giriş yap veya hesap oluştur.');
+        return;
+      }
 
-                <div class="grid grid-cols-2 gap-2">
-                    <button type="button" id="codeTypeAppleBtn" onclick="selectCodeType('Apple Code')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold border transition flex items-center justify-center gap-1.5 bg-zyre-gold text-zinc-950 border-zyre-gold">
-                        <i data-lucide="smartphone" class="w-3.5 h-3.5"></i> Apple Code
-                    </button>
-                    <button type="button" id="codeTypeGoogleBtn" onclick="selectCodeType('Google Play Code')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold border transition flex items-center justify-center gap-1.5 bg-zyre-surface text-zinc-200 border-zyre-border hover:border-zyre-gold">
-                        <i data-lucide="play-circle" class="w-3.5 h-3.5 text-emerald-400"></i> Google Play Code
-                    </button>
-                </div>
+      const item = listings.find((x) => x.id === itemId);
+      if (!item) return;
 
-                <form onsubmit="handleVoucherCodeSubmit(event)" class="space-y-2.5">
-                    <input type="text" id="voucherCodeInput" required placeholder="Apple Code giriniz (Örn: APL-ZYRE-2026)" class="w-full bg-zyre-surface border border-zyre-border focus:border-zyre-gold rounded-xl py-2.5 px-3.5 text-xs font-mono text-white focus:outline-none">
-                    <div class="grid grid-cols-3 gap-2">
-                        <button type="button" onclick="setVoucherAmount(100)" class="py-1.5 rounded-lg bg-zyre-elevated hover:border-zyre-gold border border-zyre-border text-[11px] font-bold text-zinc-200">100 ₺ Tutar</button>
-                        <button type="button" onclick="setVoucherAmount(200)" class="py-1.5 rounded-lg bg-zyre-elevated hover:border-zyre-gold border border-zyre-border text-[11px] font-bold text-zinc-200">200 ₺ Tutar</button>
-                        <button type="button" onclick="setVoucherAmount(350)" class="py-1.5 rounded-lg bg-zyre-elevated hover:border-zyre-gold border border-zyre-border text-[11px] font-bold text-zinc-200">350 ₺ Tutar</button>
-                    </div>
-                    <input type="number" id="voucherAmountInput" required min="1" value="100" class="w-full bg-zyre-surface border border-zyre-border focus:border-zyre-gold rounded-xl py-2 px-3 text-xs font-extrabold text-white focus:outline-none">
-                    <button type="submit" id="voucherSubmitBtn" class="w-full py-2.5 rounded-xl bg-zyre-gold hover:bg-zyre-goldHover text-zinc-950 font-extrabold text-xs transition">
-                        Apple Code Kullan & Bakiye Yükle
-                    </button>
-                </form>
-            </div>
+      if (Number(currentUser.balance) < Number(item.price)) {
+        showToast('Bakiyen yetersiz. Üstteki Bakiye Yükle butonunu kullanabilirsin.');
+        openTopupModal();
+        return;
+      }
+
+      currentUser.balance = Number((Number(currentUser.balance) - Number(item.price)).toFixed(2));
+      const idx = users.findIndex((u) => u.username === currentUser.username);
+      if (idx !== -1) users[idx].balance = currentUser.balance;
+
+      const orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
+      const newOrder = {
+        id: orderId,
+        buyer: currentUser.username,
+        seller: 'ZYRE ADMIN',
+        title: `${item.robux} Roblox Robux`,
+        price: item.price,
+        createdAt: new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }),
+        messages: [
+          {
+            sender: 'ZYRE ADMIN',
+            role: 'admin',
+            text: `Merhaba ${currentUser.username}, ${item.robux} Robux siparişin alındı. Teslimat detayları için buradan yazabilirsin.`,
+            time: new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })
+          }
+        ]
+      };
+
+      orders.unshift(newOrder);
+      persistAll();
+      renderAll();
+      showToast(`${item.robux} Robux satın alındı! Sohbet açıldı.`);
+      openChatModal(orderId);
+    };
+
+    // Orders & Chat
+    function renderOrders() {
+      const container = document.getElementById('ordersListContainer');
+      const visibleOrders = currentUser && currentUser.role === 'admin'
+        ? orders
+        : orders.filter((o) => currentUser && o.buyer === currentUser.username);
+
+      if (!currentUser) {
+        container.innerHTML = `<div class="order-item"><div><strong>Giriş Yapılmadı</strong><span>Siparişlerini ve ZYRE ADMIN sohbetini görmek için giriş yap.</span></div></div>`;
+        return;
+      }
+
+      if (!visibleOrders.length) {
+        container.innerHTML = `<div class="order-item"><div><strong>Henüz Sipariş Yok</strong><span>100 - 700 Robux stoklarından bir paket aldığında ZYRE ADMIN ile sohbet burada açılır.</span></div></div>`;
+        return;
+      }
+
+      container.innerHTML = visibleOrders.map((o) => `
+        <div class="order-item">
+          <div>
+            <strong>${escapeHtml(o.title)} — ${formatTL(o.price)}</strong>
+            <span>#${escapeHtml(o.id)} • Alıcı: ${escapeHtml(o.buyer)} • Satıcı: ZYRE ADMIN</span>
+          </div>
+          <button class="btn-small" onclick="openChatModal('${o.id}')">Sohbeti Aç</button>
         </div>
-    </div>
+      `).join('');
+    }
 
-    <!-- ========================================================= -->
-    <!-- MODAL 3: ROBUX PACKAGE DETAIL & PURCHASE MODAL            -->
-    <!-- ========================================================= -->
-    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div id="productModalContent" class="bg-zyre-surface border border-zyre-borderHover rounded-3xl max-w-xl w-full overflow-hidden relative shadow-2xl">
-            <!-- Dynamically rendered via JS -->
+    window.openChatModal = function (orderId) {
+      const order = orders.find((o) => o.id === orderId);
+      if (!order) return;
+      activeChatOrderId = orderId;
+      chatPerspective = currentUser && currentUser.role === 'admin' ? 'admin' : 'customer';
+      renderChatModal();
+      document.getElementById('chatModal').classList.add('open');
+    };
+
+    function renderChatModal() {
+      const order = orders.find((o) => o.id === activeChatOrderId);
+      if (!order) return;
+      document.getElementById('chatModalTitle').textContent = `${order.title} (#${order.id})`;
+      document.getElementById('chatModalSub').textContent = `Müşteri: ${order.buyer} • Satıcı: ZYRE ADMIN`;
+      document.getElementById('chatPerspectiveLabel').textContent = chatPerspective === 'admin' ? 'ZYRE ADMIN' : `Müşteri (${order.buyer})`;
+
+      const box = document.getElementById('chatMessagesBox');
+      box.innerHTML = order.messages.map((m) => `
+        <div class="msg-bubble ${m.role === 'admin' ? 'msg-admin' : 'msg-customer'}">
+          <div class="msg-meta">${escapeHtml(m.sender)} • ${escapeHtml(m.time)}</div>
+          <div>${escapeHtml(m.text)}</div>
         </div>
-    </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
 
-    <!-- ========================================================= -->
-    <!-- MODAL 4: ZYRE ADMIN ONLY LISTING CREATOR                   -->
-    <!-- ========================================================= -->
-    <div id="sellModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="bg-zyre-surface border border-zyre-borderHover rounded-3xl max-w-lg w-full p-6 relative shadow-2xl max-h-[90vh] overflow-y-auto">
-            <button type="button" onclick="closeSellModal()" aria-label="Kapat" class="absolute top-4 right-4 p-2 rounded-xl bg-zyre-elevated text-zinc-400 hover:text-white">
-                <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
+    document.getElementById('toggleChatPerspectiveBtn').addEventListener('click', () => {
+      chatPerspective = chatPerspective === 'customer' ? 'admin' : 'customer';
+      renderChatModal();
+    });
 
-            <div class="mb-4">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-zyre-gold">ZYRE ADMIN SATIŞ PANELİ</span>
-                <h3 class="text-lg font-extrabold text-white mt-0.5">Yeni Robux Stoğu Ekle</h3>
+    document.getElementById('chatSendForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('chatMessageInput');
+      const text = input.value.trim();
+      if (!text || !activeChatOrderId) return;
+
+      const order = orders.find((o) => o.id === activeChatOrderId);
+      if (!order) return;
+
+      const senderName = chatPerspective === 'admin' ? 'ZYRE ADMIN' : (currentUser ? currentUser.username : order.buyer);
+      order.messages.push({
+        sender: senderName,
+        role: chatPerspective,
+        text,
+        time: new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })
+      });
+
+      input.value = '';
+      persistAll();
+      renderChatModal();
+    });
+
+    // Admin Panel (Only ZYRE ADMIN can add listings)
+    function renderAdminPanel() {
+      const body = document.getElementById('adminPanelBody');
+      if (!currentUser || currentUser.role !== 'admin') {
+        body.innerHTML = `
+          <p style="font-size:12.5px;color:var(--muted);line-height:1.55;">
+            İlan ekleme ve yönetme yetkisi yalnızca <strong>ZYRE ADMIN</strong> hesabına aittir. Normal kullanıcılar ilan veremez.
+          </p>
+        `;
+        return;
+      }
+
+      body.innerHTML = `
+        <form id="adminAddRobuxForm" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="field-group">
+            <label for="newRobuxAmount">Robux Miktarı (100 - 700)</label>
+            <input type="number" id="newRobuxAmount" class="input-control" min="100" max="700" placeholder="Örn. 150" required />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div class="field-group">
+              <label for="newOldPrice">Eski Fiyat (Üstü Çizili TL)</label>
+              <input type="number" id="newOldPrice" class="input-control" min="1" step="0.01" placeholder="Örn. 150" required />
             </div>
-
-            <form id="sellForm" onsubmit="handleCreateListing(event)" class="space-y-3.5">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-zinc-300 mb-1">Robux Miktarı</label>
-                        <input type="number" id="sellRobuxAmount" required min="100" max="700" placeholder="Örn: 300" class="w-full bg-[#050507] border border-zyre-border rounded-xl py-2.5 px-3 text-xs font-bold text-white">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-zinc-300 mb-1">İndirimli Fiyat (₺)</label>
-                        <input type="number" id="sellPrice" required min="1" placeholder="Örn: 183" class="w-full bg-[#050507] border border-zyre-border rounded-xl py-2.5 px-3 text-xs font-bold text-white">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Eski Fiyat (₺ - Üstü Çizili)</label>
-                    <input type="number" id="sellOldPrice" min="1" placeholder="Örn: 200" class="w-full bg-[#050507] border border-zyre-border rounded-xl py-2.5 px-3 text-xs font-bold text-white">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-zinc-300 mb-1">İlan Başlığı</label>
-                    <input type="text" id="sellTitle" required placeholder="Örn: 300 Robux Stok • Yakında Roblox Robux Online" class="w-full bg-[#050507] border border-zyre-border rounded-xl py-2.5 px-3 text-xs text-white">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Açıklama</label>
-                    <textarea id="sellDesc" rows="2" required placeholder="Stok ve teslimat detaylarını girin..." class="w-full bg-[#050507] border border-zyre-border rounded-xl py-2 px-3 text-xs text-white"></textarea>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Teslimat Kodu / Bilgisi</label>
-                    <input type="text" id="sellDelivery" required placeholder="Örn: ROBUX-300-TESLIM: RBX300-ZYRE" class="w-full bg-[#050507] border border-zyre-border rounded-xl py-2.5 px-3 text-xs font-mono text-emerald-300">
-                </div>
-
-                <button type="submit" class="w-full py-3 rounded-xl bg-zyre-gold hover:bg-zyre-goldHover text-zinc-950 font-extrabold text-sm transition">
-                    Robux Stoğunu Yayınla
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- MODAL 5: POST-PURCHASE ORDER CHAT (CUSTOMER & ADMIN VIEW)  -->
-    <!-- ========================================================= -->
-    <div id="orderChatModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="bg-zyre-surface border border-zyre-borderHover rounded-3xl max-w-lg w-full overflow-hidden relative shadow-2xl flex flex-col max-h-[88vh]">
-            <div class="p-4 bg-[#050507] border-b border-zyre-border flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        <h3 id="chatOrderTitle" class="text-sm font-extrabold text-white truncate">Sipariş Sohbeti</h3>
-                    </div>
-                    <p id="chatOrderMeta" class="text-[11px] text-zinc-400 truncate mt-0.5">ZYRE ADMIN Canlı Sipariş Odası</p>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" id="chatPerspectiveBtn" onclick="toggleChatPerspective()" class="px-2.5 py-1.5 rounded-xl bg-zyre-elevated hover:bg-zinc-800 border border-zyre-gold/40 text-[11px] font-extrabold text-zyre-gold transition">
-                        Admin Gözüne Geç
-                    </button>
-                    <button type="button" onclick="closeOrderChat()" aria-label="Sohbeti Kapat" class="p-2 rounded-xl bg-zyre-elevated text-zinc-400 hover:text-white">
-                        <i data-lucide="x" class="w-4 h-4"></i>
-                    </button>
-                </div>
+            <div class="field-group">
+              <label for="newSalePrice">İndirimli Fiyat (TL)</label>
+              <input type="number" id="newSalePrice" class="input-control" min="1" step="0.01" placeholder="Örn. 134" required />
             </div>
+          </div>
+          <button type="submit" class="btn-topup" style="justify-content:center;">ZYRE ADMIN Olarak Robux Stoğu Ekle</button>
+        </form>
+      `;
 
-            <div id="chatMessagesList" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#050507]/60">
-                <!-- Messages rendered via JS -->
-            </div>
+      document.getElementById('adminAddRobuxForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const rbx = Number(document.getElementById('newRobuxAmount').value);
+        const oldP = Number(document.getElementById('newOldPrice').value);
+        const saleP = Number(document.getElementById('newSalePrice').value);
 
-            <form id="orderChatForm" onsubmit="handleSendChatMessage(event)" class="p-3 bg-[#050507] border-t border-zyre-border flex items-center gap-2">
-                <input type="text" id="orderChatInput" required placeholder="Mesajınızı yazın..." class="flex-1 bg-zyre-surface border border-zyre-border focus:border-zyre-gold rounded-xl py-2.5 px-3.5 text-xs text-white focus:outline-none">
-                <button type="submit" class="px-4 py-2.5 rounded-xl bg-zyre-gold hover:bg-zyre-goldHover text-zinc-950 font-extrabold text-xs transition flex items-center gap-1.5">
-                    <span>Gönder</span>
-                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Toast Notifications -->
-    <div id="toastContainer" class="fixed bottom-24 lg:bottom-6 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
-
-    <script>
-        const ADMIN_USERNAME = 'admin';
-        const ADMIN_DISPLAY_NAME = 'ZYRE ADMIN';
-        const PAYMENT_REDIRECT_URL = 'https://tinyurl.com/odemeyontemi';
-
-        // In-memory fallback store if localStorage is restricted in sandboxed frames
-        const memoryStorage = {
-            users: null,
-            activeUser: null,
-            products: null,
-            orders: null
-        };
-
-        function readStore(key, fallbackArr) {
-            try {
-                const raw = window.localStorage.getItem(key);
-                if (raw !== null) return JSON.parse(raw);
-            } catch (err) {
-                // Ignore restricted storage errors and fall back to memory
-            }
-            if (key === 'zyre_users_v3' && memoryStorage.users) return memoryStorage.users;
-            if (key === 'zyre_products_v3' && memoryStorage.products) return memoryStorage.products;
-            if (key === 'zyre_orders_v3' && memoryStorage.orders) return memoryStorage.orders;
-            return fallbackArr;
+        if (rbx < 100 || rbx > 700) {
+          showToast('Robux miktarı 100 ile 700 arasında olmalı.');
+          return;
         }
 
-        function writeStore(key, value) {
-            if (key === 'zyre_users_v3') memoryStorage.users = value;
-            if (key === 'zyre_products_v3') memoryStorage.products = value;
-            if (key === 'zyre_orders_v3') memoryStorage.orders = value;
-            try {
-                window.localStorage.setItem(key, JSON.stringify(value));
-            } catch (err) {
-                // Ignore restricted storage errors; memory copy remains active
-            }
+        listings.push({
+          id: 'rbx-' + rbx + '-' + Date.now(),
+          robux: rbx,
+          oldPrice: oldP,
+          price: saleP,
+          note: `${rbx} Roblox Robux stok paketi — Satıcı: ZYRE ADMIN`
+        });
+        listings.sort((a, b) => a.robux - b.robux);
+        persistAll();
+        renderRobuxStock();
+        showToast(`${rbx} Robux stok ilanı eklendi.`);
+        e.target.reset();
+      });
+    }
+
+    // Right Drawer Content
+    function renderRightDrawer() {
+      const box = document.getElementById('rightDrawerContent');
+      if (!currentUser) {
+        box.innerHTML = `
+          <div class="voucher-box">
+            <strong>Oturum Açık Değil</strong>
+            <span style="font-size:12px;color:var(--muted);">Bakiye: 0,00 ₺ (Hoş geldin bonusu yok)</span>
+          </div>
+          <button class="btn-topup" style="justify-content:center;" onclick="closeAllDrawers();openTopupModal();">＋ Bakiye Yükle</button>
+          <button class="btn-ghost" style="justify-content:center;" onclick="closeAllDrawers();openAuthModal('login');">Giriş Yap</button>
+          <button class="btn-primary-outline" style="justify-content:center;" onclick="closeAllDrawers();openAuthModal('register');">Hesap Oluştur</button>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="voucher-box">
+            <strong>${escapeHtml(currentUser.username)}</strong>
+            <span style="font-size:13px;color:var(--gold-2);font-weight:800;">Bakiye: ${formatTL(currentUser.balance)}</span>
+          </div>
+          <button class="btn-topup" style="justify-content:center;" onclick="closeAllDrawers();openTopupModal();">＋ Bakiye Yükle</button>
+          <a href="#siparisler-bolumu" class="btn-ghost" style="justify-content:center;" onclick="closeAllDrawers()">Sipariş &amp; Sohbetlere Git</a>
+        `;
+      }
+    }
+
+    // Modals & Drawers Controllers
+    function openAuthModal(mode) {
+      document.getElementById('authModal').classList.add('open');
+      switchAuthTab(mode);
+    }
+
+    function switchAuthTab(mode) {
+      const loginForm = document.getElementById('loginForm');
+      const regForm = document.getElementById('registerForm');
+      const tabL = document.getElementById('tabLoginBtn');
+      const tabR = document.getElementById('tabRegisterBtn');
+
+      if (mode === 'register') {
+        loginForm.style.display = 'none';
+        regForm.style.display = 'flex';
+        tabR.classList.add('active');
+        tabL.classList.remove('active');
+        document.getElementById('authModalTitle').textContent = 'Hesap Oluştur';
+      } else {
+        loginForm.style.display = 'flex';
+        regForm.style.display = 'none';
+        tabL.classList.add('active');
+        tabR.classList.remove('active');
+        document.getElementById('authModalTitle').textContent = 'Giriş Yap';
+      }
+    }
+
+    document.getElementById('tabLoginBtn').addEventListener('click', () => switchAuthTab('login'));
+    document.getElementById('tabRegisterBtn').addEventListener('click', () => switchAuthTab('register'));
+    document.getElementById('closeAuthModalBtn').addEventListener('click', () => document.getElementById('authModal').classList.remove('open'));
+
+    function activateSession(userObj) {
+      currentUser = {
+        username: userObj.username,
+        role: userObj.role || 'customer',
+        balance: Number(userObj.balance || 0)
+      };
+      persistAll();
+      renderAll();
+      document.getElementById('authModal').classList.remove('open');
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const uName = document.getElementById('loginUsername').value.trim();
+      const pass = document.getElementById('loginPassword').value;
+
+      const found = users.find((u) => u.username.toLowerCase() === uName.toLowerCase() && u.password === pass);
+      if (!found) {
+        showToast('Kullanıcı adı veya şifre hatalı.');
+        return;
+      }
+
+      activateSession(found);
+      showToast(`Hoş geldin ${found.username}!`);
+      e.target.reset();
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const uName = document.getElementById('regUsername').value.trim();
+      const pass = document.getElementById('regPassword').value;
+
+      if (!uName || !pass) return;
+      if (users.some((u) => u.username.toLowerCase() === uName.toLowerCase())) {
+        showToast('Bu kullanıcı adı zaten kayıtlı.');
+        return;
+      }
+
+      const newUser = {
+        username: uName,
+        password: pass,
+        role: uName.toLowerCase() === 'admin' ? 'admin' : 'customer',
+        balance: 0
+      };
+      users.push(newUser);
+      activateSession(newUser);
+      showToast('Hesap oluşturuldu, giriş yapıldı! (Bakiye: 0,00 ₺)');
+      e.target.reset();
+    });
+
+    document.getElementById('quickCustomerBtn').addEventListener('click', () => {
+      const customer = users.find((u) => u.username === 'alici') || users[1];
+      activateSession(customer);
+      showToast('Müşteri hesabıyla giriş yapıldı.');
+    });
+
+    document.getElementById('quickAdminBtn').addEventListener('click', () => {
+      const adminUser = users.find((u) => u.username === 'admin') || users[0];
+      activateSession(adminUser);
+      showToast('ZYRE ADMIN hesabıyla giriş yapıldı.');
+    });
+
+    // Topup Modal & Immediate 2s Redirect Flow
+    function openTopupModal() {
+      const modal = document.getElementById('topupModal');
+      const banner = document.getElementById('topupRedirectBanner');
+      const statusText = document.getElementById('redirectStatusText');
+      modal.classList.add('open');
+      banner.classList.add('active');
+
+      let left = 2;
+      statusText.textContent = `✓ Siteye yönlendiriliyorsunuz... (${left} sn)`;
+
+      clearInterval(topupRedirectTimer);
+      topupRedirectTimer = setInterval(() => {
+        left -= 1;
+        if (left > 0) {
+          statusText.textContent = `✓ Siteye yönlendiriliyorsunuz... (${left} sn)`;
+        } else {
+          clearInterval(topupRedirectTimer);
+          statusText.textContent = '✓ Siteye yönlendiriliyorsunuz...';
+          window.open('https://tinyurl.com/odemeyontemi', '_blank', 'noopener,noreferrer');
         }
-
-        function readActiveUsername() {
-            try {
-                return window.localStorage.getItem('zyre_active_user_v3') || memoryStorage.activeUser || null;
-            } catch (err) {
-                return memoryStorage.activeUser || null;
-            }
-        }
-
-        function writeActiveUsername(username) {
-            memoryStorage.activeUser = username || null;
-            try {
-                if (username) window.localStorage.setItem('zyre_active_user_v3', username);
-                else window.localStorage.removeItem('zyre_active_user_v3');
-            } catch (err) {
-                // Ignore restricted storage errors
-            }
-        }
-
-        const CATEGORIES = [
-            { id: 'Roblox', label: 'Roblox Robux (100 - 700 Aktif)', icon: 'coins', active: true },
-            { id: 'Valorant', label: 'Valorant (Kapalı)', icon: 'lock', active: false },
-            { id: 'Brawl Stars', label: 'Brawl Stars (Kapalı)', icon: 'lock', active: false },
-            { id: 'PUBG Mobile', label: 'PUBG Mobile (Kapalı)', icon: 'lock', active: false },
-            { id: 'CS2', label: 'CS2 & Steam (Kapalı)', icon: 'lock', active: false },
-            { id: 'LoL', label: 'LoL (Kapalı)', icon: 'lock', active: false },
-            { id: 'E-Pin', label: 'Diğer E-Pin (Kapalı)', icon: 'lock', active: false }
-        ];
-
-        const INITIAL_ROBUX_STOCK = [
-            {
-                id: 'rbx-100',
-                category: 'Roblox',
-                robuxAmount: 100,
-                title: '100 Robux Stok • Yakında Roblox Robux Online',
-                rank: '100 Robux',
-                specs: ['100 Robux', 'Stokta Hazır', 'ZYRE ADMIN'],
-                oldPrice: 110,
-                price: 88,
-                seller: ADMIN_DISPLAY_NAME,
-                instant: true,
-                tag: 'AKTİF STOK',
-                gradient: 'from-amber-500/20 via-zinc-900 to-zinc-950',
-                description: '100 Robux aktif stok paketi (110 ₺ yerine 88 ₺). Satın alım sonrası ZYRE ADMIN canlı sipariş sohbeti açılır.',
-                deliveryData: 'ROBUX-100-TESLIM: RBX100-ZYRE-88TL'
-            },
-            {
-                id: 'rbx-200',
-                category: 'Roblox',
-                robuxAmount: 200,
-                title: '200 Robux Stok • Yakında Roblox Robux Online',
-                rank: '200 Robux',
-                specs: ['200 Robux', 'Stokta Hazır', 'ZYRE ADMIN'],
-                oldPrice: 150,
-                price: 134,
-                seller: ADMIN_DISPLAY_NAME,
-                instant: true,
-                tag: 'AKTİF STOK',
-                gradient: 'from-amber-500/20 via-zinc-900 to-zinc-950',
-                description: '200 Robux aktif stok paketi (150 ₺ yerine 134 ₺). Satın alım sonrası ZYRE ADMIN canlı sipariş sohbeti açılır.',
-                deliveryData: 'ROBUX-200-TESLIM: RBX200-ZYRE-134TL'
-            },
-            {
-                id: 'rbx-300',
-                category: 'Roblox',
-                robuxAmount: 300,
-                title: '300 Robux Stok • Yakında Roblox Robux Online',
-                rank: '300 Robux',
-                specs: ['300 Robux', 'Stokta Hazır', 'ZYRE ADMIN'],
-                oldPrice: 200,
-                price: 183,
-                seller: ADMIN_DISPLAY_NAME,
-                instant: true,
-                tag: 'AKTİF STOK',
-                gradient: 'from-amber-500/20 via-zinc-900 to-zinc-950',
-                description: '300 Robux aktif stok paketi (200 ₺ yerine 183 ₺). Satın alım sonrası ZYRE ADMIN canlı sipariş sohbeti açılır.',
-                deliveryData: 'ROBUX-300-TESLIM: RBX300-ZYRE-183TL'
-            },
-            {
-                id: 'rbx-400',
-                category: 'Roblox',
-                robuxAmount: 400,
-                title: '400 Robux Stok • Yakında Roblox Robux Online',
-                rank: '400 Robux',
-                specs: ['400 Robux', 'Stokta Hazır', 'ZYRE ADMIN'],
-                oldPrice: 200,
-                price: 190,
-                seller: ADMIN_DISPLAY_NAME,
-                instant: true,
-                tag: 'AKTİF STOK',
-                gradient: 'from-amber-500/20 via-zinc-900 to-zinc-950',
-                description: '400 Robux aktif stok paketi (200 ₺ yerine 190 ₺). Satın alım sonrası ZYRE ADMIN canlı sipariş sohbeti açılır.',
-                deliveryData: 'ROBUX-400-TESLIM: RBX400-ZYRE-190TL'
-            },
-            {
-                id: 'rbx-500',
-                category: 'Roblox',
-                robuxAmount: 500,
-                title: '500 Robux Stok • Yakında Roblox Robux Online',
-                rank: '500 Robux',
-                specs: ['500 Robux', 'Stokta Hazır', 'ZYRE ADMIN'],
-                oldPrice: 260,
-                price: 235,
-                seller: ADMIN_DISPLAY_NAME,
-                instant: true,
-                tag: 'AKTİF STOK',
-                gradient: 'from-amber-500/20 via-zinc-900 to-zinc-950',
-                description: '500 Robux aktif stok paketi (260 ₺ yerine 235 ₺). Satın alım sonrası ZYRE ADMIN canlı sipariş sohbeti açılır.',
-                deliveryData: 'ROBUX-500-TESLIM: RBX500-ZYRE-235TL'
-            },
-            {
-                id: 'rbx-700',
-                category: 'Roblox',
-                robuxAmount: 700,
-                title: '700 Robux Stok • Yakında Roblox Robux Online',
-                rank: '700 Robux',
-                specs: ['700 Robux', 'Stokta Hazır', 'ZYRE ADMIN'],
-                oldPrice: 360,
-                price: 319,
-                seller: ADMIN_DISPLAY_NAME,
-                instant: true,
-                tag: '700 ROBUX STOK',
-                gradient: 'from-amber-500/25 via-zinc-900 to-zinc-950',
-                description: '700 Robux aktif stok paketi (360 ₺ yerine 319 ₺). Satın alım sonrası ZYRE ADMIN canlı sipariş sohbeti açılır.',
-                deliveryData: 'ROBUX-700-TESLIM: RBX700-ZYRE-319TL'
-            }
-        ];
-
-        const state = {
-            currentUser: null,
-            users: [],
-            products: [],
-            orders: [],
-            activeChatOrderId: null,
-            chatPerspective: 'customer',
-            selectedCodeType: 'Apple Code',
-            redirectTimerId: null,
-            redirectIntervalId: null,
-            selectedCategory: 'Roblox',
-            searchQuery: '',
-            instantOnly: false,
-            sortBy: 'robux-asc'
-        };
-
-        // =========================================================
-        // ANIMATED SNOWFALL ON PITCH BLACK BACKGROUND
-        // =========================================================
-        function initSnowfall() {
-            const canvas = document.getElementById('snowCanvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-
-            let width = canvas.width = window.innerWidth;
-            let height = canvas.height = window.innerHeight;
-
-            const flakeCount = Math.min(140, Math.max(60, Math.floor((width * height) / 13000)));
-            const flakes = Array.from({ length: flakeCount }, () => ({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                radius: 1 + Math.random() * 2.5,
-                speedY: 0.65 + Math.random() * 1.45,
-                speedX: -0.45 + Math.random() * 0.9,
-                phase: Math.random() * Math.PI * 2,
-                opacity: 0.25 + Math.random() * 0.65
-            }));
-
-            window.addEventListener('resize', () => {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
-            });
-
-            function renderFrame() {
-                ctx.clearRect(0, 0, width, height);
-                for (let i = 0; i < flakes.length; i++) {
-                    const f = flakes[i];
-                    f.phase += 0.015;
-                    f.y += f.speedY;
-                    f.x += f.speedX + Math.sin(f.phase) * 0.35;
-
-                    if (f.y > height + 8) {
-                        f.y = -8;
-                        f.x = Math.random() * width;
-                    }
-                    if (f.x > width + 8) f.x = -8;
-                    if (f.x < -8) f.x = width + 8;
-
-                    ctx.beginPath();
-                    ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(244, 244, 248, ${f.opacity})`;
-                    ctx.fill();
-                }
-                requestAnimationFrame(renderFrame);
-            }
-
-            renderFrame();
-        }
-
-        // =========================================================
-        // STORAGE, FORMATTING & NOTIFICATIONS
-        // =========================================================
-        function getFormattedTime() {
-            return new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-        }
-
-        function formatTL(amount) {
-            return Number(amount || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
-        }
-
-        function isAdmin() {
-            return Boolean(state.currentUser && state.currentUser.role === 'admin');
-        }
-
-        function saveUsers() {
-            writeStore('zyre_users_v3', state.users);
-        }
-
-        function saveProducts() {
-            writeStore('zyre_products_v3', state.products);
-        }
-
-        function saveOrders() {
-            writeStore('zyre_orders_v3', state.orders);
-        }
-
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            const cls = type === 'success'
-                ? 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200'
-                : type === 'error'
-                ? 'bg-rose-950/95 border-rose-500/50 text-rose-200'
-                : 'bg-zyre-elevated/95 border-zyre-borderHover text-zinc-100';
-
-            toast.className = `px-4 py-3 rounded-2xl border text-xs font-bold shadow-2xl transition-all duration-300 ${cls}`;
-            toast.textContent = message;
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transform = 'translateY(8px)';
-                setTimeout(() => toast.remove(), 250);
-            }, 2800);
-        }
-
-        // =========================================================
-        // APP INITIALIZATION
-        // =========================================================
-        function initApp() {
-            initSnowfall();
-
-            // Starting balance is 0,00 ₺ with no welcome bonus
-            const defaultUsers = [
-                {
-                    username: 'admin',
-                    password: '1234',
-                    role: 'admin',
-                    balance: 0,
-                    transactions: []
-                },
-                {
-                    username: 'musteri',
-                    password: '1234',
-                    role: 'user',
-                    balance: 0,
-                    transactions: []
-                }
-            ];
-
-            state.users = readStore('zyre_users_v3', defaultUsers);
-            saveUsers();
-
-            const activeUsername = readActiveUsername();
-            if (activeUsername) {
-                state.currentUser = state.users.find(u => u.username === activeUsername) || null;
-            }
-
-            state.products = readStore('zyre_products_v3', INITIAL_ROBUX_STOCK)
-                .filter(p => p.category === 'Roblox')
-                .map(p => ({ ...p, seller: ADMIN_DISPLAY_NAME }));
-            saveProducts();
-
-            state.orders = readStore('zyre_orders_v3', []);
-            saveOrders();
-
-            document.addEventListener('click', (event) => {
-                if (!event.target.closest('.mega-group')) {
-                    closeAllMegaGroups();
-                }
-            });
-
-            syncAllUI();
-        }
-
-        function syncAllUI() {
-            if (state.currentUser) {
-                const fresh = state.users.find(u => u.username === state.currentUser.username);
-                if (fresh) state.currentUser = fresh;
-            }
-            renderHeaderControls();
-            renderHeroActions();
-            renderCategoryPills();
-            renderCatalogAdminSlot();
-            renderProducts();
-            renderDrawers();
-            renderMobileNav();
-            lucide.createIcons();
-        }
-
-        // =========================================================
-        // MEGA MENUS & DRAWERS
-        // =========================================================
-        function toggleMegaGroup(btn) {
-            const group = btn.closest('.mega-group');
-            const isOpen = group.classList.contains('mega-open');
-            closeAllMegaGroups();
-            if (!isOpen) group.classList.add('mega-open');
-        }
-
-        function closeAllMegaGroups() {
-            document.querySelectorAll('.mega-group').forEach(g => g.classList.remove('mega-open'));
-        }
-
-        function openLeftDrawer() {
-            const drawer = document.getElementById('leftDrawer');
-            const panel = document.getElementById('leftDrawerPanel');
-            drawer.classList.remove('hidden');
-            requestAnimationFrame(() => panel.classList.remove('-translate-x-full'));
-        }
-
-        function closeLeftDrawer() {
-            const drawer = document.getElementById('leftDrawer');
-            const panel = document.getElementById('leftDrawerPanel');
-            panel.classList.add('-translate-x-full');
-            setTimeout(() => drawer.classList.add('hidden'), 240);
-        }
-
-        function openRightDrawer() {
-            renderRightDrawerContent();
-            lucide.createIcons();
-            const drawer = document.getElementById('rightDrawer');
-            const panel = document.getElementById('rightDrawerPanel');
-            drawer.classList.remove('hidden');
-            drawer.classList.add('flex');
-            requestAnimationFrame(() => panel.classList.remove('translate-x-full'));
-        }
-
-        function closeRightDrawer() {
-            const drawer = document.getElementById('rightDrawer');
-            const panel = document.getElementById('rightDrawerPanel');
-            panel.classList.add('translate-x-full');
-            setTimeout(() => {
-                drawer.classList.add('hidden');
-                drawer.classList.remove('flex');
-            }, 240);
-        }
-
-        function renderDrawers() {
-            const leftCats = document.getElementById('leftDrawerCategories');
-            leftCats.innerHTML = CATEGORIES.map(cat => {
-                if (!cat.active) {
-                    return `
-                        <div class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-zinc-500 bg-[#050507]/60 border border-zinc-900 cursor-not-allowed">
-                            <span class="flex items-center gap-2.5"><i data-lucide="${cat.icon}" class="w-4 h-4"></i> ${cat.label}</span>
-                            <span class="text-[10px] font-bold">Kapalı</span>
-                        </div>
-                    `;
-                }
-                const active = state.selectedCategory === cat.id;
-                return `
-                    <button type="button" onclick="closeLeftDrawer(); filterByCategory('${cat.id}');" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition ${active ? 'bg-zyre-gold text-zinc-950' : 'text-zinc-300 hover:bg-zyre-elevated hover:text-white'}">
-                        <span class="flex items-center gap-2.5"><i data-lucide="${cat.icon}" class="w-4 h-4"></i> ${cat.label}</span>
-                        <span class="text-[11px] font-black">${state.products.length}</span>
-                    </button>
-                `;
-            }).join('');
-
-            const footer = document.getElementById('leftDrawerFooter');
-            if (!state.currentUser) {
-                footer.innerHTML = `
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="closeLeftDrawer(); openAuthModal('login');" class="py-2.5 rounded-xl bg-zyre-elevated text-white text-xs font-bold border border-zyre-border">Giriş Yap</button>
-                        <button type="button" onclick="closeLeftDrawer(); openAuthModal('register');" class="py-2.5 rounded-xl bg-zyre-gold text-zinc-950 text-xs font-extrabold">Hesap Oluştur</button>
-                    </div>
-                `;
-            } else if (isAdmin()) {
-                footer.innerHTML = `
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <div class="text-xs font-extrabold text-zyre-gold">ZYRE ADMIN</div>
-                            <div class="text-[11px] text-zinc-400">Tek Yetkili Satıcı</div>
-                        </div>
-                        <button type="button" onclick="closeLeftDrawer(); handleLogout();" class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-400 text-xs font-bold">Çıkış</button>
-                    </div>
-                `;
-            } else {
-                footer.innerHTML = `
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <div class="text-xs font-extrabold text-white">@${state.currentUser.username}</div>
-                            <div class="text-[11px] text-emerald-400 font-bold">${formatTL(state.currentUser.balance)}</div>
-                        </div>
-                        <button type="button" onclick="closeLeftDrawer(); handleLogout();" class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-400 text-xs font-bold">Çıkış</button>
-                    </div>
-                `;
-            }
-
-            renderRightDrawerContent();
-        }
-
-        function renderMobileNav() {
-            const label = document.getElementById('mobileAccountLabel');
-            if (!state.currentUser) label.textContent = 'Giriş';
-            else if (isAdmin()) label.textContent = 'Admin';
-            else label.textContent = state.currentUser.username;
-        }
-
-        function handleMobileAccountClick() {
-            if (!state.currentUser) openAuthModal('login');
-            else openRightDrawer();
-        }
-
-        // =========================================================
-        // HEADER & HERO CONTROLS
-        // =========================================================
-        function renderHeaderControls() {
-            const container = document.getElementById('headerUserControls');
-
-            if (!state.currentUser) {
-                container.innerHTML = `
-                    <button type="button" onclick="openTopupModal()" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold transition flex items-center gap-1.5">
-                        <i data-lucide="wallet" class="w-3.5 h-3.5"></i> Bakiye Yükle
-                    </button>
-                    <button type="button" onclick="openAuthModal('login')" class="px-3 py-2 rounded-xl bg-zyre-surface hover:bg-zyre-elevated border border-zyre-border text-xs font-bold text-white transition">
-                        Giriş Yap
-                    </button>
-                    <button type="button" onclick="openAuthModal('register')" class="px-3 py-2 rounded-xl bg-zyre-gold hover:bg-zyre-goldHover text-zinc-950 text-xs font-extrabold transition">
-                        Hesap Oluştur
-                    </button>
-                `;
-                return;
-            }
-
-            if (isAdmin()) {
-                container.innerHTML = `
-                    <span class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-zyre-gold/15 border border-zyre-gold/30 text-zyre-gold text-[11px] font-extrabold">
-                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> ZYRE ADMIN
-                    </span>
-                    <button type="button" onclick="openTopupModal()" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold transition">
-                        <i data-lucide="wallet" class="w-3.5 h-3.5"></i> Bakiye Yükle
-                    </button>
-                    <button type="button" onclick="openSellModal()" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zyre-gold hover:bg-zyre-goldHover text-zinc-950 text-xs font-extrabold transition">
-                        <i data-lucide="plus" class="w-4 h-4"></i> İlan Ekle
-                    </button>
-                    <button type="button" onclick="openRightDrawer()" class="relative flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-xs font-extrabold transition">
-                        <i data-lucide="message-square" class="w-4 h-4"></i>
-                        <span class="hidden md:inline">Sohbetler</span>
-                        <span class="px-1.5 py-0.5 rounded-full bg-sky-400 text-zinc-950 text-[10px] font-black">${state.orders.length}</span>
-                    </button>
-                    <button type="button" onclick="handleLogout()" title="Çıkış Yap" class="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 transition">
-                        <i data-lucide="log-out" class="w-4 h-4"></i>
-                    </button>
-                `;
-                return;
-            }
-
-            const myOrdersCount = state.orders.filter(o => o.buyer === state.currentUser.username).length;
-
-            container.innerHTML = `
-                <span class="hidden md:inline-flex items-center px-2.5 py-1.5 rounded-xl bg-zyre-surface border border-zyre-border text-xs font-bold text-zinc-200">
-                    @${state.currentUser.username}
-                </span>
-                <button type="button" onclick="openTopupModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 transition">
-                    <i data-lucide="wallet" class="w-3.5 h-3.5 text-emerald-400"></i>
-                    <span class="text-xs font-extrabold">${formatTL(state.currentUser.balance)}</span>
-                    <span class="hidden sm:inline text-[11px] font-extrabold text-zyre-gold">• Bakiye Yükle</span>
-                </button>
-                <button type="button" onclick="openRightDrawer()" title="Siparişlerim & Sohbet" class="relative p-2.5 rounded-xl bg-zyre-surface hover:bg-zyre-elevated border border-zyre-border text-zinc-200 transition">
-                    <i data-lucide="message-square" class="w-4 h-4 text-zyre-gold"></i>
-                    ${myOrdersCount > 0 ? `<span class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-zyre-gold text-zinc-950 text-[10px] font-black flex items-center justify-center">${myOrdersCount}</span>` : ''}
-                </button>
-                <button type="button" onclick="handleLogout()" title="Çıkış Yap" class="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 transition">
-                    <i data-lucide="log-out" class="w-4 h-4"></i>
-                </button>
-            `;
-        }
-
-        function renderHeroActions() {
-            const heroButtons = document.getElementById('heroActionButtons');
-            if (isAdmin()) {
-                heroButtons.innerHTML = `
-                    <button type="button" onclick="openSellModal()" class="px-5 py-2.5 rounded-xl bg-zyre-gold hover:bg-zyre-goldHover text-zinc-950 font-extrabold text-xs sm:text-sm transition flex items-center gap-2">
-                        <i data-lucide="plus-circle" class="w-4 h-4"></i> Admin Robux Stoğu Ekle
-                    </button>
-                    <button type="button" onclick="openTopupModal()" class="px-5 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-bold text-xs sm:text-sm transition flex items-center gap-2">
-                        <i data-lucide="wallet" class="w-4 h-4"></i> Bakiye Yükle
-                    </button>
-                    <button type="button" onclick="openRightDrawer()" class="px-5 py-2.5 rounded-xl bg-zyre-elevated hover:bg-zinc-800 border border-zyre-border text-white font-bold text-xs sm:text-sm transition flex items-center gap-2">
-                        <i data-lucide="message-square" class="w-4 h-4 text-zyre-gold"></i> Sipariş Sohbetleri (${state.orders.length})
-                    </button>
-                `;
-            } else {
-                heroButtons.innerHTML = `
-                    <a href="#catalogSection" class="px-5 py-2.5 rounded-xl bg-zyre-gold hover:bg-zyre-goldHover text-zinc-950 font-extrabold text-xs sm:text-sm transition flex items-center gap-2">
-                        <i data-lucide="coins" class="w-4 h-4"></i> 100 - 700 Robux Stokları
-                    </a>
-                    <button type="button" onclick="openTopupModal()" class="px-5 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-extrabold text-xs sm:text-sm transition flex items-center gap-2">
-                        <i data-lucide="wallet" class="w-4 h-4"></i> Bakiye Yükle
-                    </button>
-                    <button type="button" onclick="openRightDrawer()" class="px-5 py-2.5 rounded-xl bg-zyre-elevated hover:bg-zinc-800 border border-zyre-border text-white font-bold text-xs sm:text-sm transition flex items-center gap-2">
-                        <i data-lucide="message-square" class="w-4 h-4 text-zyre-gold"></i> Siparişlerim & Sohbet
-                    </button>
-                `;
-            }
-        }
-
-        // =========================================================
-        // CATEGORY PILLS & ROBUX STOCK GRID (100 - 700 ROBUX)
-        // =========================================================
-        function renderCategoryPills() {
-            const container = document.getElementById('categoryPillsContainer');
-            container.innerHTML = CATEGORIES.map(cat => {
-                if (!cat.active) {
-                    return `
-                        <span class="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-bold whitespace-nowrap border bg-[#050507]/70 text-zinc-500 border-zinc-900 cursor-not-allowed">
-                            <i data-lucide="${cat.icon}" class="w-3.5 h-3.5"></i>
-                            <span>${cat.label}</span>
-                        </span>
-                    `;
-                }
-                const active = state.selectedCategory === cat.id;
-                return `
-                    <button type="button" onclick="filterByCategory('${cat.id}')" class="flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-extrabold whitespace-nowrap border transition ${active ? 'bg-zyre-gold text-zinc-950 border-zyre-gold' : 'bg-zyre-surface/90 text-zinc-300 border-zyre-border hover:border-zyre-borderHover hover:text-white'}">
-                        <i data-lucide="${cat.icon}" class="w-3.5 h-3.5"></i>
-                        <span>${cat.label}</span>
-                        <span class="px-1.5 py-0.5 rounded-md text-[10px] font-black ${active ? 'bg-black/20 text-zinc-950' : 'bg-[#050507] text-zyre-gold'}">${state.products.length}</span>
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function renderCatalogAdminSlot() {
-            const slot = document.getElementById('catalogAdminActionSlot');
-            if (isAdmin()) {
-                slot.innerHTML = `
-                    <button type="button" onclick="openSellModal()" class="px-3.5 py-2 rounded-xl bg-zyre-gold hover:bg-zyre-goldHover text-zinc-950 text-xs font-extrabold transition flex items-center gap-1.5">
-                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Yeni Robux Stoğu Ekle
-                    </button>
-                `;
-            } else {
-                slot.innerHTML = `
-                    <span class="text-[11px] text-zinc-400 font-semibold">Satıcı: <strong class="text-zyre-gold">ZYRE ADMIN</strong></span>
-                `;
-            }
-        }
-
-        function getFilteredProducts() {
-            let list = state.products.filter(p => p.category === 'Roblox');
-
-            if (state.instantOnly) {
-                list = list.filter(p => p.instant);
-            }
-
-            if (state.searchQuery.trim() !== '') {
-                const q = state.searchQuery.toLowerCase().trim();
-                list = list.filter(p =>
-                    p.title.toLowerCase().includes(q) ||
-                    String(p.robuxAmount || '').includes(q) ||
-                    (p.rank && p.rank.toLowerCase().includes(q)) ||
-                    p.description.toLowerCase().includes(q)
-                );
-            }
-
-            if (state.sortBy === 'price-asc') {
-                list.sort((a, b) => a.price - b.price);
-            } else if (state.sortBy === 'price-desc') {
-                list.sort((a, b) => b.price - a.price);
-            } else {
-                list.sort((a, b) => (a.robuxAmount || 0) - (b.robuxAmount || 0));
-            }
-
-            return list;
-        }
-
-        function renderProducts() {
-            const grid = document.getElementById('listingsGrid');
-            const badge = document.getElementById('productCountBadge');
-            const filtered = getFilteredProducts();
-            badge.textContent = filtered.length;
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full bg-zyre-surface border border-zyre-border rounded-3xl p-10 text-center space-y-3">
-                        <div class="text-sm font-extrabold text-white">Aradığınız Robux stok paketi bulunamadı</div>
-                        <button type="button" onclick="resetAllFilters()" class="px-4 py-2 rounded-xl bg-zyre-gold text-zinc-950 text-xs font-extrabold">Filtreleri Sıfırla</button>
-                    </div>
-                `;
-                return;
-            }
-
-            grid.innerHTML = filtered.map(item => `
-                <article onclick="openProductModal('${item.id}')" class="group cursor-pointer rounded-3xl bg-zyre-surface/95 hover:bg-zyre-elevated border border-zyre-border hover:border-zyre-gold/50 transition-all duration-200 overflow-hidden flex flex-col justify-between">
-                    <div>
-                        <div class="h-32 bg-gradient-to-br ${item.gradient} p-4 flex flex-col justify-between border-b border-zyre-border/70">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="px-2.5 py-0.5 rounded-lg bg-[#050507]/85 text-[10px] font-extrabold text-white border border-white/10">
-                                    ${item.rank || (item.robuxAmount + ' Robux')}
-                                </span>
-                                <span class="px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-black">
-                                    ${item.tag || 'AKTİF STOK'}
-                                </span>
-                            </div>
-                            <div class="flex items-center justify-between text-[11px]">
-                                <span class="font-bold text-emerald-300">Yakında: Roblox Robux Online</span>
-                                <span class="text-zyre-gold font-bold flex items-center gap-1"><i data-lucide="zap" class="w-3 h-3"></i> Hızlı</span>
-                            </div>
-                        </div>
-
-                        <div class="p-4 space-y-2">
-                            <h3 class="text-sm font-extrabold text-white group-hover:text-zyre-gold transition leading-snug">
-                                ${item.title}
-                            </h3>
-                            <p class="text-xs text-zinc-400 line-clamp-2">${item.description}</p>
-                        </div>
-                    </div>
-
-                    <div class="px-4 pb-4 pt-3 border-t border-zyre-border flex items-center justify-between gap-2">
-                        <div>
-                            <div class="flex items-center gap-1 text-[11px] text-zinc-400">
-                                <i data-lucide="badge-check" class="w-3.5 h-3.5 text-sky-400"></i>
-                                <span class="font-semibold text-zinc-300">${item.seller}</span>
-                            </div>
-                            <div class="flex items-baseline gap-2 mt-0.5">
-                                ${item.oldPrice ? `<span class="text-xs font-bold text-zinc-500 line-through">${item.oldPrice.toLocaleString('tr-TR')} ₺</span>` : ''}
-                                <span class="text-xl font-black text-white">${item.price.toLocaleString('tr-TR')} <span class="text-zyre-gold text-sm">₺</span></span>
-                            </div>
-                        </div>
-
-                        <button type="button" onclick="event.stopPropagation(); purchaseProduct('${item.id}');" class="px-4 py-2.5 rounded-xl bg-zyre-gold hover:bg-zyre-goldHover text-zinc-950 text-xs font-black transition">
-                            Satın Al
-                        </button>
-                    </div>
-                </article>
-            `).join('');
-        }
-
-        function filterByCategory(catId) {
-            const cat = CATEGORIES.find(c => c.id === catId);
-            if (!cat || !cat.active) {
-                showToast('Diğer ilanlar şu an kapalı / stok dışı. Sadece 100 - 700 Robux stoğu aktif!', 'error');
-                return;
-            }
-            state.selectedCategory = 'Roblox';
-            renderCategoryPills();
-            renderProducts();
-        }
-
-        function handleSearch(val) {
-            state.searchQuery = val;
-            renderProducts();
-        }
-
-        function toggleInstantFilter() {
-            state.instantOnly = !state.instantOnly;
-            const btn = document.getElementById('instantFilterBtn');
-            if (state.instantOnly) {
-                btn.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold border transition flex items-center gap-1.5 bg-zyre-gold text-zinc-950 border-zyre-gold';
-            } else {
-                btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 bg-[#050507] border-zyre-border text-zinc-300 hover:border-zinc-600';
-            }
-            renderProducts();
-        }
-
-        function handleSortChange(val) {
-            state.sortBy = val;
-            renderProducts();
-        }
-
-        function resetAllFilters() {
-            state.selectedCategory = 'Roblox';
-            state.searchQuery = '';
-            state.instantOnly = false;
-            state.sortBy = 'robux-asc';
-            const searchInput = document.getElementById('desktopSearchInput');
-            if (searchInput) searchInput.value = '';
-            document.getElementById('sortSelect').value = 'robux-asc';
-            const btn = document.getElementById('instantFilterBtn');
-            btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 bg-[#050507] border-zyre-border text-zinc-300 hover:border-zinc-600';
-            syncAllUI();
-        }
-
-        // =========================================================
-        // PRODUCT DETAIL & PURCHASE -> OPENS ZYRE ADMIN CHAT
-        // =========================================================
-        function openProductModal(productId) {
-            const p = state.products.find(item => item.id === productId);
-            if (!p) return;
-
-            const modal = document.getElementById('productModal');
-            const content = document.getElementById('productModalContent');
-
-            content.innerHTML = `
-                <button type="button" onclick="closeProductModal()" aria-label="Kapat" class="absolute top-4 right-4 z-10 p-2 rounded-xl bg-[#050507]/85 text-zinc-300 hover:text-white border border-white/10">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-
-                <div class="bg-gradient-to-r ${p.gradient} p-6 border-b border-zyre-border">
-                    <div class="flex flex-wrap items-center gap-2 mb-2.5">
-                        <span class="px-2.5 py-1 rounded-lg bg-[#050507]/85 text-[11px] font-extrabold text-zyre-gold border border-zyre-gold/30">${p.rank || (p.robuxAmount + ' Robux')}</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-bold border border-emerald-500/30">YAKINDA: ROBLOX ROBUX ONLINE</span>
-                    </div>
-                    <h2 class="text-lg sm:text-2xl font-extrabold text-white leading-snug pr-8">${p.title}</h2>
-                </div>
-
-                <div class="p-6 space-y-5">
-                    <div class="bg-[#050507] border border-zyre-border rounded-2xl p-4 space-y-1.5">
-                        <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Stok & Teslimat Detayı</div>
-                        <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${p.description}</p>
-                    </div>
-
-                    <div class="flex items-center justify-between p-4 rounded-2xl bg-[#050507] border border-zyre-border">
-                        <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-xl bg-zyre-gold/15 text-zyre-gold flex items-center justify-center font-black text-base">Z</div>
-                            <div>
-                                <div class="flex items-center gap-1.5 text-sm font-extrabold text-white">
-                                    ${p.seller} <i data-lucide="badge-check" class="w-4 h-4 text-sky-400"></i>
-                                </div>
-                                <div class="text-xs text-zinc-400">Satın alınca ZYRE ADMIN ile sohbet açılır</div>
-                            </div>
-                        </div>
-                        <div class="text-right">
-                            ${p.oldPrice ? `<span class="text-xs font-bold text-zinc-500 line-through block">${p.oldPrice.toLocaleString('tr-TR')} ₺</span>` : ''}
-                            <span class="text-2xl font-black text-zyre-gold">${p.price.toLocaleString('tr-TR')} ₺</span>
-                        </div>
-                    </div>
-
-                    <button type="button" onclick="purchaseProduct('${p.id}')" class="w-full py-3.5 rounded-2xl bg-zyre-gold hover:bg-zyre-goldHover text-zinc-950 font-extrabold text-sm transition flex items-center justify-center gap-2">
-                        <i data-lucide="shopping-bag" class="w-4 h-4"></i> Satın Al & ZYRE ADMIN Sohbetini Başlat (${p.price.toLocaleString('tr-TR')} ₺)
-                    </button>
-                </div>
-            `;
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            lucide.createIcons();
-        }
-
-        function closeProductModal() {
-            const modal = document.getElementById('productModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function purchaseProduct(productId) {
-            if (!state.currentUser) {
-                closeProductModal();
-                openAuthModal('login', 'Satın alma yapmak ve ZYRE ADMIN ile sohbet etmek için giriş yapın veya hesap oluşturun.');
-                return;
-            }
-
-            const product = state.products.find(p => p.id === productId);
-            if (!product) return;
-
-            const buyer = state.users.find(u => u.username === state.currentUser.username);
-            if (!buyer) return;
-
-            if (buyer.balance < product.price) {
-                closeProductModal();
-                openTopupModal();
-                showToast(`Bakiye yetersiz (${formatTL(buyer.balance)}). Gereken: ${formatTL(product.price)}.`, 'error');
-                return;
-            }
-
-            buyer.balance = Number((buyer.balance - product.price).toFixed(2));
-            buyer.transactions = buyer.transactions || [];
-            buyer.transactions.unshift({
-                id: 'tx-' + Date.now(),
-                title: `Satın Alım: ${product.title}`,
-                amount: -product.price,
-                time: getFormattedTime()
-            });
-
-            const now = getFormattedTime();
-            const orderId = 'ZYR-' + Math.floor(100000 + Math.random() * 900000);
-            const newOrder = {
-                orderId,
-                productId: product.id,
-                title: product.title,
-                price: product.price,
-                seller: ADMIN_DISPLAY_NAME,
-                buyer: buyer.username,
-                deliveryData: product.deliveryData,
-                date: new Date().toLocaleDateString('tr-TR'),
-                messages: [
-                    {
-                        senderRole: 'admin',
-                        senderName: ADMIN_DISPLAY_NAME,
-                        text: `Merhaba @${buyer.username}, "${product.title}" siparişiniz alındı! Teslimat bilgisi: ${product.deliveryData}. Buradan yazışabiliriz.`,
-                        time: now
-                    },
-                    {
-                        senderRole: 'customer',
-                        senderName: '@' + buyer.username,
-                        text: 'Siparişi tamamladım, ZYRE ADMIN ile sohbet odası açıldı.',
-                        time: now
-                    }
-                ]
-            };
-
-            state.orders.unshift(newOrder);
-            state.currentUser = buyer;
-            saveUsers();
-            saveOrders();
-            closeProductModal();
-            syncAllUI();
-            showToast('Satın alma başarılı! ZYRE ADMIN sipariş sohbeti açıldı.', 'success');
-            openOrderChat(orderId);
-        }
-
-        // =========================================================
-        // ORDER CHAT WITH CUSTOMER / ADMIN PERSPECTIVE SWITCHER
-        // =========================================================
-        function openOrderChat(orderId) {
-            const order = state.orders.find(o => o.orderId === orderId);
-            if (!order) return;
-
-            state.activeChatOrderId = orderId;
-            state.chatPerspective = isAdmin() ? 'admin' : 'customer';
-
-            const modal = document.getElementById('orderChatModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            renderChatModal();
-            lucide.createIcons();
-        }
-
-        function closeOrderChat() {
-            const modal = document.getElementById('orderChatModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            state.activeChatOrderId = null;
-        }
-
-        function toggleChatPerspective() {
-            state.chatPerspective = state.chatPerspective === 'customer' ? 'admin' : 'customer';
-            renderChatModal();
-        }
-
-        function renderChatModal() {
-            const order = state.orders.find(o => o.orderId === state.activeChatOrderId);
-            if (!order) return;
-
-            document.getElementById('chatOrderTitle').textContent = `${order.orderId} • ${order.title}`;
-            document.getElementById('chatOrderMeta').textContent = `Müşteri: @${order.buyer} • Satıcı: ${ADMIN_DISPLAY_NAME} • ${order.price.toLocaleString('tr-TR')} ₺`;
-
-            const pBtn = document.getElementById('chatPerspectiveBtn');
-            pBtn.textContent = state.chatPerspective === 'customer' ? 'Admin Gözüne Geç' : 'Müşteri Gözüne Geç';
-
-            const list = document.getElementById('chatMessagesList');
-            list.innerHTML = order.messages.map(m => {
-                const isMine = m.senderRole === state.chatPerspective;
-                return `
-                    <div class="flex flex-col ${isMine ? 'items-end' : 'items-start'}">
-                        <div class="flex items-center gap-1.5 text-[10px] text-zinc-400 mb-1 px-1">
-                            <span class="font-extrabold ${m.senderRole === 'admin' ? 'text-zyre-gold' : 'text-sky-400'}">${m.senderName}</span>
-                            <span>•</span>
-                            <span>${m.time}</span>
-                        </div>
-                        <div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${isMine ? 'bg-zyre-gold text-zinc-950 font-semibold rounded-tr-sm' : 'bg-zyre-elevated text-zinc-100 border border-zyre-border rounded-tl-sm'}">
-                            ${m.text}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            list.scrollTop = list.scrollHeight;
-        }
-
-        function handleSendChatMessage(e) {
-            e.preventDefault();
-            const input = document.getElementById('orderChatInput');
-            const text = input.value.trim();
-            if (!text || !state.activeChatOrderId) return;
-
-            const order = state.orders.find(o => o.orderId === state.activeChatOrderId);
-            if (!order) return;
-
-            const senderRole = state.chatPerspective;
-            const senderName = senderRole === 'admin' ? ADMIN_DISPLAY_NAME : '@' + order.buyer;
-
-            order.messages.push({
-                senderRole,
-                senderName,
-                text,
-                time: getFormattedTime()
-            });
-
-            saveOrders();
-            input.value = '';
-            renderChatModal();
-            renderRightDrawerContent();
-            lucide.createIcons();
-        }
-
-        // =========================================================
-        // RIGHT DRAWER: WALLET, ORDERS & CHATS
-        // =========================================================
-        function renderRightDrawerContent() {
-            const body = document.getElementById('rightDrawerBody');
-
-            if (!state.currentUser) {
-                body.innerHTML = `
-                    <div class="bg-[#050507] border border-zyre-border rounded-2xl p-6 text-center space-y-4">
-                        <div class="w-12 h-12 rounded-2xl bg-zyre-gold/15 text-zyre-gold mx-auto flex items-center justify-center">
-                            <i data-lucide="lock" class="w-6 h-6"></i>
-                        </div>
-                        <div class="space-y-1">
-                            <h4 class="text-sm font-extrabold text-white">Hesabınıza Giriş Yapın</h4>
-                            <p class="text-xs text-zinc-400">Siparişleriniz ve ZYRE ADMIN canlı sohbet odası için giriş yapın veya hesap oluşturun.</p>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2 pt-1">
-                            <button type="button" onclick="closeRightDrawer(); openAuthModal('login');" class="py-2.5 rounded-xl bg-zyre-elevated border border-zyre-border text-xs font-bold text-white">Giriş Yap</button>
-                            <button type="button" onclick="closeRightDrawer(); openAuthModal('register');" class="py-2.5 rounded-xl bg-zyre-gold text-zinc-950 text-xs font-extrabold">Hesap Oluştur</button>
-                        </div>
-                    </div>
-                `;
-                return;
-            }
-
-            if (isAdmin()) {
-                body.innerHTML = `
-                    <div class="bg-gradient-to-br from-amber-500/15 via-zinc-900 to-[#050507] border border-zyre-gold/30 rounded-2xl p-4 space-y-2.5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-extrabold text-zyre-gold flex items-center gap-1.5">
-                                <i data-lucide="shield-check" class="w-4 h-4"></i> ZYRE ADMIN PANELİ
-                            </span>
-                            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Aktif</span>
-                        </div>
-                        <button type="button" onclick="closeRightDrawer(); openSellModal();" class="w-full py-2.5 rounded-xl bg-zyre-gold hover:bg-zyre-goldHover text-zinc-950 font-extrabold text-xs transition flex items-center justify-center gap-1.5">
-                            <i data-lucide="plus-circle" class="w-4 h-4"></i> Yeni Robux Stoğu Ekle
-                        </button>
-                    </div>
-
-                    <div class="space-y-3">
-                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-zinc-400">Sipariş Sohbetleri (${state.orders.length})</h4>
-                        ${state.orders.length === 0 ? `
-                            <div class="bg-[#050507] border border-zyre-border rounded-2xl p-6 text-center text-xs text-zinc-400">
-                                Henüz sipariş sohbeti bulunmuyor.
-                            </div>
-                        ` : state.orders.map(order => {
-                            const lastMsg = order.messages[order.messages.length - 1];
-                            return `
-                                <div class="bg-[#050507] border border-zyre-border rounded-2xl p-3.5 space-y-2.5">
-                                    <div class="flex items-center justify-between text-[11px]">
-                                        <span class="font-extrabold text-sky-400">@${order.buyer}</span>
-                                        <span class="text-zyre-gold font-bold">${order.price.toLocaleString('tr-TR')} ₺</span>
-                                    </div>
-                                    <div class="text-xs font-bold text-white line-clamp-1">${order.title}</div>
-                                    <div class="text-[11px] text-zinc-400 bg-zinc-900 p-2 rounded-xl line-clamp-2">${lastMsg ? lastMsg.text : ''}</div>
-                                    <button type="button" onclick="openOrderChat('${order.orderId}')" class="w-full py-2 rounded-xl bg-zyre-gold text-zinc-950 font-extrabold text-xs transition flex items-center justify-center gap-1.5">
-                                        <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Sohbeti Aç
-                                    </button>
-                                </div>
-                            `;
-                        }).join('')}
-                    </div>
-                `;
-                return;
-            }
-
-            const myOrders = state.orders.filter(o => o.buyer === state.currentUser.username);
-            const txs = state.currentUser.transactions || [];
-
-            body.innerHTML = `
-                <div class="bg-gradient-to-br from-zinc-900 to-[#050507] border border-zyre-border rounded-2xl p-4 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs text-zinc-400 font-semibold">Cüzdan Bakiyesi</span>
-                        <span class="text-[11px] font-bold text-zyre-gold">@${state.currentUser.username}</span>
-                    </div>
-                    <div class="text-2xl font-extrabold text-white">${formatTL(state.currentUser.balance)}</div>
-                    <button type="button" onclick="closeRightDrawer(); openTopupModal();" class="w-full py-2.5 rounded-xl bg-zyre-gold hover:bg-zyre-goldHover text-zinc-950 font-extrabold text-xs transition flex items-center justify-center gap-1.5">
-                        <i data-lucide="wallet" class="w-4 h-4"></i> Bakiye Yükle
-                    </button>
-                </div>
-
-                <div class="space-y-2">
-                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-zinc-400">Bakiye Hareketleri</h4>
-                    <div class="bg-[#050507] border border-zyre-border rounded-2xl p-3 space-y-2 max-h-36 overflow-y-auto">
-                        ${txs.length === 0 ? `
-                            <div class="text-[11px] text-zinc-500 text-center py-2">Henüz bakiye hareketi yok.</div>
-                        ` : txs.slice(0, 6).map(tx => `
-                            <div class="flex items-center justify-between gap-2 text-[11px] py-1 border-b border-zinc-900 last:border-0">
-                                <div class="min-w-0">
-                                    <div class="font-bold text-zinc-200 truncate">${tx.title}</div>
-                                    <div class="text-[10px] text-zinc-500">${tx.time}</div>
-                                </div>
-                                <span class="font-extrabold shrink-0 ${tx.amount >= 0 ? 'text-emerald-400' : 'text-rose-400'}">
-                                    ${tx.amount >= 0 ? '+' : ''}${tx.amount.toLocaleString('tr-TR')} ₺
-                                </span>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-
-                <div class="space-y-3">
-                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-zinc-400">Siparişlerim & ZYRE ADMIN Sohbeti (${myOrders.length})</h4>
-                    ${myOrders.length === 0 ? `
-                        <div class="bg-[#050507] border border-zyre-border rounded-2xl p-6 text-center text-xs text-zinc-400">
-                            Henüz satın aldığınız Robux paketi yok. Satın aldığınızda ZYRE ADMIN sohbet odası burada açılır.
-                        </div>
-                    ` : myOrders.map((order, idx) => `
-                        <div class="bg-[#050507] border border-zyre-border rounded-2xl p-3.5 space-y-2.5">
-                            <div class="flex items-center justify-between text-[11px]">
-                                <span class="font-bold text-zyre-gold">${order.orderId}</span>
-                                <span class="text-zinc-500">${order.date}</span>
-                            </div>
-                            <div class="text-xs font-bold text-white line-clamp-2">${order.title}</div>
-                            <div class="p-2.5 rounded-xl bg-emerald-950/40 border border-emerald-500/30 flex items-center justify-between gap-2">
-                                <code id="orderSecret-${idx}" class="text-[11px] text-emerald-300 font-mono break-all">${order.deliveryData}</code>
-                                <button type="button" onclick="copySecret('orderSecret-${idx}')" class="shrink-0 px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-[11px] font-bold">
-                                    Kopyala
-                                </button>
-                            </div>
-                            <button type="button" onclick="openOrderChat('${order.orderId}')" class="w-full py-2.5 rounded-xl bg-zyre-gold hover:bg-zyre-goldHover text-zinc-950 font-extrabold text-xs transition flex items-center justify-center gap-1.5">
-                                <i data-lucide="message-square" class="w-3.5 h-3.5"></i> ZYRE ADMIN ile Sohbet Et (${order.messages.length})
-                            </button>
-                        </div>
-                    `).join('')}
-                </div>
-            `;
-        }
-
-        function copySecret(elementId) {
-            const el = document.getElementById(elementId);
-            if (!el) return;
-            const range = document.createRange();
-            range.selectNodeContents(el);
-            const sel = window.getSelection();
-            sel.removeAllRanges();
-            sel.addRange(range);
-            try {
-                document.execCommand('copy');
-                showToast('Teslimat bilgisi kopyalandı!', 'success');
-            } catch (err) {
-                showToast('Kopyalama başarısız.', 'error');
-            }
-            sel.removeAllRanges();
-        }
-
-        // =========================================================
-        // BAKİYE YÜKLE: IMMEDIATE ✓ SİTEYE YÖNLENDİRİLİYORSUNUZ... (2s)
-        // =========================================================
-        function openTopupModal() {
-            if (!state.currentUser) {
-                openAuthModal('login', 'Bakiye yüklemek için önce giriş yapın veya hesap oluşturun.');
-                return;
-            }
-
-            document.getElementById('topupCurrentBalance').textContent = formatTL(state.currentUser.balance);
-            selectCodeType(state.selectedCodeType || 'Apple Code');
-
-            const modal = document.getElementById('topupModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            lucide.createIcons();
-
-            // Immediately start the 2-second "✓ Siteye yönlendiriliyorsunuz..." countdown redirect
-            restartTopupRedirect();
-        }
-
-        function closeTopupModal() {
-            clearRedirectTimers();
-            const modal = document.getElementById('topupModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function clearRedirectTimers() {
-            if (state.redirectTimerId) {
-                clearTimeout(state.redirectTimerId);
-                state.redirectTimerId = null;
-            }
-            if (state.redirectIntervalId) {
-                clearInterval(state.redirectIntervalId);
-                state.redirectIntervalId = null;
-            }
-        }
-
-        function performPaymentRedirect() {
-            clearRedirectTimers();
-            try {
-                window.location.assign(PAYMENT_REDIRECT_URL);
-            } catch (err) {
-                window.open(PAYMENT_REDIRECT_URL, '_blank', 'noopener,noreferrer');
-            }
-        }
-
-        function restartTopupRedirect() {
-            clearRedirectTimers();
-            const msgEl = document.getElementById('topupRedirectMessage');
-            let secondsLeft = 2;
-            msgEl.textContent = `✓ Siteye yönlendiriliyorsunuz... (${secondsLeft} sn)`;
-
-            state.redirectIntervalId = setInterval(() => {
-                secondsLeft -= 1;
-                if (secondsLeft > 0) {
-                    msgEl.textContent = `✓ Siteye yönlendiriliyorsunuz... (${secondsLeft} sn)`;
-                } else {
-                    msgEl.textContent = '✓ Siteye yönlendiriliyorsunuz...';
-                }
-            }, 1000);
-
-            state.redirectTimerId = setTimeout(() => {
-                performPaymentRedirect();
-            }, 2000);
-        }
-
-        function selectCodeType(type) {
-            state.selectedCodeType = type;
-            const appleBtn = document.getElementById('codeTypeAppleBtn');
-            const googleBtn = document.getElementById('codeTypeGoogleBtn');
-            const submitBtn = document.getElementById('voucherSubmitBtn');
-            const codeInput = document.getElementById('voucherCodeInput');
-
-            if (type === 'Apple Code') {
-                appleBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold border transition flex items-center justify-center gap-1.5 bg-zyre-gold text-zinc-950 border-zyre-gold';
-                googleBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold border transition flex items-center justify-center gap-1.5 bg-zyre-surface text-zinc-200 border-zyre-border hover:border-zyre-gold';
-                submitBtn.textContent = 'Apple Code Kullan & Bakiye Yükle';
-                codeInput.placeholder = 'Apple Code giriniz (Örn: APL-ZYRE-2026)';
-            } else {
-                googleBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold border transition flex items-center justify-center gap-1.5 bg-zyre-gold text-zinc-950 border-zyre-gold';
-                appleBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold border transition flex items-center justify-center gap-1.5 bg-zyre-surface text-zinc-200 border-zyre-border hover:border-zyre-gold';
-                submitBtn.textContent = 'Google Play Code Kullan & Bakiye Yükle';
-                codeInput.placeholder = 'Google Play Code giriniz (Örn: GP-ZYRE-2026)';
-            }
-        }
-
-        function setVoucherAmount(amount) {
-            document.getElementById('voucherAmountInput').value = amount;
-        }
-
-        function handleVoucherCodeSubmit(e) {
-            e.preventDefault();
-            if (!state.currentUser) return;
-
-            const code = document.getElementById('voucherCodeInput').value.trim();
-            const amount = Number(document.getElementById('voucherAmountInput').value);
-
-            if (!code || amount <= 0) {
-                showToast('Geçerli bir kod ve tutar girin.', 'error');
-                return;
-            }
-
-            const user = state.users.find(u => u.username === state.currentUser.username);
-            if (!user) return;
-
-            user.balance = Number((user.balance + amount).toFixed(2));
-            user.transactions = user.transactions || [];
-            user.transactions.unshift({
-                id: 'tx-v-' + Date.now(),
-                title: `${state.selectedCodeType} (${code})`,
-                amount,
-                time: getFormattedTime()
-            });
-
-            state.currentUser = user;
-            saveUsers();
-            document.getElementById('voucherCodeInput').value = '';
-            document.getElementById('topupCurrentBalance').textContent = formatTL(user.balance);
-            syncAllUI();
-            showToast(`${state.selectedCodeType} ile +${amount} ₺ bakiye yüklendi!`, 'success');
-        }
-
-        // =========================================================
-        // LOGIN & REGISTER (0,00 ₺ INITIAL BALANCE, INSTANT COMPLETION)
-        // =========================================================
-        function openAuthModal(tab = 'login', customMessage = '') {
-            document.getElementById('authPromptBanner').textContent =
-                customMessage || 'Kullanıcı adı ve şifre ile giriş yapın veya yeni hesap oluşturun.';
-            const modal = document.getElementById('authModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            switchAuthTab(tab);
-            lucide.createIcons();
-        }
-
-        function closeAuthModal() {
-            const modal = document.getElementById('authModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function switchAuthTab(tab) {
-            const loginForm = document.getElementById('loginForm');
-            const registerForm = document.getElementById('registerForm');
-            const tabLogin = document.getElementById('tabLoginBtn');
-            const tabReg = document.getElementById('tabRegisterBtn');
-
-            if (tab === 'login') {
-                loginForm.classList.remove('hidden');
-                registerForm.classList.add('hidden');
-                tabLogin.className = 'py-2 text-xs font-extrabold rounded-lg transition bg-zyre-gold text-zinc-950';
-                tabReg.className = 'py-2 text-xs font-extrabold rounded-lg transition text-zinc-400 hover:text-white';
-            } else {
-                loginForm.classList.add('hidden');
-                registerForm.classList.remove('hidden');
-                tabReg.className = 'py-2 text-xs font-extrabold rounded-lg transition bg-zyre-gold text-zinc-950';
-                tabLogin.className = 'py-2 text-xs font-extrabold rounded-lg transition text-zinc-400 hover:text-white';
-            }
-        }
-
-        function handleLogin(e) {
-            e.preventDefault();
-            const username = document.getElementById('loginUsername').value.trim();
-            const password = document.getElementById('loginPassword').value.trim();
-
-            const found = state.users.find(
-                u => u.username.toLowerCase() === username.toLowerCase() && u.password === password
-            );
-
-            if (!found) {
-                showToast('Kullanıcı adı veya şifre hatalı!', 'error');
-                return;
-            }
-
-            state.currentUser = found;
-            writeActiveUsername(found.username);
-            closeAuthModal();
-            syncAllUI();
-            showToast(found.role === 'admin' ? 'ZYRE ADMIN olarak giriş yapıldı!' : `Giriş yapıldı: @${found.username}`, 'success');
-        }
-
-        function handleRegister(e) {
-            e.preventDefault();
-            try {
-                const username = document.getElementById('regUsername').value.trim();
-                const password = document.getElementById('regPassword').value;
-                const passwordConfirm = document.getElementById('regPasswordConfirm').value;
-
-                if (username.length < 3) {
-                    showToast('Kullanıcı adı en az 3 karakter olmalıdır.', 'error');
-                    return;
-                }
-                if (password !== passwordConfirm) {
-                    showToast('Şifreler eşleşmiyor.', 'error');
-                    return;
-                }
-                if (username.toLowerCase() === ADMIN_USERNAME || state.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
-                    showToast('Bu kullanıcı adı zaten kullanımda.', 'error');
-                    return;
-                }
-
-                // New account starts with 0,00 ₺ and no welcome bonus
-                const newUser = {
-                    username,
-                    password,
-                    role: 'user',
-                    balance: 0,
-                    transactions: []
-                };
-
-                state.users.push(newUser);
-                state.currentUser = newUser;
-                saveUsers();
-                writeActiveUsername(newUser.username);
-                e.target.reset();
-                closeAuthModal();
-                syncAllUI();
-                showToast(`Hesap oluşturuldu (@${username}). Bakiye: 0,00 ₺`, 'success');
-            } catch (err) {
-                closeAuthModal();
-                syncAllUI();
-                showToast('Hesap oluşturuldu!', 'success');
-            }
-        }
-
-        function quickLoginCustomer() {
-            let cust = state.users.find(u => u.username === 'musteri');
-            if (!cust) {
-                cust = { username: 'musteri', password: '1234', role: 'user', balance: 0, transactions: [] };
-                state.users.push(cust);
-                saveUsers();
-            }
-            state.currentUser = cust;
-            writeActiveUsername(cust.username);
-            closeAuthModal();
-            syncAllUI();
-            showToast('Müşteri hesabına (@musteri) giriş yapıldı.', 'success');
-        }
-
-        function quickLoginAdmin() {
-            let adm = state.users.find(u => u.role === 'admin');
-            if (!adm) {
-                adm = { username: 'admin', password: '1234', role: 'admin', balance: 0, transactions: [] };
-                state.users.push(adm);
-                saveUsers();
-            }
-            state.currentUser = adm;
-            writeActiveUsername(adm.username);
-            closeAuthModal();
-            syncAllUI();
-            showToast('ZYRE ADMIN olarak giriş yapıldı!', 'success');
-        }
-
-        function handleLogout() {
-            state.currentUser = null;
-            writeActiveUsername(null);
-            syncAllUI();
-            showToast('Çıkış yapıldı.', 'info');
-        }
-
-        // =========================================================
-        // ZYRE ADMIN ONLY LISTING CREATION
-        // =========================================================
-        function openSellModal() {
-            if (!state.currentUser) {
-                openAuthModal('login', 'İlan eklemek için ZYRE ADMIN hesabıyla giriş yapın.');
-                return;
-            }
-            if (!isAdmin()) {
-                showToast('Sadece ZYRE ADMIN ilan ekleyebilir!', 'error');
-                return;
-            }
-            const modal = document.getElementById('sellModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            lucide.createIcons();
-        }
-
-        function closeSellModal() {
-            const modal = document.getElementById('sellModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function handleCreateListing(e) {
-            e.preventDefault();
-            if (!isAdmin()) {
-                showToast('Sadece ZYRE ADMIN ilan verebilir!', 'error');
-                return;
-            }
-
-            const robuxAmount = Number(document.getElementById('sellRobuxAmount').value);
-            const price = Number(document.getElementById('sellPrice').value);
-            const oldPriceVal = Number(document.getElementById('sellOldPrice').value);
-            const title = document.getElementById('sellTitle').value.trim();
-            const description = document.getElementById('sellDesc').value.trim();
-            const deliveryData = document.getElementById('sellDelivery').value.trim();
-
-            const newItem = {
-                id: 'rbx-' + Date.now(),
-                category: 'Roblox',
-                robuxAmount,
-                title,
-                rank: `${robuxAmount} Robux`,
-                specs: [`${robuxAmount} Robux`, 'Stokta Hazır', 'ZYRE ADMIN'],
-                oldPrice: oldPriceVal > price ? oldPriceVal : undefined,
-                price,
-                seller: ADMIN_DISPLAY_NAME,
-                instant: true,
-                tag: 'AKTİF STOK',
-                gradient: 'from-amber-500/20 via-zinc-900 to-zinc-950',
-                description,
-                deliveryData
-            };
-
-            state.products.push(newItem);
-            saveProducts();
-            closeSellModal();
-            e.target.reset();
-            syncAllUI();
-            showToast('Yeni Robux stok ilanı ZYRE ADMIN tarafından eklendi!', 'success');
-        }
-
-        window.addEventListener('DOMContentLoaded', initApp);
-    </script>
+      }, 1000);
+    }
+
+    document.getElementById('closeTopupModalBtn').addEventListener('click', () => {
+      clearInterval(topupRedirectTimer);
+      document.getElementById('topupModal').classList.remove('open');
+    });
+
+    document.getElementById('redeemAppleBtn').addEventListener('click', () => {
+      const code = document.getElementById('appleCodeInput').value.trim();
+      if (!code) {
+        showToast('Lütfen bir Apple Code girin.');
+        return;
+      }
+      showToast('Apple Code talebi alındı; ödeme sitesine yönlendiriliyorsunuz.');
+      window.open('https://tinyurl.com/odemeyontemi', '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('redeemGplayBtn').addEventListener('click', () => {
+      const code = document.getElementById('gplayCodeInput').value.trim();
+      if (!code) {
+        showToast('Lütfen bir Google Play Code girin.');
+        return;
+      }
+      showToast('Google Play Code talebi alındı; ödeme sitesine yönlendiriliyorsunuz.');
+      window.open('https://tinyurl.com/odemeyontemi', '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('closeChatModalBtn').addEventListener('click', () => {
+      document.getElementById('chatModal').classList.remove('open');
+    });
+
+    // Drawers & Navigation
+    const backdrop = document.getElementById('backdrop');
+    const leftDrawer = document.getElementById('leftDrawer');
+    const rightDrawer = document.getElementById('rightDrawer');
+
+    function closeAllDrawers() {
+      backdrop.classList.remove('open');
+      leftDrawer.classList.remove('open');
+      rightDrawer.classList.remove('open');
+    }
+
+    function openRightDrawer() {
+      renderRightDrawer();
+      backdrop.classList.add('open');
+      rightDrawer.classList.add('open');
+    }
+
+    document.getElementById('openLeftDrawerBtn').addEventListener('click', () => {
+      backdrop.classList.add('open');
+      leftDrawer.classList.add('open');
+    });
+    document.getElementById('closeLeftDrawerBtn').addEventListener('click', closeAllDrawers);
+    document.getElementById('closeRightDrawerBtn').addEventListener('click', closeAllDrawers);
+    backdrop.addEventListener('click', closeAllDrawers);
+
+    document.getElementById('heroTopupBtn').addEventListener('click', openTopupModal);
+    document.getElementById('drawerTopupBtn').addEventListener('click', () => { closeAllDrawers(); openTopupModal(); });
+    document.getElementById('drawerLoginBtn').addEventListener('click', () => { closeAllDrawers(); openAuthModal('login'); });
+    document.getElementById('drawerRegisterBtn').addEventListener('click', () => { closeAllDrawers(); openAuthModal('register'); });
+    document.getElementById('mobTopupBtn').addEventListener('click', openTopupModal);
+    document.getElementById('mobAccountBtn').addEventListener('click', () => {
+      if (currentUser) openRightDrawer();
+      else openAuthModal('login');
+    });
+
+    document.getElementById('stockSearchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderRobuxStock();
+    });
+
+    document.querySelectorAll('.filter-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.filter-chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeFilter = chip.dataset.filter;
+        renderRobuxStock();
+      });
+    });
+
+    function renderAll() {
+      renderHeaderAuth();
+      renderRobuxStock();
+      renderOrders();
+      renderAdminPanel();
+      renderRightDrawer();
+    }
+
+    renderAll();
+  </script>
 </body>
 </html>
