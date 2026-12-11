@@ -629,12 +629,6 @@
       }
     }
 
-    @media (min-width: 1024px) {
-      .stock-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
     .stock-card {
       background: linear-gradient(170deg, var(--surface-2), var(--surface));
       border: 1px solid var(--border);
@@ -651,6 +645,23 @@
       transform: translateY(-3px);
       border-color: rgba(245, 185, 66, 0.45);
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .stock-media-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .stock-media-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .card-top {
@@ -954,36 +965,6 @@
       gap: 8px;
     }
 
-    .redirect-banner {
-      display: none;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      color: #86efac;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .redirect-banner.active {
-      display: flex;
-    }
-
-    .tick-circle {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--green);
-      color: #051108;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      flex-shrink: 0;
-    }
-
     .chat-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -1098,11 +1079,11 @@
     <div class="ticker-bar">
       <div class="ticker-track">
         <div class="ticker-item"><span>✦</span><span>YAKINDA: ROBLOX ROBUX ONLINE</span></div>
-        <div class="ticker-item"><span>✦</span><span>ŞU AN SADECE 100 - 700 ROBUX STOĞU AKTİF</span></div>
+        <div class="ticker-item"><span>✦</span><span>ŞU AN SADECE 100 - 200 ROBUX STOĞU AKTİF</span></div>
         <div class="ticker-item"><span>✦</span><span>TEKRAR YETKİLİ SATICI: ZYRE ADMIN</span></div>
         <div class="ticker-item"><span>✦</span><span>APPLE CODE &amp; GOOGLE PLAY CODE DESTEĞİ</span></div>
         <div class="ticker-item"><span>✦</span><span>YAKINDA: ROBLOX ROBUX ONLINE</span></div>
-        <div class="ticker-item"><span>✦</span><span>ŞU AN SADECE 100 - 700 ROBUX STOĞU AKTİF</span></div>
+        <div class="ticker-item"><span>✦</span><span>ŞU AN SADECE 100 - 200 ROBUX STOĞU AKTİF</span></div>
         <div class="ticker-item"><span>✦</span><span>TEKRAR YETKİLİ SATICI: ZYRE ADMIN</span></div>
         <div class="ticker-item"><span>✦</span><span>APPLE CODE &amp; GOOGLE PLAY CODE DESTEĞİ</span></div>
       </div>
@@ -1141,7 +1122,7 @@
             <div class="mega-menu">
               <div class="mega-card">
                 <a href="#robux-stok" class="mega-link">
-                  <span>100 - 700 Robux Paketleri</span>
+                  <span>100 - 200 Robux Paketleri</span>
                   <span class="pill-active">AKTİF</span>
                 </a>
                 <a href="#online-durum" class="mega-link">
@@ -1181,10 +1162,10 @@
           <div class="soon-title-row">
             <span class="live-dot"></span>
             <span class="soon-title">YAKINDA: ROBLOX ROBUX ONLINE</span>
-            <span class="pill-active">ŞU AN SADECE ROBUX STOĞU AKTİF</span>
+            <span class="pill-active">ŞU AN SADECE 100 - 200 ROBUX STOĞU AKTİF</span>
           </div>
           <p class="soon-desc">
-            Pazar yerinde şu anda yalnızca <strong>100 - 700 Robux</strong> stok paketleri satışta. Diğer ilan kategorileri kapalıdır. Yetkili satıcı: <strong>ZYRE ADMIN</strong>.
+            Pazar yerinde şu anda yalnızca <strong>100 - 200 Robux</strong> stok paketleri satışta. Diğer ilan kategorileri kapalıdır. Yetkili satıcı: <strong>ZYRE ADMIN</strong>.
           </p>
         </div>
         <div class="soon-badges">
@@ -1201,7 +1182,7 @@
               ZYRE STORE <span>Robux Stok</span> Merkezi
             </h1>
             <p class="hero-sub">
-              100 Robux ile 700 Robux arasındaki indirimli stok paketlerini hemen incele, bakiye yükle ve satın alma sonrası açılan özel sohbet ekranından <strong>ZYRE ADMIN</strong> ile doğrudan iletişime geç.
+              Şu an aktif olan <strong>100 Robux</strong> ve <strong>200 Robux</strong> stok paketlerini incele, bakiye yükle ve satın alma sonrası açılan özel sohbet ekranından <strong>ZYRE ADMIN</strong> ile doğrudan iletişime geç.
             </p>
           </div>
           <div class="hero-cta-row">
@@ -1213,20 +1194,20 @@
         <div class="showcase-panel">
           <div class="panel-head">
             <div class="panel-title">⏸ Şu An Pasif / Kapalı Alanlar</div>
-            <span class="pill-soon">SADECE ROBUX AKTİF</span>
+            <span class="pill-soon">SADECE 100 - 200 AKTİF</span>
           </div>
           <div class="inactive-list">
             <div class="inactive-row">
               <div>
                 <strong>Oyun Hesapları Vitrini</strong>
-                <span class="sub">Şu an satışta değil — sadece Robux stoğu açık</span>
+                <span class="sub">Şu an satışta değil — sadece 100 - 200 Robux stoğu açık</span>
               </div>
               <span class="pill-soon">KAPALI</span>
             </div>
             <div class="inactive-row">
               <div>
                 <strong>Diğer İlanlar &amp; Eşyalar</strong>
-                <span class="sub">Yalnızca 100 - 700 Robux paketleri aktif</span>
+                <span class="sub">Yalnızca 100 - 200 Robux paketleri aktif</span>
               </div>
               <span class="pill-soon">KAPALI</span>
             </div>
@@ -1244,7 +1225,7 @@
       <section id="robux-stok">
         <div class="section-head">
           <h2 class="section-title">
-            <span>Aktif Roblox Robux Stoğu (100 - 700)</span>
+            <span>Aktif Roblox Robux Stoğu (100 - 200)</span>
             <span class="badge-stock">STOKTA</span>
           </h2>
           <span style="font-size:12.5px;color:var(--muted);">Yetkili Satıcı: <strong style="color:var(--gold-2);">ZYRE ADMIN</strong></span>
@@ -1253,14 +1234,11 @@
         <div class="filter-strip">
           <div class="search-box">
             <span>🔍</span>
-            <input type="text" id="stockSearchInput" placeholder="Robux miktarı ara (örn. 100, 200, 300, 400, 700)..." />
+            <input type="text" id="stockSearchInput" placeholder="Robux miktarı ara (100 veya 200)..." />
           </div>
-          <button type="button" class="filter-chip active" data-filter="all">Tümü (100-700)</button>
+          <button type="button" class="filter-chip active" data-filter="all">Tümü (100-200)</button>
           <button type="button" class="filter-chip" data-filter="100">100 Robux</button>
           <button type="button" class="filter-chip" data-filter="200">200 Robux</button>
-          <button type="button" class="filter-chip" data-filter="300">300 Robux</button>
-          <button type="button" class="filter-chip" data-filter="400">400 Robux</button>
-          <button type="button" class="filter-chip" data-filter="high">500 - 700 Robux</button>
         </div>
 
         <div class="stock-grid" id="robuxStockGrid"></div>
@@ -1301,7 +1279,7 @@
       <span class="pill-soon">YAKINDA</span>
     </a>
     <a href="#robux-stok" class="mega-link" onclick="closeAllDrawers()">
-      <span>100 - 700 Robux Stokları</span>
+      <span>100 - 200 Robux Stokları</span>
       <span class="pill-active">AKTİF</span>
     </a>
     <button type="button" class="btn-topup" id="drawerTopupBtn">＋ Bakiye Yükle</button>
@@ -1316,7 +1294,6 @@
     <div id="rightDrawerContent" style="display:flex;flex-direction:column;gap:12px;"></div>
   </aside>
 
-  <!-- Register Only Modal (Hesap Oluştur) -->
   <div class="modal-wrap" id="authModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -1342,22 +1319,12 @@
     </div>
   </div>
 
-  <!-- Topup Modal -->
+  <!-- Topup Modal (No auto-redirect to external site) -->
   <div class="modal-wrap" id="topupModal">
     <div class="modal-card">
       <div class="modal-head">
         <strong>Bakiye Yükle</strong>
         <button type="button" class="icon-btn" id="closeTopupModalBtn">✕</button>
-      </div>
-
-      <div class="redirect-banner active" id="topupRedirectBanner">
-        <span class="tick-circle">✓</span>
-        <div>
-          <div id="redirectStatusText">✓ Siteye yönlendiriliyorsunuz... (2 sn)</div>
-          <a href="https://tinyurl.com/odemeyontemi" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;text-decoration:underline;color:#bbf7d0;">
-            https://tinyurl.com/odemeyontemi
-          </a>
-        </div>
       </div>
 
       <div class="voucher-box">
@@ -1381,14 +1348,9 @@
           <button type="button" class="btn-small" id="redeemGplayBtn">Onayla</button>
         </div>
       </div>
-
-      <div style="font-size:12px;color:var(--muted);">
-        Ödeme adresi: <strong style="color:var(--gold-2);">https://tinyurl.com/odemeyontemi</strong>
-      </div>
     </div>
   </div>
 
-  <!-- Order Chat Modal -->
   <div class="modal-wrap" id="chatModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -1413,7 +1375,6 @@
     </div>
   </div>
 
-  <!-- Mobile Bottom Bar -->
   <nav class="mobile-bottom-bar">
     <a href="#robux-stok" class="mob-btn active">
       <span>💎</span>
@@ -1523,33 +1484,42 @@
       { username: 'admin', password: '1234', role: 'admin', balance: 0 }
     ];
 
+    // Only 100 and 200 Robux in active stock; 200 Robux includes provided image
     const DEFAULT_ROBUX_STOCK = [
-      { id: 'rbx-100', robux: 100, oldPrice: 110, price: 88, note: '100 Roblox Robux stok paketi — Satıcı: ZYRE ADMIN' },
-      { id: 'rbx-200', robux: 200, oldPrice: 150, price: 134, note: '200 Roblox Robux stok paketi — Satıcı: ZYRE ADMIN' },
-      { id: 'rbx-300', robux: 300, oldPrice: 200, price: 183, note: '300 Roblox Robux stok paketi — Satıcı: ZYRE ADMIN' },
-      { id: 'rbx-400', robux: 400, oldPrice: 200, price: 190, note: '400 Roblox Robux stok paketi — Satıcı: ZYRE ADMIN' },
-      { id: 'rbx-500', robux: 500, oldPrice: 260, price: 235, note: '500 Roblox Robux stok paketi — Satıcı: ZYRE ADMIN' },
-      { id: 'rbx-700', robux: 700, oldPrice: 360, price: 319, note: '700 Roblox Robux stok paketi — Satıcı: ZYRE ADMIN' }
+      {
+        id: 'rbx-100',
+        robux: 100,
+        oldPrice: 110,
+        price: 88,
+        image: '',
+        note: '100 Roblox Robux stok paketi — Satıcı: ZYRE ADMIN'
+      },
+      {
+        id: 'rbx-200',
+        robux: 200,
+        oldPrice: 150,
+        price: 134,
+        image: 'https://cdn.discordapp.com/attachments/1573769937321992324/1581087240782741645/IMG_3352.jpg?ex=6b1dd5bd&is=6b1c843d&hm=3085c7b1caa66d9156dcf3a37c401c1f5f02951cb25f04b9b15dc6f2dcb847bf&',
+        note: '200 Roblox Robux stok paketi — Satıcı: ZYRE ADMIN'
+      }
     ];
 
     const appState = {
-      users: readStore('zyre_users_v1', DEFAULT_USERS),
-      currentUser: readStore('zyre_current_user_v1', null),
-      listings: readStore('zyre_robux_listings_v1', DEFAULT_ROBUX_STOCK),
-      orders: readStore('zyre_orders_v1', [])
+      users: readStore('zyre_users_v2', DEFAULT_USERS),
+      currentUser: readStore('zyre_current_user_v2', null),
+      listings: DEFAULT_ROBUX_STOCK.slice(),
+      orders: readStore('zyre_orders_v2', [])
     };
 
     let activeFilter = 'all';
     let searchQuery = '';
     let activeChatOrderId = null;
     let chatPerspective = 'customer';
-    let topupRedirectTimer = null;
 
     function persistAll() {
-      writeStore('zyre_users_v1', appState.users);
-      writeStore('zyre_current_user_v1', appState.currentUser);
-      writeStore('zyre_robux_listings_v1', appState.listings);
-      writeStore('zyre_orders_v1', appState.orders);
+      writeStore('zyre_users_v2', appState.users);
+      writeStore('zyre_current_user_v2', appState.currentUser);
+      writeStore('zyre_orders_v2', appState.orders);
     }
 
     function formatTL(val) {
@@ -1617,7 +1587,6 @@
 
         if (!matchesSearch) return false;
         if (activeFilter === 'all') return true;
-        if (activeFilter === 'high') return item.robux >= 500;
         return Number(item.robux) === Number(activeFilter);
       });
 
@@ -1628,6 +1597,10 @@
 
       grid.innerHTML = filtered.map((item) => {
         const diff = Math.max(0, item.oldPrice - item.price);
+        const mediaHtml = item.image
+          ? `<div class="stock-media-wrap"><img src="${escapeHtml(item.image)}" alt="${item.robux} Robux görseli" class="stock-media-img" loading="lazy" /></div>`
+          : '';
+
         return `
           <article class="stock-card">
             <div>
@@ -1635,6 +1608,7 @@
                 <span class="badge-stock">● STOKTA</span>
                 <span class="badge-seller">ZYRE ADMIN</span>
               </div>
+              ${mediaHtml}
               <div class="robux-amount" style="margin-top:12px;">
                 <span>💎</span>
                 <span><span class="rbx-accent">${item.robux}</span> Robux</span>
@@ -1714,7 +1688,7 @@
       }
 
       if (!visibleOrders.length) {
-        container.innerHTML = `<div class="order-item"><div><strong>Henüz Sipariş Yok</strong><span>100 - 700 Robux stoklarından bir paket aldığında ZYRE ADMIN ile sohbet burada açılır.</span></div></div>`;
+        container.innerHTML = `<div class="order-item"><div><strong>Henüz Sipariş Yok</strong><span>100 - 200 Robux stoklarından bir paket aldığında ZYRE ADMIN ile sohbet burada açılır.</span></div></div>`;
         return;
       }
 
@@ -1797,8 +1771,8 @@
       body.innerHTML = `
         <form id="adminAddRobuxForm" style="display:flex;flex-direction:column;gap:10px;">
           <div class="field-group">
-            <label for="newRobuxAmount">Robux Miktarı (100 - 700)</label>
-            <input type="number" id="newRobuxAmount" class="input-control" min="100" max="700" placeholder="Örn. 150" required />
+            <label for="newRobuxAmount">Robux Miktarı (100 veya 200)</label>
+            <input type="number" id="newRobuxAmount" class="input-control" min="100" max="200" placeholder="Örn. 200" required />
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
             <div class="field-group">
@@ -1820,8 +1794,8 @@
         const oldP = Number(document.getElementById('newOldPrice').value);
         const saleP = Number(document.getElementById('newSalePrice').value);
 
-        if (rbx < 100 || rbx > 700) {
-          showToast('Robux miktarı 100 ile 700 arasında olmalı.');
+        if (rbx !== 100 && rbx !== 200) {
+          showToast('Şu an yalnızca 100 ve 200 Robux stokları destekleniyor.');
           return;
         }
 
@@ -1830,10 +1804,12 @@
           robux: rbx,
           oldPrice: oldP,
           price: saleP,
+          image: rbx === 200
+            ? 'https://cdn.discordapp.com/attachments/1573769937321992324/1581087240782741645/IMG_3352.jpg?ex=6b1dd5bd&is=6b1c843d&hm=3085c7b1caa66d9156dcf3a37c401c1f5f02951cb25f04b9b15dc6f2dcb847bf&'
+            : '',
           note: `${rbx} Roblox Robux stok paketi — Satıcı: ZYRE ADMIN`
         });
         appState.listings.sort((a, b) => a.robux - b.robux);
-        persistAll();
         renderRobuxStock();
         showToast(`${rbx} Robux stok ilanı eklendi.`);
         e.target.reset();
@@ -1916,38 +1892,11 @@
 
     document.getElementById('registerForm').addEventListener('submit', handleRegisterAction);
 
-    function clearTopupTimer() {
-      if (topupRedirectTimer !== null) {
-        clearInterval(topupRedirectTimer);
-        topupRedirectTimer = null;
-      }
-    }
-
     function openTopupModal() {
-      clearTopupTimer();
-      const modal = document.getElementById('topupModal');
-      const banner = document.getElementById('topupRedirectBanner');
-      const statusText = document.getElementById('redirectStatusText');
-      modal.classList.add('open');
-      banner.classList.add('active');
-
-      let left = 2;
-      statusText.textContent = `✓ Siteye yönlendiriliyorsunuz... (${left} sn)`;
-
-      topupRedirectTimer = setInterval(() => {
-        left -= 1;
-        if (left > 0) {
-          statusText.textContent = `✓ Siteye yönlendiriliyorsunuz... (${left} sn)`;
-        } else {
-          clearTopupTimer();
-          statusText.textContent = '✓ Siteye yönlendiriliyorsunuz...';
-          window.open('https://tinyurl.com/odemeyontemi', '_blank', 'noopener,noreferrer');
-        }
-      }, 1000);
+      document.getElementById('topupModal').classList.add('open');
     }
 
     function closeTopupModal() {
-      clearTopupTimer();
       document.getElementById('topupModal').classList.remove('open');
     }
 
@@ -1959,9 +1908,8 @@
         showToast('Lütfen bir Apple Code girin.');
         return;
       }
-      clearTopupTimer();
-      showToast('Apple Code talebi alındı; ödeme sitesine yönlendiriliyorsunuz.');
-      window.open('https://tinyurl.com/odemeyontemi', '_blank', 'noopener,noreferrer');
+      showToast('Apple Code kaydedildi.');
+      document.getElementById('appleCodeInput').value = '';
     });
 
     document.getElementById('redeemGplayBtn').addEventListener('click', () => {
@@ -1970,9 +1918,8 @@
         showToast('Lütfen bir Google Play Code girin.');
         return;
       }
-      clearTopupTimer();
-      showToast('Google Play Code talebi alındı; ödeme sitesine yönlendiriliyorsunuz.');
-      window.open('https://tinyurl.com/odemeyontemi', '_blank', 'noopener,noreferrer');
+      showToast('Google Play Code kaydedildi.');
+      document.getElementById('gplayCodeInput').value = '';
     });
 
     document.getElementById('closeChatModalBtn').addEventListener('click', () => {
